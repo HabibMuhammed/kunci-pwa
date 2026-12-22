@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 132" role="img" aria-label="Kiko, the KUNCI mascot">
+  <!-- Kiko — the KUNCI mascot, copied from the production PWA login page.
+       A friendly padlock-panda: Deep Charcoal body, white face plate,
+       Soft Rose Pink shackle antenna, arms and feet, blush cheeks. -->
+  <g class="kiko-bob">
+    <path d="M38 40V28a22 22 0 0 1 38-6" fill="none" stroke="#FF8FAB" stroke-linecap="round" stroke-width="10"/>
+    <rect fill="#1E293B" height="64" rx="18" width="76" x="22" y="40"/>
+    <rect fill="#FFFFFF" height="44" rx="14" width="60" x="30" y="46"/>
+    <g class="kiko-eyes">
+      <circle cx="48" cy="62" fill="#1E293B" r="5.5"/>
+      <circle cx="72" cy="62" fill="#1E293B" r="5.5"/>
+      <circle cx="50" cy="60" fill="#FFFFFF" r="1.8"/>
+      <circle cx="74" cy="60" fill="#FFFFFF" r="1.8"/>
+    </g>
+    <path d="M52 76q8 7 16 0" fill="none" stroke="#1E293B" stroke-linecap="round" stroke-width="3"/>
+    <path d="M54 77q6 5 12 0" fill="#FF8FAB"/>
+    <ellipse cx="40" cy="72" fill="#FFB3C6" rx="4.5" ry="3"/>
+    <ellipse cx="80" cy="72" fill="#FFB3C6" rx="4.5" ry="3"/>
+    <circle cx="60" cy="93" fill="#B94A63" r="6.5"/>
+    <rect fill="#1E293B" height="7" rx="1.5" width="4" x="58" y="96"/>
+    <path d="M26 78C14 80 6 74 4 64" fill="none" stroke="#FF8FAB" stroke-linecap="round" stroke-width="8"/>
+    <path d="M94 78c10 2 16-4 18-12" fill="none" stroke="#FF8FAB" stroke-linecap="round" stroke-width="8"/>
+    <ellipse cx="44" cy="108" fill="#FF8FAB" rx="10" ry="5"/>
+    <ellipse cx="76" cy="108" fill="#FF8FAB" rx="10" ry="5"/>
+  </g>
+</svg>
