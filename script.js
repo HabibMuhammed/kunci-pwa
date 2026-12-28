@@ -120,8 +120,63 @@
     el.classList.add('shake');
   }
 
+  /* ---------------- modal focus trap (all dialogs) ----------------
+     Every .modal-veil declares aria-modal="true"; this delegated trap
+     keeps Tab cycling inside whichever dialog is open and restores
+     focus to the trigger when it closes. One listener covers every
+     modal without wiring each open/close site individually. */
+  var lastModalTrigger = null;
+  var MODAL_SEL = '.modal-veil:not(.hidden)';
+  function modalFocusables(modal) {
+    return Array.prototype.slice.call(
+      modal.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')
+    ).filter(function (el) { return el.offsetParent !== null || el === document.activeElement; });
+  }
+  document.addEventListener('focusin', function (e) {
+    var modal = e.target.closest && e.target.closest(MODAL_SEL);
+    if (modal && !e.target.closest('.tabbar, .more-sheet')) lastModalTrigger = null; // inside dialog
+    else if (!modal) lastModalTrigger = e.target;
+  }, true);
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Tab') return;
+    var modal = document.querySelector(MODAL_SEL);
+    if (!modal) return;
+    var items = modalFocusables(modal);
+    if (!items.length) return;
+    var first = items[0], last = items[items.length - 1];
+    if (e.shiftKey && (document.activeElement === first || !modal.contains(document.activeElement))) {
+      e.preventDefault(); last.focus();
+    } else if (!e.shiftKey && (document.activeElement === last || !modal.contains(document.activeElement))) {
+      e.preventDefault(); first.focus();
+    }
+  });
+  // restore focus to the trigger when the last open dialog closes
+  var modalCloseObserver = new MutationObserver(function () {
+    if (!document.querySelector(MODAL_SEL) && lastModalTrigger && document.contains(lastModalTrigger)) {
+      try { lastModalTrigger.focus(); } catch (err) {}
+      lastModalTrigger = null;
+    }
+  });
+  modalCloseObserver.observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class'] });
+
+  /* ---------------- validation error wiring ----------------
+     Associate a field's .field-err message with its input via
+     aria-describedby and announce it, instead of leaving the error
+     text invisible to assistive tech. markInvalid wires it lazily. */
+  function wireFieldError(fieldEl, inputEl) {
+    if (!fieldEl || !inputEl) return;
+    var err = fieldEl.querySelector('.field-err');
+    if (!err) return;
+    if (!err.id) err.id = 'err-' + Math.random().toString(36).slice(2, 8);
+    var described = (inputEl.getAttribute('aria-describedby') || '').split(/\s+/).filter(Boolean);
+    if (described.indexOf(err.id) < 0) described.push(err.id);
+    inputEl.setAttribute('aria-describedby', described.join(' '));
+    err.setAttribute('role', 'alert');
+  }
+
   function markInvalid(fieldEl, inputEl) {
     fieldEl.classList.add('invalid');
+    wireFieldError(fieldEl, inputEl);
     if (inputEl) { shake(inputEl); inputEl.focus(); }
   }
   function clearInvalid(fieldEl) { fieldEl.classList.remove('invalid'); }
@@ -563,6 +618,34 @@
     } else {
       window.KUNCI_SHELL.build(page.nav || 'dashboard');
     }
+
+    /* ---------------- live greeting + date ----------------
+       The dashboards used to hardcode "Selamat pagi" and a fixed
+       date, which went stale (and wrong) the moment the demo left
+       the author's machine. Compute both from the clock. */
+    (function () {
+      var greetEl = document.querySelector('.greet-time');
+      var now = new Date();
+      var h = now.getHours();
+      var timeWord = h < 12 ? 'Selamat pagi' : h < 15 ? 'Selamat tengah hari' : h < 19 ? 'Selamat petang' : 'Selamat malam';
+      // staff dashboard: <h2 class="greet">Selamat pagi, Sample Staff A (Operations)</h2>
+      // — rewrite the greeting word but keep the name
+      var greetHead = document.querySelector('.greet');
+      if (greetHead && greetEl === null) {
+        greetHead.textContent = greetHead.textContent.replace(/^Selamat \S+/, timeWord);
+      } else if (greetEl) {
+        greetEl.textContent = timeWord;
+      }
+      var dateEl = document.querySelector('.greet-sub');
+      if (dateEl && /\d{1,2} \w+ \d{4}/.test(dateEl.textContent)) {
+        var d = now.getDate(), months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+        var days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+        dateEl.textContent = dateEl.textContent.replace(
+          /\w+day, \d{1,2} \w+ \d{4}/,
+          days[now.getDay()] + ', ' + d + ' ' + months[now.getMonth()] + ' ' + now.getFullYear()
+        );
+      }
+    })();
 
     /* My Account (visitor-my-account.html) */
     var saveBtn = $('#btn-save-account');
@@ -1578,6 +1661,8 @@
         var n = parseInt(el.getAttribute('data-stage'), 10);
         el.classList.toggle('current', n === stage);
         el.classList.toggle('done', n < stage);
+        if (n === stage) el.setAttribute('aria-current', 'step');
+        else el.removeAttribute('aria-current');
         var dot = el.querySelector('.st-dot');
         dot.textContent = n < stage ? '✓' : String(n);
       });
@@ -1740,6 +1825,16 @@
     }
     $('#btn-back-2').addEventListener('click', function () { nvGoBack(1); });
     $('#btn-back-3').addEventListener('click', function () { nvGoBack(2); });
+
+    /* Cancel: an application in progress is silently discarded by a
+     plain link — confirm first when the visitor has entered anything */
+    var cancelLink = $('.cancel-visit');
+    if (cancelLink) {
+      cancelLink.addEventListener('click', function (e) {
+        var entered = $$('#nv-address, #nv-loc-type, #nv-dept, #nv-purpose, #nv-type').some(function (el) { return el.value; });
+        if (!entered || !window.confirm('Discard this application? Anything you\u2019ve entered so far will be lost.')) e.preventDefault();
+      });
+    }
 
     /* ---- stage 3: review summary ---- */
     function buildReview() {
@@ -1938,12 +2033,19 @@
       clearInvalid($('#f-type-specify'));
     });
 
-    /* photo button — mock only (take photo; the upload option was removed) */
+    /* photo button — mock: clicking marks the photo as captured so the
+       demo can proceed (the real app opens the device camera here) */
+    var nvPhotoTaken = false;
     ['btn-photo-take'].forEach(function (id) {
       var b = $('#' + id);
       if (b) b.addEventListener('click', function () {
         // TODO(integration): camera capture / file upload.
-        toast('Photo step — simulated in this mockup', 'info');
+        nvPhotoTaken = true;
+        var f = b.closest('.field');
+        if (f) clearInvalid(f);
+        b.classList.add('photo-done');
+        b.innerHTML = '<span class="btn-ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg></span>Photo captured';
+        toast('Photo captured (simulated in this mockup)', 'ok');
       });
     });
 
@@ -2003,6 +2105,8 @@
         var n = parseInt(el.getAttribute('data-stage'), 10);
         el.classList.toggle('current', n === gStage);
         el.classList.toggle('done', n < gStage);
+        if (n === gStage) el.setAttribute('aria-current', 'step');
+        else el.removeAttribute('aria-current');
         el.querySelector('.st-dot').textContent = n < gStage ? '✓' : String(n);
       });
       $$('#stepper .st-link').forEach(function (el) {
@@ -2689,7 +2793,6 @@
       var n = selectedRefs().length;
       var bar = $('#bulk-bar');
       bar.classList.toggle('hidden', n === 0);
-      bar.style.display = n === 0 ? 'none' : 'block';
       $('#bulk-count').textContent = n;
       // the header select-all checkbox mirrors the rows' combined state:
       // ticked when every row is checked, cleared otherwise

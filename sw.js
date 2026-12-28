@@ -1,14 +1,17 @@
 /* ============================================================
-   KUNCI VMS • service worker — offline-first app shell.
+   KUNCI VMS • service worker — offline-capable app shell.
    Strategy:
    - Precache every page + shared asset at install so the whole
      mockup works offline after the first visit.
-   - Runtime: cache-first for same-origin GETs (HTML, CSS, JS,
-     icons, fonts), network-falling-back-to-cache otherwise.
-   - Stale-while-revalidate for Google Fonts CSS (needs fresh
-     font files at runtime) with a soft cache for the font files.
+   - Runtime: NETWORK-FIRST for navigations and CSS/JS (users get
+     updates as soon as they're published; cache covers offline),
+     cache-first for immutable assets (icons, fonts).
+   - Offline navigation fallback: the role-agnostic shell cache
+     keeps the app usable; never bounce a signed-in user to login.
    ============================================================ */
-var CACHE = 'kunci-vms-pwa-v2';
+var CACHE = 'kunci-vms-pwa-v3';
+/* must match the icons declared in manifest.json so an installed,
+   offline app never shows a broken icon */
 var PRECACHE = [
   'index.html',
   'login.html',
@@ -35,11 +38,16 @@ var PRECACHE = [
   'shell.js',
   'theme.js',
   'pwa.js',
+  'manifest.json',
+  'assets/kunci-font.woff2',
   'assets/kunci-logo.svg',
   'assets/kunci-logo-reversed.svg',
-  'assets/icon-192.png',
-  'assets/icon-512.png',
-  'assets/maskable-512.png'
+  'assets/kunci-logo-lockup.svg',
+  'assets/kunci-logo-lockup-reversed.svg',
+  'assets/kunci-kiko.svg',
+  'assets/prod-icon-192.png',
+  'assets/prod-icon-512.png',
+  'assets/prod-icon-maskable-512.png'
 ];
 
 self.addEventListener('install', function (e) {
@@ -73,6 +81,18 @@ self.addEventListener('activate', function (e) {
   );
 });
 
+/* update flow: pwa.js shows a "Refresh" prompt and posts this message
+   when the user accepts — activate the waiting SW immediately */
+self.addEventListener('message', function (e) {
+  if (e.data === 'skip-waiting') {
+    self.skipWaiting().then(function () {
+      self.clients.matchAll({ type: 'window' }).then(function (clients) {
+        clients.forEach(function (client) { client.postMessage('reload-for-update'); });
+      });
+    });
+  }
+});
+
 self.addEventListener('fetch', function (e) {
   var req = e.request;
   if (req.method !== 'GET') return;
@@ -89,8 +109,17 @@ self.addEventListener('fetch', function (e) {
     e.respondWith(cacheFirst(req));
     return;
   }
-  // same-origin app shell + assets: cache-first with network fill
   if (url.origin === location.origin) {
+    // navigations + CSS/JS: network-first so updates reach users on
+    // the first load after publish; the cache covers offline use
+    var isNav = req.mode === 'navigate';
+    var isDoc = /\.html(\?|$)/.test(url.pathname) || isNav;
+    var isLive = isDoc || /\.(css|js)(\?|$)/.test(url.pathname);
+    if (isLive) {
+      e.respondWith(networkFirst(req));
+      return;
+    }
+    // icons/images/fonts: cache-first (immutable in practice)
     e.respondWith(cacheFirst(req));
     return;
   }
@@ -107,13 +136,32 @@ function cacheFirst(req) {
       }
       return res;
     }).catch(function () {
-      // offline and no cache: navigation requests fall back to the
-      // cached start page so the app never dead-ends
-      if (req.mode === 'navigate') {
-        return caches.match('login.html');
-      }
+      return offlineNavFallback(req);
     });
   });
+}
+
+function networkFirst(req) {
+  return fetch(req).then(function (res) {
+    if (res && res.ok) {
+      var copy = res.clone();
+      caches.open(CACHE).then(function (c) { c.put(req, copy); });
+    }
+    return res;
+  }).catch(function () {
+    return caches.match(req).then(function (hit) {
+      return hit || offlineNavFallback(req);
+    });
+  });
+}
+
+/* offline and uncached: serve a cached page so the app never
+   dead-ends. Login is the LAST resort — bounce a signed-in user
+   to a page they already have instead of implying "signed out". */
+function offlineNavFallback(req) {
+  if (req.mode !== 'navigate' && !/\.html(\?|$)/.test(new URL(req.url).pathname)) return;
+  return caches.match('visitor-dashboard.html')
+    .then(function (hit) { return hit || caches.match('login.html'); });
 }
 
 function staleWhileRevalidate(req) {

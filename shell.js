@@ -19,7 +19,7 @@
 (function () {
   'use strict';
 
-  var VERSION = 'Kunci Visitor Pass • © 2026 Ranhill SAJ Sdn Bhd';
+  var VERSION = 'Kunci Visitor Pass • © ' + new Date().getFullYear() + ' Ranhill SAJ Sdn Bhd';
 
   var INSTALL_ICON = '<path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/>';
   var HELPDESK_ICON = '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/>';
@@ -31,8 +31,9 @@
   }
 
   function tabLink(n, activeId) {
+    /* aria-current is only rendered when true — ="false" is noise for AT */
     return '<a class="s-link tab-link' + (n.id === activeId ? ' active' : '') + '" href="' + n.href + '"' +
-      ' aria-current="' + (n.id === activeId ? 'page' : 'false') + '">' + svg(n.icon, 23) + '<span>' + n.label + '</span></a>';
+      (n.id === activeId ? ' aria-current="page"' : '') + '>' + svg(n.icon, 23) + '<span>' + n.label + '</span></a>';
   }
 
   /* Center FAB: raised circular primary action (New Visit) sitting in
@@ -51,17 +52,27 @@
 
   function sheetLink(n, isActive, badgeHtml) {
     return '<a class="s-link sheet-link' + (isActive ? ' active' : '') + '" href="' + n.href + '"' +
-      ' aria-current="' + (isActive ? 'page' : 'false') + '">' + svg(n.icon, 20) + '<span>' + n.label + '</span>' + (badgeHtml || '') + '</a>';
+      (isActive ? ' aria-current="page"' : '') + '>' + svg(n.icon, 20) + '<span>' + n.label + '</span>' + (badgeHtml || '') + '</a>';
   }
 
-  function appbar(homeHref, ariaLabel) {
+  function appbar(homeHref, ariaLabel, adminHref) {
     /* production app bar: KUNCI lockup (navy tile + padlock + wordmark
-       + role line). theme.js swaps to the reversed variant in dark mode. */
+       + role line). theme.js swaps to the reversed variant in dark mode.
+       adminHref: when the signed-in account carries an admin tier, a
+       visible entry point to the admin tools sits in the app bar
+       (the More sheet remains the full list) so admins aren't buried
+       2 taps deep for their primary job. */
     return '<header class="appbar">' +
         '<a class="appbar-brand" href="' + homeHref + '" aria-label="' + ariaLabel + '">' +
           '<img class="nav-logo logo-flip" src="assets/kunci-logo-lockup.svg" width="172" height="44" alt="KUNCI">' +
         '</a>' +
-        '<div class="appbar-actions" id="appbar-actions"></div>' +
+        '<div class="appbar-actions" id="appbar-actions">' +
+          (adminHref
+            ? '<a class="appbar-admin-link" href="' + adminHref + '" aria-label="Admin tools">' +
+              svg('<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/>', 20) +
+              '<span>Admin</span></a>'
+            : '') +
+        '</div>' +
       '</header>';
   }
 
@@ -93,16 +104,18 @@
   };
 
   /* ---------------- visitor shell ----------------
-     5-slot tab bar: Dashboard | My Visits | [+ FAB New Visit] | QR Pass | More. */
+     5-slot tab bar: Dashboard | My Visits | [+ FAB New Visit] | QR Pass | More.
+     The QR pass itself opens from My Visits (per-visit); the fourth tab
+     was removed as a duplicate destination of My Visits and replaced by
+     the account screen so all 5 slots are unique destinations. */
   var NAV = [
     { id: 'dashboard', label: 'Dashboard', href: 'visitor-dashboard.html', icon: '<rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/>' },
     { id: 'my-visit',  label: 'My Visits', href: 'visitor-my-visit.html', icon: '<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18M8 15h3"/>' },
-    { id: 'qr-pass',   label: 'QR Pass',   href: 'visitor-my-visit.html', icon: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14h1M14 20h1M18 18h3v3h-3z"/>' }
+    { id: 'account',   label: 'Account',   href: 'visitor-my-account.html', icon: '<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>' }
   ];
-  /* sheet-only destinations: My Account + Helpdesk live in "More" */
+  /* sheet-only destinations: New Visit application + Helpdesk live in "More" */
   var VISITOR_SHEET = [
     { id: 'new-visit', label: 'New Visit Application', href: 'visitor-new-visit.html', icon: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M12 18v-6M9 15h6"/>' },
-    { id: 'account',   label: 'My Account', href: 'visitor-my-account.html', icon: '<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>' },
     { id: 'helpdesk',  label: 'Helpdesk', href: 'helpdesk.html', icon: HELPDESK_ICON }
   ];
 
@@ -125,7 +138,7 @@
     var mount = document.getElementById('shell');
     if (mount) {
       mount.insertAdjacentHTML('afterbegin',
-        appbar('visitor-dashboard.html', 'KUNCI home — Dashboard') +
+        appbar('visitor-dashboard.html', 'KUNCI home — Dashboard', null) +
         tabbar + moreSheet(sheetInner));
       wireSheet();
       wireSkeleton(document);
@@ -156,7 +169,7 @@
     var mount = document.getElementById('shell');
     if (mount) {
       mount.insertAdjacentHTML('afterbegin',
-        appbar('guard-checkin.html', 'KUNCI guard home — Check-in') +
+        appbar('guard-checkin.html', 'KUNCI guard home — Check-in', null) +
         tabbar + moreSheet(sheetInner));
       wireSheet();
       wireSkeleton(document);
@@ -235,7 +248,7 @@
     var tabs = STAFF_TABS.map(function (n) { return tabLink(n, activeId); }).join('') + moreTab(moreActive);
 
     var staffSheet = STAFF_SHEET.map(function (n) {
-      var badge = (showBadges && APPROVER_ONLY[n.id]) ? '<em class="nav-role-tag" title="Approver only">approver only</em>' : '';
+      var badge = (showBadges && APPROVER_ONLY[n.id]) ? '<em class="nav-role-tag">approver only</em>' : '';
       return sheetLink(n, n.id === activeId, badge);
     }).join('');
 
@@ -274,7 +287,7 @@
     var mount = document.getElementById('shell');
     if (mount) {
       mount.insertAdjacentHTML('afterbegin',
-        appbar(homeHref, 'KUNCI staff home — Dashboard') +
+        appbar(homeHref, 'KUNCI staff home — Dashboard', (isAdmin || isSuperAdmin) ? 'admin-audit.html' : null) +
         tabbar + moreSheet(sheetInner));
       wireSheet();
       wireSkeleton(document);
@@ -334,10 +347,12 @@
     var body = document.querySelector('.shell-body');
     if (!body || body.querySelector('.skeleton')) return;
     // clear the page content so the skeleton is the whole layout
+    // (hidden attribute keeps it out of the accessibility tree too)
     Array.prototype.slice.call(body.children).forEach(function (el) {
       if (el.classList.contains('skeleton')) return;
-      el.style.display = 'none';
+      el.setAttribute('hidden', '');
     });
+    body.setAttribute('aria-busy', 'true');
     var sk = document.createElement('div');
     sk.className = 'skeleton';
     sk.setAttribute('role', 'status');
@@ -356,9 +371,10 @@
       '</div>';
     body.appendChild(sk);
   }
-  /* the mock buffer: navigation is held ~800ms so the skeleton is
-     visible in the mockup; wireSkeleton delays the actual jump */
-  var SK_NAV_MS = 800;
+  /* the mock buffer: navigation holds briefly so the skeleton is
+     visible; kept short (300ms) so the mock delay never reads as
+     latency — wireSkeleton delays the actual jump */
+  var SK_NAV_MS = 300;
 
   /* post-sign-in entry: the first page the user lands on buffers with
      the same skeleton while the profile + first data "load" (~900ms
@@ -374,15 +390,19 @@
     var hidden = [];
     Array.prototype.slice.call(body.children).forEach(function (el) {
       if (el.classList.contains('skeleton')) return;
-      var prev = el.style.display;
-      el.style.display = 'none';
+      var prev = el.getAttribute('hidden');
+      el.setAttribute('hidden', '');
       hidden.push({ el: el, prev: prev });
     });
+    body.setAttribute('aria-busy', 'true');
     showSkeleton();
     setTimeout(function () {
       var sk = body.querySelector('.skeleton');
       if (sk) sk.remove();
-      hidden.forEach(function (h) { h.el.style.display = h.prev; });
+      body.removeAttribute('aria-busy');
+      hidden.forEach(function (h) {
+        if (h.prev === null) h.el.removeAttribute('hidden');
+      });
     }, 900);
   }
   function wireSkeleton(root) {

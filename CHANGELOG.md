@@ -9,6 +9,100 @@ Format is based on [Keep a Changelog](https://keepachangelog.com/), dates are YY
 
 ---
 
+## [0.6.0] — 2026-12-28
+
+### Fixed — UI/UX audit fixes (critical bugs, accessibility, PWA, forms, content)
+
+**Critical bugs**
+- `guard-checkin.html` — removed stray "Vehicle photo (at the guard post)" text
+  rendered outside the shell at the top of the page.
+- `shell.js` — visitor tab bar: "QR Pass" tab duplicated "My Visits" (same URL);
+  replaced with an "Account" tab so all five slots are unique destinations.
+- `tailwind.css` — merged the two conflicting `[data-theme=dark] .btn-primary:hover`
+  rules (the second silently won).
+- `staff-approvals.html` + `script.js` — bulk-selection bar had both
+  `style="display:none"` and `class="hidden"`; removed the inline style and the
+  JS `style.display` mirror, the `hidden` class is now the single mechanism.
+- `pwa.js` — theme-color sync wrote `#FFFFFF` while the page canvas is
+  `#FDF9FA`; now syncs to the real canvas (`#FDF9FA` light / `#0A0F1C` dark).
+- `index.html` — removed the JS `location.replace` that raced the meta refresh;
+  the meta refresh is the single redirect path.
+- `login.html` — decorative padlock SVG hardcoded rose/navy fills (invisible in
+  dark mode); replaced with `.padlock-*` CSS classes themed via tokens.
+- All pages — apple-touch-icon pointed at `icon-192.png` while the manifest uses
+  the production `prod-icon-*` set; aligned to `prod-icon-192.png`.
+
+**PWA**
+- `sw.js` (cache bumped to `kunci-vms-pwa-v3`) — precache list now matches the
+  manifest icons and adds the Kunci font, logo lockups, Kiko mascot and
+  manifest.json (offline first-run no longer 404s these); navigations and
+  CSS/JS are **network-first** (updates reach users on first load instead of
+  cache-first stale HTML); offline navigation fallback serves a cached app page
+  (visitor-dashboard → login as last resort) instead of implying "signed out";
+  added `skip-waiting` message handler for the update prompt.
+- `pwa.js` — visible "new version available → Refresh" prompt when a service
+  worker is waiting (no more silent `skipWaiting` hijack); fixed offline banner
+  shown when `navigator.onLine` goes false.
+- `manifest.json` — absolute `scope: "/"`, `orientation: "any"` (guard tablets
+  benefit from landscape), `display_override` added.
+- All pages — cache-busters bumped (`tailwind.css ?v=44`, `script.js ?v=44`,
+  `shell.js/theme.js ?v=33`, `pwa.js ?v=2`).
+
+**Accessibility**
+- `script.js` — global modal focus trap: Tab cycles inside any open
+  `.modal-veil[aria-modal]` and focus returns to the trigger on close (one
+  delegated listener covers every dialog).
+- `script.js` — validation errors wired with `aria-describedby` + `role="alert"`
+  when `markInvalid` fires (`.field-err` messages were invisible to AT).
+- `script.js` — wizard steppers set `aria-current="step"` on the current step.
+- `shell.js` — tabs/sheet links no longer emit `aria-current="false"` (attribute
+  only rendered when true); "approver only" badge title dropped (visible text).
+- `visitor-new-visit.html` / `staff-new-visit.html` / `guard-checkin.html` —
+  photo fields got real `<label for>`; readonly account inputs announce
+  `aria-readonly="true"` with a visible explanation.
+- `superadmin-users.html` — read-only Super Admin privilege labels given
+  aria-labels (title-only hints are unusable on touch).
+- `tailwind.css` — `--k-slate` darkened `#94A3B8` → `#64748B` (table metadata
+  now passes WCAG 1.4.3 4.5:1 on white).
+- `theme.js` — BM/ENG language toggle hidden until translations are wired (a
+  switch that flips but translates nothing is a broken promise); restore the
+  block when i18n lands.
+- `tailwind.css` — landscape short-screen tabbar keeps its labels (shrinks
+  instead of hiding them; icon-only tabs have no tooltips in a PWA).
+- Success modals show a check icon instead of an info icon.
+
+**Forms & UX**
+- Photo capture buttons ("Take photo") now mark the photo as captured in the
+  mock — the required-photo error previously blocked reviewers with no way
+  forward; hints explain the real app opens the camera.
+- `visitor-new-visit.html` — policy "Read the policy" buttons moved outside the
+  checkbox `<label>` (interactive-inside-label is invalid and toggles the
+  checkbox in some browsers); each checkbox explains it unlocks after reading;
+  disabled Submit explains the gate ("Submit unlocks once both policies are
+  read and agreed to").
+- `script.js` — Cancel on a partially-filled wizard confirms before discarding.
+- `visitor-new-visit.html` — host combo toggle keyboard-accessible (removed
+  `tabindex="-1"`) and the locked host field explains it needs a department.
+- `shell.js` — navigation skeleton mock delay cut 800ms → 300ms; skeleton
+  hides page content with the `hidden` attribute + `aria-busy` (was
+  `style.display`, which stayed in the accessibility tree).
+
+**Navigation & content**
+- `shell.js` — visible "Admin" entry in the staff app bar for admin/super-admin
+  accounts (admin tools were buried two taps deep in the More sheet); footer
+  copyright year generated from the clock.
+- `script.js` — dashboards compute the time-of-day greeting ("Selamat pagi /
+  tengah hari / petang / malam") and today's date live instead of hardcoded
+  stale strings.
+- `login.html` — helpdesk email is a `mailto:` link; Guard SAJ role card got a
+  distinct scan-frame icon (was identical to Internal Staff's monitor icon).
+- "Mock only" copy softened to "Demo placeholder — loads here at integration"
+  across photo modals/hints; `visitor-new-visit.html` dropdown comment
+  numbering fixed (#3 duplicate); KPI label "Rejected (see remark)" →
+  "Rejected — view remark".
+
+---
+
 ## [Unreleased]
 
 ### Changed — production brand alignment (2026-12-22)

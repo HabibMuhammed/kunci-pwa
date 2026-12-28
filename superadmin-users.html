@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>User management | Kunci</title>
-<link rel="stylesheet" href="tailwind.css?v=43">
+<link rel="stylesheet" href="tailwind.css?v=44">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#FDF9FA">
 <meta name="theme-color" content="#1E293B" media="(prefers-color-scheme: dark)">
-<link rel="apple-touch-icon" href="assets/icon-192.png">
-<script src="theme.js?v=32"></script>
+<link rel="apple-touch-icon" href="assets/prod-icon-192.png">
+<script src="theme.js?v=33"></script>
 </head>
 <body>
 
@@ -89,7 +89,7 @@
           <div class="ur-line2">
             <label class="check ur-priv"><input type="checkbox" data-priv="approver" checked><span>Approver</span></label>
             <label class="check ur-priv"><input type="checkbox" data-priv="admin" checked><span>Admin</span></label>
-            <label class="check ur-priv ur-priv-ro" title="Super admin is managed in Microsoft Entra ID — read-only">
+            <label class="check ur-priv ur-priv-ro" title="Super admin is managed in Microsoft Entra ID — read-only" aria-label="Super admin (read-only — managed in Microsoft Entra ID)">
               <input type="checkbox" data-priv="superadmin" checked disabled><span>S. Admin</span>
             </label>
           </div>
@@ -104,7 +104,7 @@
           <div class="ur-line2">
             <label class="check ur-priv"><input type="checkbox" data-priv="approver" checked><span>Approver</span></label>
             <label class="check ur-priv"><input type="checkbox" data-priv="admin"><span>Admin</span></label>
-            <label class="check ur-priv ur-priv-ro" title="Super admin is managed in Microsoft Entra ID — read-only">
+            <label class="check ur-priv ur-priv-ro" title="Super admin is managed in Microsoft Entra ID — read-only" aria-label="Super admin (read-only — managed in Microsoft Entra ID)">
               <input type="checkbox" data-priv="superadmin" disabled><span>S. Admin</span>
             </label>
           </div>
@@ -119,7 +119,7 @@
           <div class="ur-line2">
             <label class="check ur-priv"><input type="checkbox" data-priv="approver" checked><span>Approver</span></label>
             <label class="check ur-priv"><input type="checkbox" data-priv="admin"><span>Admin</span></label>
-            <label class="check ur-priv ur-priv-ro" title="Super admin is managed in Microsoft Entra ID — read-only">
+            <label class="check ur-priv ur-priv-ro" title="Super admin is managed in Microsoft Entra ID — read-only" aria-label="Super admin (read-only — managed in Microsoft Entra ID)">
               <input type="checkbox" data-priv="superadmin" disabled><span>S. Admin</span>
             </label>
           </div>
@@ -134,7 +134,7 @@
           <div class="ur-line2">
             <label class="check ur-priv"><input type="checkbox" data-priv="approver"><span>Approver</span></label>
             <label class="check ur-priv"><input type="checkbox" data-priv="admin"><span>Admin</span></label>
-            <label class="check ur-priv ur-priv-ro" title="Super admin is managed in Microsoft Entra ID — read-only">
+            <label class="check ur-priv ur-priv-ro" title="Super admin is managed in Microsoft Entra ID — read-only" aria-label="Super admin (read-only — managed in Microsoft Entra ID)">
               <input type="checkbox" data-priv="superadmin" disabled><span>S. Admin</span>
             </label>
           </div>
@@ -149,7 +149,7 @@
           <div class="ur-line2">
             <label class="check ur-priv"><input type="checkbox" data-priv="approver"><span>Approver</span></label>
             <label class="check ur-priv"><input type="checkbox" data-priv="admin"><span>Admin</span></label>
-            <label class="check ur-priv ur-priv-ro" title="Super admin is managed in Microsoft Entra ID — read-only">
+            <label class="check ur-priv ur-priv-ro" title="Super admin is managed in Microsoft Entra ID — read-only" aria-label="Super admin (read-only — managed in Microsoft Entra ID)">
               <input type="checkbox" data-priv="superadmin" disabled><span>S. Admin</span>
             </label>
           </div>
@@ -164,7 +164,7 @@
           <div class="ur-line2">
             <label class="check ur-priv"><input type="checkbox" data-priv="approver"><span>Approver</span></label>
             <label class="check ur-priv"><input type="checkbox" data-priv="admin"><span>Admin</span></label>
-            <label class="check ur-priv ur-priv-ro" title="Super admin is managed in Microsoft Entra ID — read-only">
+            <label class="check ur-priv ur-priv-ro" title="Super admin is managed in Microsoft Entra ID — read-only" aria-label="Super admin (read-only — managed in Microsoft Entra ID)">
               <input type="checkbox" data-priv="superadmin" disabled><span>S. Admin</span>
             </label>
           </div>
@@ -188,7 +188,7 @@
     <div class="modal-b">
       <div class="notice info" role="status" style="margin-top:0">
         <span class="n-ic" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m8.5 12.2 2.4 2.4 4.6-5.2"/></svg>
         </span>
         <div>Grant KUNCI access to an existing SAJ Entra ID account. The user signs in with Microsoft Entra ID.</div>
       </div>
@@ -224,8 +224,8 @@
 <!-- Toast region -->
 <div class="toast-wrap" id="toasts" aria-live="polite"></div>
 
-<script src="shell.js?v=32"></script>
-<script src="script.js?v=43"></script>
-<script src="pwa.js?v=1"></script>
+<script src="shell.js?v=33"></script>
+<script src="script.js?v=44"></script>
+<script src="pwa.js?v=2"></script>
 </body>
 </html>

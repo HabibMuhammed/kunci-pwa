@@ -122,7 +122,8 @@
      Pure White #FFFFFF · Soft Slate #94A3B8 */
   --k-gold:    #FF8FAB;       /* Soft Rose Pink — unlocked shackle arc, active states & primary CTAs */
   --k-gold-deep: #B94A63;     /* readable rose for text on white (contrast-safe derivation) */
-  --k-slate:   #94A3B8;       /* Soft Slate — secondary labels, dividers, table metadata */
+  --k-slate:   #64748B;       /* Soft Slate — secondary labels, dividers, table metadata
+                                 (darkened from #94A3B8: 4.7:1 on white, passes WCAG 1.4.3 for small text) */
   --k-ink:     #1E293B;       /* Deep Charcoal — uppercase wordmark, headings, dark surfaces */
   --k-ink-2:   #475569;
   --k-ink-3:   #64748B;
@@ -216,7 +217,6 @@
 [data-theme="dark"] .site-chip { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.18); color: #E2E8F0; }
 [data-theme="dark"] .btn { color: #E2E8F0; }
 [data-theme="dark"] .btn-primary { background: var(--k-gold-deep); color: #FFFFFF; }
-[data-theme="dark"] .btn-primary:hover { background: #A03E55; }
 [data-theme="dark"] .btn-primary:hover { background: #FFA5BC; }
 [data-theme="dark"] .btn-dark { background: #E2E8F0; color: #16213B !important; }
 [data-theme="dark"] .role-card:hover .role-ic { background: rgba(255,143,171,.25); color: #FFB3C6; }
@@ -319,6 +319,22 @@
 @media (max-width: 640px) {
   .theme-toggle { top: 10px; right: 10px; width: 40px; height: 40px; }
 }
+
+/* decorative login padlock: themed via currentColor + tokens so it
+   adapts to dark mode (the hero mark previously hardcoded rose/navy
+   fills and turned invisible on the dark canvas) */
+.padlock-ring { stroke: rgba(255,143,171,.35); }
+.padlock-shackle { stroke: var(--k-gold); }
+.padlock-body rect { fill: #1E293B; }
+.padlock-key { fill: var(--k-gold); }
+[data-theme="dark"] .padlock-body rect { fill: #31415F; }
+
+/* policy acknowledgement: checkbox label and its "Read the policy"
+   action kept as siblings (a button nested inside a label toggles
+   the checkbox in some browsers), with a hint under each */
+.check-wrap { display: flex; flex-direction: column; gap: 6px; }
+.check-wrap .read-policy-link { align-self: flex-start; }
+.check-wrap .field-hint { margin: 0; font-size: 11.5px; }
 
 /* Language toggle (BM/ENG) — sibling of the theme toggle, top-right.
    Sits 56px left of the theme toggle so the two read as one control
@@ -1101,6 +1117,20 @@ textarea.input { min-height: 96px; resize: vertical; }
 .appbar .theme-toggle { width: 40px; height: 40px; border-radius: 10px; }
 .appbar .lang-toggle { height: 40px; min-width: 40px; padding: 0 10px; border-radius: 10px; }
 
+/* admin entry point in the app bar: a compact shield + "Admin" pill
+   that deep-links into the admin tools (Audit Log) */
+.appbar-admin-link {
+  display: inline-flex; align-items: center; gap: 6px;
+  height: 40px; padding: 0 12px; border-radius: 10px;
+  font: 700 12.5px/1 'Kunci', 'Inter', sans-serif;
+  color: var(--k-nav-muted); background: none; border: 1px solid var(--k-line);
+  text-decoration: none; -webkit-tap-highlight-color: transparent;
+  transition: color var(--dur-1) var(--ease-out), background var(--dur-1) var(--ease-out);
+}
+.appbar-admin-link:hover, .appbar-admin-link:focus-visible { color: var(--k-gold-deep); background: var(--k-brand-50); }
+[data-theme="dark"] .appbar-admin-link { color: var(--k-ink-3); border-color: var(--k-line); }
+[data-theme="dark"] .appbar-admin-link:hover, [data-theme="dark"] .appbar-admin-link:focus-visible { color: var(--k-gold-deep); background: rgba(255,143,171,.12); }
+
 /* Bottom tab bar: fixed, safe-area aware, frosted-glass surface.
    5 slots on the visitor shell — the center slot is a raised circular
    FAB (New Visit). Tab labels hide on very short screens so the bar
@@ -1116,7 +1146,12 @@ textarea.input { min-height: 96px; resize: vertical; }
   box-shadow: 0 -8px 24px rgba(30,41,59,.35);
   user-select: none; -webkit-user-select: none;
 }
-@media (max-height: 480px) { .tabbar .tab-link span { display: none; } }
+/* very short screens keep the labels but shrink the bar — icon-only
+   tabs lose meaning without labels and no tooltip exists in a PWA */
+@media (max-height: 480px) {
+  .tabbar .tab-link { min-height: 44px; padding: 4px 4px 3px; }
+  .tabbar .tab-link span { font-size: 9px; }
+}
 
 /* tab items: icon over label — production look: muted slate labels
    on the navy bar, active tab in Soft Rose Pink with a pink glow */
@@ -1295,6 +1330,22 @@ textarea.input { min-height: 96px; resize: vertical; }
   background: rgba(21,128,61,.12); color: var(--k-green);
 }
 .notif .notif-ic svg { flex-shrink: 0; }
+
+/* offline banner: fixed under the app bar, shown by pwa.js when
+   navigator.onLine goes false — essential feedback for a guard-post
+   tool used at remote sites */
+.offline-banner {
+  position: fixed; left: 12px; right: 12px; top: 64px; z-index: 60;
+  display: flex; align-items: center; gap: 10px;
+  border-radius: 14px; padding: 10px 14px;
+  font: 600 13px/1.4 'Kunci', 'Inter', sans-serif;
+  background: var(--k-amber-bg); color: var(--k-amber);
+  border: 1px solid rgba(180, 83, 9, .3);
+  box-shadow: var(--sh-2);
+  transition: transform var(--dur-2) var(--ease-out), opacity var(--dur-2) var(--ease-out);
+}
+.offline-banner.hidden { display: none; }
+[data-theme="dark"] .offline-banner { background: rgba(251,191,36,.14); }
 .notif .notif-pill {
   display: inline-flex; align-items: center; gap: 6px;
   margin-left: auto; flex-shrink: 0;

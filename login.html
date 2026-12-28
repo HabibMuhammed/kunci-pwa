@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Sign in | Kunci</title>
-<link rel="stylesheet" href="tailwind.css?v=43">
+<link rel="stylesheet" href="tailwind.css?v=44">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#FDF9FA">
 <meta name="theme-color" content="#1E293B" media="(prefers-color-scheme: dark)">
-<link rel="apple-touch-icon" href="assets/icon-192.png">
-<script src="theme.js?v=32"></script>
+<link rel="apple-touch-icon" href="assets/prod-icon-192.png">
+<script src="theme.js?v=33"></script>
 </head>
 <body>
 
@@ -38,17 +38,17 @@
     <!-- decorative padlock — closed at rest; script.js adds .padlock-open
          when sign-in is verified and the shackle swings open before redirect -->
     <svg class="padlock-hero absolute -right-24 -top-24 w-[420px] h-[420px] opacity-[.55] float-y" id="padlock-hero" viewBox="0 0 200 200" fill="none" aria-hidden="true">
-      <circle cx="100" cy="100" r="86" stroke="rgba(255,143,171,.35)" stroke-width="1.5"/>
-      <path class="padlock-shackle" d="M70 96V64a30 30 0 0 1 60 0v32" stroke="#FF8FAB" stroke-width="10" stroke-linecap="round"/>
+      <circle cx="100" cy="100" r="86" class="padlock-ring" stroke-width="1.5"/>
+      <path class="padlock-shackle" d="M70 96V64a30 30 0 0 1 60 0v32" stroke-width="10" stroke-linecap="round"/>
       <g class="padlock-body">
-        <rect x="52" y="96" width="96" height="78" rx="14" fill="#1E293B"/>
-        <circle cx="100" cy="128" r="9" fill="#FF8FAB"/><rect x="96.5" y="128" width="7" height="20" rx="3.5" fill="#FF8FAB"/>
+        <rect x="52" y="96" width="96" height="78" rx="14"/>
+        <circle cx="100" cy="128" r="9" class="padlock-key"/><rect x="96.5" y="128" width="7" height="20" rx="3.5" class="padlock-key"/>
       </g>
     </svg>
 
     <div class="relative">
       <img src="assets/kunci-logo-lockup-reversed.svg" width="172" height="44" alt="KUNCI" class="logo-flip" data-src-light="assets/kunci-logo-lockup.svg">
-      <p class="text-[13px] text-ink-3 mt-2" style="color:#AAB4C4">Visitor pass for Ranhill SAJ sites</p>
+      <p class="text-[13px] text-ink-3 mt-2">Visitor pass for Ranhill SAJ sites</p>
     </div>
 
     <div class="relative max-w-md">
@@ -73,11 +73,11 @@
            script.js animates it open on sign-in like the desktop one -->
       <div class="padlock-mobile" aria-hidden="true">
         <svg class="padlock-hero float-y" id="padlock-hero-mobile" viewBox="0 0 200 200" width="128" height="128" fill="none">
-          <circle cx="100" cy="100" r="86" stroke="rgba(255,143,171,.35)" stroke-width="3"/>
-          <path class="padlock-shackle" d="M70 96V64a30 30 0 0 1 60 0v32" stroke="#FF8FAB" stroke-width="11" stroke-linecap="round"/>
+          <circle cx="100" cy="100" r="86" class="padlock-ring" stroke-width="3"/>
+          <path class="padlock-shackle" d="M70 96V64a30 30 0 0 1 60 0v32" stroke-width="11" stroke-linecap="round"/>
           <g class="padlock-body">
-            <rect x="52" y="96" width="96" height="78" rx="14" fill="#1E293B"/>
-            <circle cx="100" cy="128" r="9" fill="#FF8FAB"/><rect x="96.5" y="128" width="7" height="20" rx="3.5" fill="#FF8FAB"/>
+            <rect x="52" y="96" width="96" height="78" rx="14"/>
+            <circle cx="100" cy="128" r="9" class="padlock-key"/><rect x="96.5" y="128" width="7" height="20" rx="3.5" class="padlock-key"/>
           </g>
         </svg>
       </div>
@@ -110,7 +110,7 @@
 
           <button type="button" class="role-card" data-role="guard">
             <span class="role-ic" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 22h8m-4-4v4M16 9h.01M8 9h3l1.5 2H16m0 0-1 3h-2"/></svg>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M8 12h8"/></svg>
             </span>
             <span>
               <span class="block font-bold text-[14.5px]">Guard SAJ</span>
@@ -130,7 +130,7 @@
         </div>
 
         <p class="text-center text-[12px] text-ink-3 mt-8 flex items-center justify-center gap-1.5">
-          Trouble signing in? Contact the helpdesk at kunci@ranhill.com.my
+          Trouble signing in? Contact the helpdesk at <a class="text-gold-deep underline" href="mailto:kunci@ranhill.com.my">kunci@ranhill.com.my</a>
         </p>
       </section>
 
@@ -197,7 +197,7 @@
 <!-- Toast region -->
 <div class="toast-wrap" id="toasts" aria-live="polite"></div>
 
-<script src="script.js?v=43"></script>
-<script src="pwa.js?v=1"></script>
+<script src="script.js?v=44"></script>
+<script src="pwa.js?v=2"></script>
 </body>
 </html>
