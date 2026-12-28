@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Apply for a visit | Kunci</title>
-<link rel="stylesheet" href="tailwind.css?v=44">
+<link rel="stylesheet" href="tailwind.css?v=48">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#FDF9FA">
 <meta name="theme-color" content="#1E293B" media="(prefers-color-scheme: dark)">
@@ -85,37 +85,40 @@
         </div>
 
         <!-- Dropdown #2 — district, dependent on #1 -->
-        <div class="field" id="f-loc-district">
-          <label for="nv-loc-district">District *</label>
+        <div class="field cascade-child locked" id="f-loc-district" data-cascade-parent="nv-loc-type">
+          <label for="nv-loc-district"><span class="lock-ic" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>District *</label>
           <select class="select" id="nv-loc-district" disabled>
             <option value="">Select type of location first</option>
           </select>
+          <p class="cascade-wait"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="cascade-wait-text">Select type of location first</span></p>
           <p class="field-err">Select a district</p>
         </div>
 
         <!-- Dropdown #3 — location, dependent on #2 -->
-        <div class="field" id="f-loc-2">
-          <label for="nv-loc">Location *</label>
+        <div class="field cascade-child locked" id="f-loc-2" data-cascade-parent="nv-loc-district">
+          <label for="nv-loc"><span class="lock-ic" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>Location *</label>
           <select class="select" id="nv-loc" disabled>
             <option value="">Select district first</option>
           </select>
+          <p class="cascade-wait"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="cascade-wait-text">Select a district first</span></p>
           <p class="field-err">Select a location</p>
         </div>
 
-        <!-- Dropdown #4 — department -->
-        <div class="field">
-          <label for="nv-dept">Department *</label>
-          <select class="select" id="nv-dept">
-            <option value="">Select department</option>
+        <!-- Dropdown #4 — department, child of location -->
+        <div class="field cascade-child locked" id="f-dept" data-cascade-parent="nv-loc">
+          <label for="nv-dept"><span class="lock-ic" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>Department *</label>
+          <select class="select" id="nv-dept" disabled>
+            <option value="">Select location first</option>
             <option>Operations</option><option>Engineering</option><option>Finance</option><option>HR</option><option>HSE</option>
           </select>
+          <p class="cascade-wait"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="cascade-wait-text">Select a location first</span></p>
           <p class="field-err">Select a department</p>
         </div>
 
-        <!-- Dropdown #4 — dependent on #3; searchable so the host
+        <!-- Dropdown #5 — dependent on #4; searchable so the host
              can be found by typing a name -->
-        <div class="field" id="f-host">
-          <label for="nv-host">Host (staff to visit) *</label>
+        <div class="field cascade-child locked" id="f-host" data-cascade-parent="nv-dept">
+          <label for="nv-host"><span class="lock-ic" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>Host (staff to visit) *</label>
           <div class="combo" id="nv-host-combo">
             <input class="input" id="nv-host" type="text" autocomplete="off"
                    placeholder="Select department first" disabled
@@ -123,9 +126,13 @@
             <button type="button" class="combo-toggle" id="nv-host-toggle" aria-label="Browse hosts">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
             </button>
-            <ul class="combo-list hidden" id="nv-host-list" role="listbox" aria-label="Hosts"></ul>
+            <ul class="combo-list hidden" id="nv-host-list" role="listbox" aria-label="Hosts">
+              <li class="combo-search-row" role="presentation">
+                <input type="text" class="combo-search" placeholder="Search staff…" aria-label="Search hosts" tabindex="-1">
+              </li>
+            </ul>
           </div>
-          <p class="field-hint">Locked until a department is chosen — hosts are listed per department.</p>
+          <p class="cascade-wait"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="cascade-wait-text">Select a department first</span></p>
           <p class="field-err">Select a host</p>
         </div>
 
@@ -295,8 +302,8 @@
 <!-- Toast region -->
 <div class="toast-wrap" id="toasts" aria-live="polite"></div>
 
-<script src="shell.js?v=33"></script>
-<script src="script.js?v=44"></script>
+<script src="shell.js?v=35"></script>
+<script src="script.js?v=48"></script>
 <script src="pwa.js?v=2"></script>
 </body>
 </html>

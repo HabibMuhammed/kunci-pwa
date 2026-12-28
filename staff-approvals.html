@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Approvals | Kunci</title>
-<link rel="stylesheet" href="tailwind.css?v=44">
+<link rel="stylesheet" href="tailwind.css?v=48">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#FDF9FA">
 <meta name="theme-color" content="#1E293B" media="(prefers-color-scheme: dark)">
@@ -113,6 +113,35 @@
           </div>
           <div class="row-actions"><button type="button" class="btn btn-sm" data-request-detail>View details</button><button type="button" class="btn btn-approve btn-sm" data-approve>Approve</button><button type="button" class="btn btn-reject btn-sm" data-reject>Reject</button></div>
         </div>
+
+        <!-- already-approved applications: kept listed so the approver
+             can still open their details; excluded from bulk selection -->
+        <div class="flex items-center gap-3" style="margin:6px 4px 2px">
+          <span class="text-[12px] text-ink-3" style="font-weight:600">Approved — history</span>
+          <span style="flex:1; height:1px; background:var(--k-line, #e2e2e2)"></span>
+        </div>
+        <div class="visit-row" data-req="KUNCI-DEMO-013" data-approved="1">
+          <div class="photo-group"><button type="button" class="history-photo" data-photo="visitor" aria-label="View visitor photo (from application)">
+            <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 21v-1a7.5 7.5 0 0 1 15 0v1"/></svg>
+          </button></div>
+          <div class="flex-1 min-w-[200px]">
+            <div class="v-ref">KUNCI-DEMO-013 • <span class="badge badge-approved">Approved</span></div>
+            <div class="v-site">Faizal bin Karim • Ranhill Utilities</div>
+            <div class="v-meta">01 Dec 2026 • 09:00 – 10:30</div>
+          </div>
+          <div class="row-actions"><button type="button" class="btn btn-sm" data-request-detail>View details</button></div>
+        </div>
+        <div class="visit-row" data-req="KUNCI-DEMO-014" data-approved="1">
+          <div class="photo-group"><button type="button" class="history-photo" data-photo="visitor" aria-label="View visitor photo (from application)">
+            <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 21v-1a7.5 7.5 0 0 1 15 0v1"/></svg>
+          </button></div>
+          <div class="flex-1 min-w-[200px]">
+            <div class="v-ref">KUNCI-DEMO-014 • <span class="badge badge-approved">Approved</span></div>
+            <div class="v-site">Mei Ling Sample • Pump House Kulai</div>
+            <div class="v-meta">01 Dec 2026 • 11:00 – 12:00</div>
+          </div>
+          <div class="row-actions"><button type="button" class="btn btn-sm" data-request-detail>View details</button></div>
+        </div>
       </div>
 
     </div>
@@ -148,6 +177,8 @@
         <dt>Visit date &amp; time</dt><dd id="rq-when">—</dd>
         <dt>Requested</dt><dd id="rq-requested">—</dd>
       </dl>
+      <div id="rq-st-approvers"></div>
+      <div id="rq-chronology"></div>
       <div class="flex gap-3" style="margin-top:18px">
         <button type="button" class="btn btn-approve btn-lg" style="flex:1" id="rq-approve">Approve</button>
         <button type="button" class="btn btn-reject btn-lg" style="flex:1" id="rq-reject">Reject</button>
@@ -248,8 +279,8 @@
 <!-- Toast region -->
 <div class="toast-wrap" id="toasts" aria-live="polite"></div>
 
-<script src="shell.js?v=33"></script>
-<script src="script.js?v=44"></script>
+<script src="shell.js?v=35"></script>
+<script src="script.js?v=48"></script>
 <script src="pwa.js?v=2"></script>
 </body>
 </html>

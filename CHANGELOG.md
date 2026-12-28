@@ -1,13 +1,96 @@
-# Changelog — KUNCI VMS Mockup
+## [0.7.0] — 2026-12-28
 
-All notable changes to the static multi-page mockup in this folder are documented here.
-Format is based on [Keep a Changelog](https://keepachangelog.com/), dates are YYYY-MM-DD.
+### Added — feature parity with the web mockup (ports of mockup 0.6.x)
 
-> **Note on history:** this folder was not under version control, so early entries
-> below were reconstructed from file modification timestamps and code inspection.
-> Every change made from now on must be added to this file.
+- **`superadmin-guards.html` (new) / `script.js` / `shell.js`** — **Guard
+  Management** for the super admin (new More-sheet section item). Lists the SAJ
+  accounts granted guard-post sign-in as two-line cards (name · email ·
+  assigned location) with a text search + location filter + clear, an
+  **Add guard** modal (validates the SAJ email `@saj.com.my` + location),
+  an **Edit guard** modal pre-filled with the row's email and location, and a
+  **Remove access** confirm modal. `TODO(integration)` markers for
+  POST/PATCH/DELETE `/api/admin/guards`.
+- **`superadmin-workflow.html` (new) / `script.js` / `tailwind.css`** —
+  **Approval Workflow** for the Sasaran Tinggi dual-approver model: two
+  collapsible sections (animated 0fr↔1fr, per-section counters).
+  · *Sasaran Tinggi Approvers* — one card per high-security location
+  (live from the shared LOC_DATA) with its Approver 1 → Approver 2 pair,
+  each slot a **searchable combobox** (filter-as-you-type, ↑/↓+Enter,
+  popup portaled to `<body>` so the collapse animation never clips it),
+  completeness badges and a two-step chain preview note.
+  · *All Approvers* — every approver and the slots they hold (chips).
+  Assigning a person frees the slot's previous holder (one owner per slot).
+  The page is shared by the System Admin and Super Admin sections — the
+  nav highlight and subtitle follow the section entered from
+  (`kunci-nav-section` memory, same rule as Audit Log).
+- **`script.js` — Sasaran Tinggi data model** — `LOC_DATA` entries carry
+  `st: true`; `stTag()` shield pill, `sasaranTinggiLocations()`,
+  `isSasaranTinggi()`, `ST_ASSIGN`/`ST_SLOTS`/`stPairFor()`/`stNameFor()`,
+  `ST_APPROVERS` roster, and localStorage persistence
+  (`kunci-loc-data-v1`) with cross-tab `storage` re-render.
+- **`superadmin-configuration.html` / `script.js`** — **Sasaran Tinggi
+  checkbox** in the Add-location and Modify-location modals; the location
+  table shows the shield tag on flagged rows; adds/edits/rename/district
+  changes persist to the shared dataset (`stPersistLocData`) so the
+  Approval Workflow page and visit-form data stay in sync across tabs.
+- **`staff-approvals.html` / `script.js`** — the request-detail modal now
+  shows the **approval chronology** timeline (`.chrono`, same style as the
+  guard pages) and, for Sasaran Tinggi locations, the live
+  **Approver 1 / Approver 2 rows** with the shield tag.
+- **`guard-checkin.html` / `guard-visits.html` / `script.js`** —
+  **visit-window gating**: a **Demo clock** (time input) in each page head
+  simulates the guard-post time (default 10:30). Scans outside the 09:00–12:00
+  demo window are rejected with an error toast and the wizard stays on the
+  scan step; step 2 shows a live window status line; Check in is blocked
+  outside the window and the success modal reports the check-in time. On the
+  visits list, the check-out modal shows a red notice and keeps Check Out
+  disabled while the demo clock is outside the visit's window (pass-returned
+  checkbox still required); the checkout time in the success message uses the
+  demo clock. `TODO(integration)`: replace the demo clock with the real
+  guard-post time.
+- **`visitor-new-visit.html` / `staff-new-visit.html` / `script.js` /
+  `tailwind.css`** — **fluid dependent-dropdown cascade** (now the full
+  5-level chain type → district → location → department → host).
+  Locked levels keep readable contrast with a **⏱ Waiting on <parent>**
+  hint; tapping a locked level gently pulses the prerequisite (gold ring,
+  2 pulses), scrolls it into view and focuses it; unlocking plays a soft
+  settle reveal; `prefers-reduced-motion` fallback replaces the pulse with a
+  static ring.
+- **`visitor-new-visit.html` / `staff-new-visit.html` / `script.js` /
+  `tailwind.css`** — **search bar inside the host dropdown**
+  (`.combo-search`): filters the same list, ArrowUp/Down + Enter selection,
+  Escape clears the query before closing, preserved across re-renders.
+- **`superadmin-users.html` / `script.js`** — one-time **privilege tier
+  coherence pass** on load: super admin rows get Admin+Approver checked,
+  admin rows get Approver checked (super admin ⇒ admin ⇒ approver).
+- **`login.html` / `script.js`** — **staff-tier sub-step** (mockup-only):
+  Internal Staff SAJ now opens a tier choice (Normal Staff / System Admin /
+  Super Admin) before the Entra sign-in; the picked tier is stored in
+  `sessionStorage` and drives which admin sections the shell shows.
+- **`sw.js`** — the two new pages are precached; cache bumped to
+  `kunci-vms-pwa-v5`.
 
----
+### Changed — parity with the web mockup
+
+- **`shell.js` / `tailwind.css`** — removed the "admin"/"super admin"
+  shield badges from the System Admin and Super Admin sheet items (the
+  section labels alone distinguish the tiers); dropped the unused
+  `.nav-role-tag-admin` / `.nav-role-tag-superadmin` styles.
+- **`shell.js`** — Super Admin section now also lists **Visit
+  Submissions** (staff-visits.html, highlighted when entered from the Super
+  Admin section), **Guard Management** and **Approval Workflow**; the System
+  Admin section gains its own Approval Workflow link; `staff-visits.html`
+  doubles as the Super Admin Visit Submissions screen.
+- **`script.js`** — the visit-form cascade is now 5 levels (department
+  unlocks from the chosen *location*); host combo disabled state handled by
+  the cascade helpers.
+
+### Fixed
+
+- **`login.html`** — Internal Staff role card uses the `internalstaff`
+  role id the tier flow expects (was `staff`, which skipped the tier step).
+- **Version bumps** — `tailwind.css ?v=48`, `script.js ?v=48`,
+  `shell.js ?v=35` on every page; `theme.js ?v=33`, `pwa.js ?v=2` unchanged.
 
 ## [0.6.0] — 2026-12-28
 
@@ -100,6 +183,10 @@ Format is based on [Keep a Changelog](https://keepachangelog.com/), dates are YY
   across photo modals/hints; `visitor-new-visit.html` dropdown comment
   numbering fixed (#3 duplicate); KPI label "Rejected (see remark)" →
   "Rejected — view remark".
+
+---
+
+
 
 ---
 
