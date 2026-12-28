@@ -1,6 +1,6 @@
 /* ============================================================
-   KUNCI · VMS mockup — page behaviour (multi-page mockup)
-   Pages: login.html · visitor-dashboard.html · visitor-new-visit.html
+   KUNCI • VMS mockup — page behaviour (multi-page mockup)
+   Pages: login.html • visitor-dashboard.html • visitor-new-visit.html
    Phase-1: simulated auth and data only. No real Entra ID
    redirect, password delivery, sessions or backend. Integration
    points are marked TODO below. Mock data is obviously synthetic
@@ -485,8 +485,8 @@
      Each page is its own HTML file: the shell (app bar + tab bar +
      More sheet) is built by shell.js with the right nav active, and
      this block only wires the handlers the page's DOM actually has.
-     Pages: visitor-dashboard.html · visitor-my-visit.html ·
-     visitor-my-account.html · helpdesk.html ·
+     Pages: visitor-dashboard.html • visitor-my-visit.html •
+     visitor-my-account.html • helpdesk.html •
      visitor-new-visit.html
      ============================================================ */
   if (document.body.contains($('#shell')) && window.KUNCI_SHELL) {
@@ -605,19 +605,19 @@
        Resolved and drops the button. */
     var tkList = $('#tickets-body');
     if (tkList) {
-      /* mock timestamp in the mockup's shared "02 Dec 2026 · 08:41"
+      /* mock timestamp in the mockup's shared "02 Dec 2026 • 08:41"
          format; production would use the server's resolve time */
       function formatNowStamp() {
         var d = new Date();
         var months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
         function pad(n) { return (n < 10 ? '0' : '') + n; }
         return pad(d.getDate()) + ' ' + months[d.getMonth()] + ' ' + d.getFullYear() +
-          ' · ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+          ' • ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
       }
       var TICKETS = [
-        { ref: 'KUNCI-DEMO-101', email: 'sample.visitor@example.com', detail: 'Cannot sign in with Google after changing phone.', submitted: '02 Dec 2026 · 08:41', order: 202612020841, status: 'open' },
-        { ref: 'KUNCI-DEMO-102', email: 'sample.staff.b@saj.com.my', detail: 'Entra ID sign-in loops back to the role selection screen.', submitted: '01 Dec 2026 · 16:20', order: 202612011620, status: 'open' },
-        { ref: 'KUNCI-DEMO-099', email: 'sample.guard@saj.com.my', detail: 'QR scanner camera not available on the guard post tablet.', submitted: '28 Nov 2026 · 09:12', order: 202611280912, status: 'resolved', resolvedAt: '28 Nov 2026 · 13:45', resolver: 'Sample Staff A (Operations)', remark: 'Camera permission was blocked — enabled in the tablet settings.' }
+        { ref: 'KUNCI-DEMO-101', email: 'sample.visitor@example.com', detail: 'Cannot sign in with Google after changing phone.', submitted: '02 Dec 2026 • 08:41', order: 202612020841, status: 'open' },
+        { ref: 'KUNCI-DEMO-102', email: 'sample.staff.b@saj.com.my', detail: 'Entra ID sign-in loops back to the role selection screen.', submitted: '01 Dec 2026 • 16:20', order: 202612011620, status: 'open' },
+        { ref: 'KUNCI-DEMO-099', email: 'sample.guard@saj.com.my', detail: 'QR scanner camera not available on the guard post tablet.', submitted: '28 Nov 2026 • 09:12', order: 202611280912, status: 'resolved', resolvedAt: '28 Nov 2026 • 13:45', resolver: 'Sample Staff A (Operations)', remark: 'Camera permission was blocked — enabled in the tablet settings.' }
       ];
       var tkFilter = { q: '', sort: 'newest' };
       var tkVisible = TICKETS.slice();
@@ -631,7 +631,7 @@
           : '<span class="badge badge-completed">Resolved</span>';
       }
       function tkRow(t) {
-        var resolverLine = (t.status === 'resolved' && t.resolver) ? ' · Resolved by ' + t.resolver : '';
+        var resolverLine = (t.status === 'resolved' && t.resolver) ? ' • Resolved by ' + t.resolver : '';
         return '<tr data-ticket="' + t.ref + '">' +
           '<td>' + t.ref + '</td>' +
           '<td class="t-meta">' + t.email + '</td>' +
@@ -756,7 +756,7 @@
 
     /* User Management (approver assignment) — system admin
        (systemadmin-users.html). Same two-line card layout as the super
-       admin page: name · email · department on the left, privilege
+       admin page: name • email • department on the left, privilege
        checkboxes on the right. Only the Approver checkbox is editable —
        Admin and S. Admin are read-only (managed by a super admin / in
        Entra ID). Toggling Approver saves immediately. Search, filter
@@ -817,14 +817,14 @@
     var afBody = $('#af-body');
     if (afBody) {
       var AUDIT_EVENTS = [
-        { date: '2026-12-02', ts: '02 Dec 2026 · 09:15', actor: 'Sample Approver (HSE)', action: 'approved', label: 'Visit approved', detail: 'KUNCI-DEMO-013 · QR pass emailed to the visitor' },
-        { date: '2026-12-02', ts: '02 Dec 2026 · 08:41', actor: 'sample.visitor@example.com', action: 'ticket', label: 'Helpdesk ticket', detail: 'KUNCI-DEMO-101 · sign-in issue reported' },
-        { date: '2026-12-01', ts: '01 Dec 2026 · 17:32', actor: 'Sample Staff A (Operations)', action: 'role', label: 'Role changed', detail: 'Sample Staff D (HR) — approver rights granted (delegation)' },
-        { date: '2026-12-01', ts: '01 Dec 2026 · 09:04', actor: 'Sample Guard', action: 'checkin', label: 'Visitor checked in', detail: 'KUNCI-DEMO-001 · vehicle photo recorded' },
-        { date: '2026-11-30', ts: '30 Nov 2026 · 16:48', actor: 'Sample Approver (Engineering)', action: 'rejected', label: 'Visit rejected', detail: 'KUNCI-DEMO-009 · remark: visit window clashes with maintenance' },
-        { date: '2026-11-30', ts: '30 Nov 2026 · 10:05', actor: 'Sample Guard', action: 'checkout', label: 'Visitor checked out', detail: 'KUNCI-DEMO-008' },
-        { date: '2026-11-28', ts: '28 Nov 2026 · 09:12', actor: 'sample.guard@saj.com.my', action: 'ticket', label: 'Helpdesk ticket', detail: 'KUNCI-DEMO-099 · QR scanner issue reported' },
-        { date: '2026-11-28', ts: '28 Nov 2026 · 11:30', actor: 'Sample Staff A (Operations)', action: 'role', label: 'Role changed', detail: 'Sample Staff E (Engineering) — approver rights granted' }
+        { date: '2026-12-02', ts: '02 Dec 2026 • 09:15', actor: 'Sample Approver (HSE)', action: 'approved', label: 'Visit approved', detail: 'KUNCI-DEMO-013 • QR pass emailed to the visitor' },
+        { date: '2026-12-02', ts: '02 Dec 2026 • 08:41', actor: 'sample.visitor@example.com', action: 'ticket', label: 'Helpdesk ticket', detail: 'KUNCI-DEMO-101 • sign-in issue reported' },
+        { date: '2026-12-01', ts: '01 Dec 2026 • 17:32', actor: 'Sample Staff A (Operations)', action: 'role', label: 'Role changed', detail: 'Sample Staff D (HR) — approver rights granted (delegation)' },
+        { date: '2026-12-01', ts: '01 Dec 2026 • 09:04', actor: 'Sample Guard', action: 'checkin', label: 'Visitor checked in', detail: 'KUNCI-DEMO-001 • vehicle photo recorded' },
+        { date: '2026-11-30', ts: '30 Nov 2026 • 16:48', actor: 'Sample Approver (Engineering)', action: 'rejected', label: 'Visit rejected', detail: 'KUNCI-DEMO-009 • remark: visit window clashes with maintenance' },
+        { date: '2026-11-30', ts: '30 Nov 2026 • 10:05', actor: 'Sample Guard', action: 'checkout', label: 'Visitor checked out', detail: 'KUNCI-DEMO-008' },
+        { date: '2026-11-28', ts: '28 Nov 2026 • 09:12', actor: 'sample.guard@saj.com.my', action: 'ticket', label: 'Helpdesk ticket', detail: 'KUNCI-DEMO-099 • QR scanner issue reported' },
+        { date: '2026-11-28', ts: '28 Nov 2026 • 11:30', actor: 'Sample Staff A (Operations)', action: 'role', label: 'Role changed', detail: 'Sample Staff E (Engineering) — approver rights granted' }
       ];
       var afFilter = { q: '', from: '', to: '', actions: [], sort: 'newest' }; // actions: [] = all
       var afVisible = AUDIT_EVENTS.slice();
@@ -915,8 +915,8 @@
     }
 
     /* User privileges — super admin (superadmin-users.html). Internal SAJ
-       staff list (Entra ID accounts) shown as two-line cards: name ·
-       email · department on the first line, Approver / Admin / S. Admin
+       staff list (Entra ID accounts) shown as two-line cards: name •
+       email • department on the first line, Approver / Admin / S. Admin
        checkboxes on the second (S. Admin read-only — managed in Entra
        ID). Toggling a checkbox saves immediately. Search, filter by
        department and privileges, clear, and an add-user modal. */
@@ -1087,11 +1087,11 @@
         var list = CFG_LISTS[cfgList];
         $('#cfg-hint').textContent = list.label + ' — ' + list.items.length + ' item' + (list.items.length === 1 ? '' : 's') + '. Drag the grip or use the arrows to reorder.';
         $('#cfg-th-name').textContent = cfgIsLocation() ? 'Location' : list.label;
-        $('#cfg-th-meta').textContent = cfgIsLocation() ? 'Type of location · District' : 'Used in';
+        $('#cfg-th-meta').textContent = cfgIsLocation() ? 'Type of location • District' : 'Used in';
         var rows = list.items.map(function (item, i) {
           var name = cfgIsLocation() ? item.name : item;
           var meta = cfgIsLocation()
-            ? item.parent + ' · ' + (item.district || '—')
+            ? item.parent + ' • ' + (item.district || '—')
             : (list.label === 'Purpose of Visit' ? 'Purpose dropdown (step 2)' : (list.label === 'Department' ? 'Department dropdown (step 2)' : (list.label === 'District' ? 'District dropdown (step 2)' : 'Location dropdown (step 2)')));
           return '<tr data-cfg-index="' + i + '" draggable="true">' +
             '<td class="cfg-cell"><span class="cfg-grip" data-cfg-grip="' + i + '" title="Drag to reorder" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="5" r="1.6"/><circle cx="15" cy="5" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="19" r="1.6"/><circle cx="15" cy="19" r="1.6"/></svg></span>' + name + '</td>' +
@@ -1409,35 +1409,35 @@
     var dModal = $('#detail-modal');
     if (dModal) {
       var MY_VISITS = {
-        'KUNCI-DEMO-001': { status: 'approved', visitor: 'Sample Visitor', type: 'School / University — SMK Taman Universiti 2', host: 'Sample Approver (Operations)', dept: 'Operations', purpose: 'Meeting', loc: 'WTP Sg Layang · LRA/WTP', when: '17 Nov 2026 · 09:00 – 12:00', approvedBy: 'Sample Approver (HSE)', chronology: [
-          { label: 'Visit submitted', ts: '14 Nov 2026 · 10:22', by: 'Sample Visitor' },
-          { label: 'Visit approved', ts: '14 Nov 2026 · 16:05', by: 'Sample Approver (HSE)' }
+        'KUNCI-DEMO-001': { status: 'approved', visitor: 'Sample Visitor', type: 'School / University — SMK Taman Universiti 2', host: 'Sample Approver (Operations)', dept: 'Operations', purpose: 'Meeting', loc: 'WTP Sg Layang • LRA/WTP', when: '17 Nov 2026 • 09:00 – 12:00', approvedBy: 'Sample Approver (HSE)', chronology: [
+          { label: 'Visit submitted', ts: '14 Nov 2026 • 10:22', by: 'Sample Visitor' },
+          { label: 'Visit approved', ts: '14 Nov 2026 • 16:05', by: 'Sample Approver (HSE)' }
         ] },
-        'KUNCI-DEMO-002': { status: 'pending', visitor: 'Sample Visitor', type: 'School / University — SMK Taman Universiti 2', host: 'Sample Staff A (Operations)', dept: 'Operations', purpose: 'Site visit', loc: 'WTP Semangar · LRA/WTP', when: '21 Nov 2026 · 14:00 – 17:00', chronology: [
-          { label: 'Visit submitted', ts: '30 Nov 2026 · 09:14', by: 'Sample Visitor' },
+        'KUNCI-DEMO-002': { status: 'pending', visitor: 'Sample Visitor', type: 'School / University — SMK Taman Universiti 2', host: 'Sample Staff A (Operations)', dept: 'Operations', purpose: 'Site visit', loc: 'WTP Semangar • LRA/WTP', when: '21 Nov 2026 • 14:00 – 17:00', chronology: [
+          { label: 'Visit submitted', ts: '30 Nov 2026 • 09:14', by: 'Sample Visitor' },
           { label: 'Pending approval', ts: '—', by: 'Waiting for ' + 'Sample Staff A (Operations)' }
         ] },
-        'KUNCI-DEMO-003': { status: 'completed', visitor: 'Sample Visitor', type: 'School / University — SMK Taman Universiti 2', host: 'Sample Staff C (Finance)', dept: 'Finance', purpose: 'Document drop-off', loc: 'FMD Office, HQ · HQ', when: '03 Nov 2026 · 10:00 – 11:00', approvedBy: 'Sample Staff C (Finance) (delegated)', checkedIn: '10:05', checkedOut: '10:52', chronology: [
-          { label: 'Visit submitted', ts: '31 Oct 2026 · 15:40', by: 'Sample Visitor' },
-          { label: 'Visit approved', ts: '01 Nov 2026 · 08:31', by: 'Sample Staff C (Finance) (delegated)' },
-          { label: 'Checked in at guard post', ts: '03 Nov 2026 · 10:05', by: 'Sample Guard' },
-          { label: 'Checked out at guard post', ts: '03 Nov 2026 · 10:52', by: 'Sample Guard' }
+        'KUNCI-DEMO-003': { status: 'completed', visitor: 'Sample Visitor', type: 'School / University — SMK Taman Universiti 2', host: 'Sample Staff C (Finance)', dept: 'Finance', purpose: 'Document drop-off', loc: 'FMD Office, HQ • HQ', when: '03 Nov 2026 • 10:00 – 11:00', approvedBy: 'Sample Staff C (Finance) (delegated)', checkedIn: '10:05', checkedOut: '10:52', chronology: [
+          { label: 'Visit submitted', ts: '31 Oct 2026 • 15:40', by: 'Sample Visitor' },
+          { label: 'Visit approved', ts: '01 Nov 2026 • 08:31', by: 'Sample Staff C (Finance) (delegated)' },
+          { label: 'Checked in at guard post', ts: '03 Nov 2026 • 10:05', by: 'Sample Guard' },
+          { label: 'Checked out at guard post', ts: '03 Nov 2026 • 10:52', by: 'Sample Guard' }
         ] },
-        'KUNCI-DEMO-004': { status: 'rejected', visitor: 'Sample Visitor', type: 'Contractor — XYZ Works Sdn Bhd', host: 'Sample Approver (Engineering)', dept: 'Engineering', purpose: 'Construction', loc: 'WTP Congok · LRA/WTP', when: '28 Oct 2026 · 08:00 – 17:00', rejectedBy: 'Sample Approver (Engineering)', remark: 'Visit window clashes with scheduled shutdown works', chronology: [
-          { label: 'Visit submitted', ts: '25 Oct 2026 · 11:02', by: 'Sample Visitor' },
-          { label: 'Visit rejected', ts: '26 Oct 2026 · 09:47', by: 'Sample Approver (Engineering)' }
+        'KUNCI-DEMO-004': { status: 'rejected', visitor: 'Sample Visitor', type: 'Contractor — XYZ Works Sdn Bhd', host: 'Sample Approver (Engineering)', dept: 'Engineering', purpose: 'Construction', loc: 'WTP Congok • LRA/WTP', when: '28 Oct 2026 • 08:00 – 17:00', rejectedBy: 'Sample Approver (Engineering)', remark: 'Visit window clashes with scheduled shutdown works', chronology: [
+          { label: 'Visit submitted', ts: '25 Oct 2026 • 11:02', by: 'Sample Visitor' },
+          { label: 'Visit rejected', ts: '26 Oct 2026 • 09:47', by: 'Sample Approver (Engineering)' }
         ] },
-        'KUNCI-DEMO-020': { status: 'approved', visitor: 'Sample Staff A (Operations)', type: 'SAJ / Group — Ranhill SAJ', host: 'Sample Approver (Operations)', dept: 'Operations', purpose: 'Meeting', loc: 'WTP Sg Layang · LRA/WTP', when: '02 Dec 2026 · 09:00 – 12:00', approvedBy: 'Sample Approver (HSE)', chronology: [
-          { label: 'Visit submitted', ts: '29 Nov 2026 · 14:18', by: 'Sample Staff A (Operations)' },
-          { label: 'Visit approved', ts: '30 Nov 2026 · 08:52', by: 'Sample Approver (HSE)' }
+        'KUNCI-DEMO-020': { status: 'approved', visitor: 'Sample Staff A (Operations)', type: 'SAJ / Group — Ranhill SAJ', host: 'Sample Approver (Operations)', dept: 'Operations', purpose: 'Meeting', loc: 'WTP Sg Layang • LRA/WTP', when: '02 Dec 2026 • 09:00 – 12:00', approvedBy: 'Sample Approver (HSE)', chronology: [
+          { label: 'Visit submitted', ts: '29 Nov 2026 • 14:18', by: 'Sample Staff A (Operations)' },
+          { label: 'Visit approved', ts: '30 Nov 2026 • 08:52', by: 'Sample Approver (HSE)' }
         ] },
-        'KUNCI-DEMO-021': { status: 'pending', visitor: 'Sample Staff A (Operations)', type: 'SAJ / Group — Ranhill SAJ', host: 'Sample Staff C (Finance)', dept: 'Finance', purpose: 'Meeting', loc: 'HQ Johor Bahru · HQ', when: '05 Dec 2026 · 10:00 – 11:00', chronology: [
-          { label: 'Visit submitted', ts: '02 Dec 2026 · 11:36', by: 'Sample Staff A (Operations)' },
+        'KUNCI-DEMO-021': { status: 'pending', visitor: 'Sample Staff A (Operations)', type: 'SAJ / Group — Ranhill SAJ', host: 'Sample Staff C (Finance)', dept: 'Finance', purpose: 'Meeting', loc: 'HQ Johor Bahru • HQ', when: '05 Dec 2026 • 10:00 – 11:00', chronology: [
+          { label: 'Visit submitted', ts: '02 Dec 2026 • 11:36', by: 'Sample Staff A (Operations)' },
           { label: 'Pending approval', ts: '—', by: 'Waiting for Sample Staff C (Finance)' }
         ] },
-        'KUNCI-DEMO-022': { status: 'rejected', visitor: 'Sample Staff A (Operations)', type: 'SAJ / Group — Ranhill SAJ', host: 'Sample Staff B (Engineering)', dept: 'Engineering', purpose: 'Site visit', loc: 'Depot Parit Raja · Depot', when: '20 Nov 2026 · 14:00 – 17:00', rejectedBy: 'Sample Staff B (Engineering)', remark: 'Visit window clashing with shutdown works', chronology: [
-          { label: 'Visit submitted', ts: '17 Nov 2026 · 16:09', by: 'Sample Staff A (Operations)' },
-          { label: 'Visit rejected', ts: '18 Nov 2026 · 10:24', by: 'Sample Staff B (Engineering)' }
+        'KUNCI-DEMO-022': { status: 'rejected', visitor: 'Sample Staff A (Operations)', type: 'SAJ / Group — Ranhill SAJ', host: 'Sample Staff B (Engineering)', dept: 'Engineering', purpose: 'Site visit', loc: 'Depot Parit Raja • Depot', when: '20 Nov 2026 • 14:00 – 17:00', rejectedBy: 'Sample Staff B (Engineering)', remark: 'Visit window clashing with shutdown works', chronology: [
+          { label: 'Visit submitted', ts: '17 Nov 2026 • 16:09', by: 'Sample Staff A (Operations)' },
+          { label: 'Visit rejected', ts: '18 Nov 2026 • 10:24', by: 'Sample Staff B (Engineering)' }
         ] }
       };
       function myStatusBadge(s) {
@@ -1513,7 +1513,7 @@
                 '<div class="qr-big" aria-label="Mock QR code">' +
                   '<svg viewBox="0 0 21 21" shape-rendering="crispEdges">' + cells + '</svg>' +
                 '</div>' +
-                '<div class="qr-line"><b>' + (v.loc || '—') + '</b> · ' + (v.when || '—') + '</div>' +
+                '<div class="qr-line"><b>' + (v.loc || '—') + '</b> • ' + (v.when || '—') + '</div>' +
                 myStatusBadge('approved') +
                 '<p class="qr-hint">Show this pass to the guard at the post for scanning.</p>' +
               '</div>' +
@@ -1560,7 +1560,7 @@
 
   /* ============================================================
      NEW VISIT (visitor-new-visit.html) — 3-stage wizard
-     Stage 1 Visitor Details · Stage 2 Visit Details ·
+     Stage 1 Visitor Details • Stage 2 Visit Details •
      Stage 3 Review & Acknowledgement (gates Submit)
      (the shell for this page is built by the shared block above)
      ============================================================ */
@@ -2169,7 +2169,7 @@
     if (gPhModal && gPhotoBtn) {
       gPhotoBtn.addEventListener('click', function () {
         $('#photo-modal-title').textContent = 'Visitor photo';
-        $('#photo-modal-sub').textContent = ($('#rv-ref').textContent || 'KUNCI-DEMO-001') + ' · from the application';
+        $('#photo-modal-sub').textContent = ($('#rv-ref').textContent || 'KUNCI-DEMO-001') + ' • from the application';
         gPhModal.classList.remove('hidden');
         $('#photo-modal-close').focus();
       });
@@ -2197,27 +2197,27 @@
       // history (checked out)
       'KUNCI-DEMO-004': { visitor: 'Ravi a/l Sample', date: '17 Nov 2026', mins: 8 * 60 + 12, checkedIn: '08:12', window: '08:00 – 17:00', checkedOut: '16:48',
         events: [
-          { t: 'Visit application submitted', d: '16 Nov 2026 · 15:20', m: 'By visitor via web' },
-          { t: 'Approved', d: '16 Nov 2026 · 17:02', m: 'By <b>Sample Approver (Engineering)</b>' },
-          { t: 'QR pass scanned at guard post', d: '17 Nov 2026 · 08:12', m: 'By <b>Sample Guard</b>' },
-          { t: 'Checked in', d: '17 Nov 2026 · 08:12', m: 'Visitor photo taken at the guard post' },
-          { t: 'Checked out', d: '17 Nov 2026 · 16:48', m: 'By <b>Sample Guard</b>' }
+          { t: 'Visit application submitted', d: '16 Nov 2026 • 15:20', m: 'By visitor via web' },
+          { t: 'Approved', d: '16 Nov 2026 • 17:02', m: 'By <b>Sample Approver (Engineering)</b>' },
+          { t: 'QR pass scanned at guard post', d: '17 Nov 2026 • 08:12', m: 'By <b>Sample Guard</b>' },
+          { t: 'Checked in', d: '17 Nov 2026 • 08:12', m: 'Visitor photo taken at the guard post' },
+          { t: 'Checked out', d: '17 Nov 2026 • 16:48', m: 'By <b>Sample Guard</b>' }
         ] },
       'KUNCI-DEMO-003': { visitor: 'Aisyah binti Sample', date: '16 Nov 2026', mins: 10 * 60 + 5, checkedIn: '10:05', window: '10:00 – 11:00', checkedOut: '10:52',
         events: [
-          { t: 'Visit application submitted', d: '15 Nov 2026 · 09:40', m: 'By visitor via web' },
-          { t: 'Approved', d: '15 Nov 2026 · 11:15', m: 'By <b>Sample Staff D (HR)</b> (delegated)' },
-          { t: 'QR pass scanned at guard post', d: '16 Nov 2026 · 10:05', m: 'By <b>Sample Guard</b>' },
-          { t: 'Checked in', d: '16 Nov 2026 · 10:05', m: 'Visitor photo taken at the guard post' },
-          { t: 'Checked out', d: '16 Nov 2026 · 10:52', m: 'By <b>Sample Guard</b>' }
+          { t: 'Visit application submitted', d: '15 Nov 2026 • 09:40', m: 'By visitor via web' },
+          { t: 'Approved', d: '15 Nov 2026 • 11:15', m: 'By <b>Sample Staff D (HR)</b> (delegated)' },
+          { t: 'QR pass scanned at guard post', d: '16 Nov 2026 • 10:05', m: 'By <b>Sample Guard</b>' },
+          { t: 'Checked in', d: '16 Nov 2026 • 10:05', m: 'Visitor photo taken at the guard post' },
+          { t: 'Checked out', d: '16 Nov 2026 • 10:52', m: 'By <b>Sample Guard</b>' }
         ] },
       'KUNCI-DEMO-002': { visitor: 'Lim Wei Sample', date: '15 Nov 2026', mins: 9 * 60 + 28, checkedIn: '09:28', window: '09:30 – 11:30', checkedOut: '11:40',
         events: [
-          { t: 'Visit application submitted', d: '14 Nov 2026 · 14:05', m: 'By visitor via web' },
-          { t: 'Approved', d: '14 Nov 2026 · 16:30', m: 'By <b>Sample Approver (HSE)</b>' },
-          { t: 'QR pass scanned at guard post', d: '15 Nov 2026 · 09:28', m: 'By <b>Sample Guard</b>' },
-          { t: 'Checked in', d: '15 Nov 2026 · 09:28', m: 'Visitor photo taken at the guard post' },
-          { t: 'Checked out', d: '15 Nov 2026 · 11:40', m: 'By <b>Sample Guard</b>' }
+          { t: 'Visit application submitted', d: '14 Nov 2026 • 14:05', m: 'By visitor via web' },
+          { t: 'Approved', d: '14 Nov 2026 • 16:30', m: 'By <b>Sample Approver (HSE)</b>' },
+          { t: 'QR pass scanned at guard post', d: '15 Nov 2026 • 09:28', m: 'By <b>Sample Guard</b>' },
+          { t: 'Checked in', d: '15 Nov 2026 • 09:28', m: 'Visitor photo taken at the guard post' },
+          { t: 'Checked out', d: '15 Nov 2026 • 11:40', m: 'By <b>Sample Guard</b>' }
         ] }
     };
     var coRef = null;
@@ -2285,7 +2285,7 @@
     var CAR_SVG = '<svg viewBox="0 0 24 24" width="110" height="110" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14M3 17v-5l2-5h11l4 5v5a1 1 0 0 1-1 1h-1"/><circle cx="7.5" cy="17" r="2"/><circle cx="16.5" cy="17" r="2"/><path d="M7 12h9"/></svg>';
     function openPhoto(kind, ref) {
       $('#photo-modal-title').textContent = kind === 'vehicle' ? 'Vehicle photo' : 'Visitor photo';
-      $('#photo-modal-sub').textContent = ref + (kind === 'vehicle' ? ' · at check-in' : ' · from the application');
+      $('#photo-modal-sub').textContent = ref + (kind === 'vehicle' ? ' • at check-in' : ' • from the application');
       $('#photo-view-body').innerHTML = kind === 'vehicle' ? CAR_SVG : PERSON_SVG;
       phModal.classList.remove('hidden');
       $('#photo-modal-close').focus();
@@ -2313,7 +2313,7 @@
       var v = VISITS[ref] || { visitor: '—', date: '', checkedIn: '—', window: '—' };
       $('#co-ref').textContent = ref;
       $('#co-visitor').textContent = v.visitor;
-      $('#co-in').textContent = (v.date ? v.date + ' · ' : '') + v.checkedIn;
+      $('#co-in').textContent = (v.date ? v.date + ' • ' : '') + v.checkedIn;
       $('#co-window').textContent = v.window;
       if (coPassReturned) {
         coPassReturned.checked = false;
@@ -2365,7 +2365,7 @@
           });
         }
         var inMeta = rowEl.querySelectorAll('.v-meta');
-        if (inMeta.length > 1) inMeta[inMeta.length - 1].textContent = (v.date || '') + ' · Checked in ' + v.checkedIn + ' · Checked out just now';
+        if (inMeta.length > 1) inMeta[inMeta.length - 1].textContent = (v.date || '') + ' • Checked in ' + v.checkedIn + ' • Checked out just now';
         histEl.insertBefore(rowEl, histEl.firstChild);
       }
       $('#guard-modal-msg').innerHTML = 'Visit <b>' + coRef + '</b> closed — <b>' + v.visitor + '</b> checked out.';
@@ -2393,35 +2393,35 @@
     var GH_VISITS = [
       { ref: 'KUNCI-DEMO-004', date: '2026-11-17', disp: '17 Nov 2026', visitor: 'Ravi a/l Sample', org: 'XYZ Works Sdn Bhd', purpose: 'Construction', loc: 'WTP Congok', window: '08:00 – 17:00', checkedIn: '08:12', checkedOut: '16:48',
         events: [
-          { t: 'Visit application submitted', d: '16 Nov 2026 · 15:20', m: 'By visitor via web' },
-          { t: 'Approved', d: '16 Nov 2026 · 17:02', m: 'By <b>Sample Approver (Engineering)</b>' },
-          { t: 'QR pass scanned at guard post', d: '17 Nov 2026 · 08:12', m: 'By <b>Sample Guard</b>' },
-          { t: 'Checked in', d: '17 Nov 2026 · 08:12', m: 'Vehicle photo taken at the guard post' },
-          { t: 'Checked out', d: '17 Nov 2026 · 16:48', m: 'By <b>Sample Guard</b>' }
+          { t: 'Visit application submitted', d: '16 Nov 2026 • 15:20', m: 'By visitor via web' },
+          { t: 'Approved', d: '16 Nov 2026 • 17:02', m: 'By <b>Sample Approver (Engineering)</b>' },
+          { t: 'QR pass scanned at guard post', d: '17 Nov 2026 • 08:12', m: 'By <b>Sample Guard</b>' },
+          { t: 'Checked in', d: '17 Nov 2026 • 08:12', m: 'Vehicle photo taken at the guard post' },
+          { t: 'Checked out', d: '17 Nov 2026 • 16:48', m: 'By <b>Sample Guard</b>' }
         ] },
       { ref: 'KUNCI-DEMO-003', date: '2026-11-16', disp: '16 Nov 2026', visitor: 'Aisyah binti Sample', org: 'FMD Office, HQ', purpose: 'Document drop-off', loc: 'HQ Johor Bahru', window: '10:00 – 11:00', checkedIn: '10:05', checkedOut: '10:52',
         events: [
-          { t: 'Visit application submitted', d: '15 Nov 2026 · 09:40', m: 'By visitor via web' },
-          { t: 'Approved', d: '15 Nov 2026 · 11:15', m: 'By <b>Sample Staff D (HR)</b> (delegated)' },
-          { t: 'QR pass scanned at guard post', d: '16 Nov 2026 · 10:05', m: 'By <b>Sample Guard</b>' },
-          { t: 'Checked in', d: '16 Nov 2026 · 10:05', m: 'Vehicle photo taken at the guard post' },
-          { t: 'Checked out', d: '16 Nov 2026 · 10:52', m: 'By <b>Sample Guard</b>' }
+          { t: 'Visit application submitted', d: '15 Nov 2026 • 09:40', m: 'By visitor via web' },
+          { t: 'Approved', d: '15 Nov 2026 • 11:15', m: 'By <b>Sample Staff D (HR)</b> (delegated)' },
+          { t: 'QR pass scanned at guard post', d: '16 Nov 2026 • 10:05', m: 'By <b>Sample Guard</b>' },
+          { t: 'Checked in', d: '16 Nov 2026 • 10:05', m: 'Vehicle photo taken at the guard post' },
+          { t: 'Checked out', d: '16 Nov 2026 • 10:52', m: 'By <b>Sample Guard</b>' }
         ] },
       { ref: 'KUNCI-DEMO-002', date: '2026-11-15', disp: '15 Nov 2026', visitor: 'Lim Wei Sample', org: 'Depot Senai', purpose: 'Meeting', loc: 'Depot Senai', window: '09:30 – 11:30', checkedIn: '09:28', checkedOut: '11:40',
         events: [
-          { t: 'Visit application submitted', d: '14 Nov 2026 · 14:05', m: 'By visitor via web' },
-          { t: 'Approved', d: '14 Nov 2026 · 16:30', m: 'By <b>Sample Approver (HSE)</b>' },
-          { t: 'QR pass scanned at guard post', d: '15 Nov 2026 · 09:28', m: 'By <b>Sample Guard</b>' },
-          { t: 'Checked in', d: '15 Nov 2026 · 09:28', m: 'Vehicle photo taken at the guard post' },
-          { t: 'Checked out', d: '15 Nov 2026 · 11:40', m: 'By <b>Sample Guard</b>' }
+          { t: 'Visit application submitted', d: '14 Nov 2026 • 14:05', m: 'By visitor via web' },
+          { t: 'Approved', d: '14 Nov 2026 • 16:30', m: 'By <b>Sample Approver (HSE)</b>' },
+          { t: 'QR pass scanned at guard post', d: '15 Nov 2026 • 09:28', m: 'By <b>Sample Guard</b>' },
+          { t: 'Checked in', d: '15 Nov 2026 • 09:28', m: 'Vehicle photo taken at the guard post' },
+          { t: 'Checked out', d: '15 Nov 2026 • 11:40', m: 'By <b>Sample Guard</b>' }
         ] },
       { ref: 'KUNCI-DEMO-006', date: '2026-11-12', disp: '12 Nov 2026', visitor: 'Kavitha a/p Sample', org: 'Agency Johor Bahru', purpose: 'Meeting', loc: 'Agency Johor Bahru', window: '09:00 – 10:30', checkedIn: '09:02', checkedOut: '10:35',
         events: [
-          { t: 'Visit application submitted', d: '11 Nov 2026 · 10:15', m: 'By visitor via web' },
-          { t: 'Approved', d: '11 Nov 2026 · 14:20', m: 'By <b>Sample Approver (Operations)</b>' },
-          { t: 'QR pass scanned at guard post', d: '12 Nov 2026 · 09:02', m: 'By <b>Sample Guard</b>' },
-          { t: 'Checked in', d: '12 Nov 2026 · 09:02', m: 'Vehicle photo taken at the guard post' },
-          { t: 'Checked out', d: '12 Nov 2026 · 10:35', m: 'By <b>Sample Guard</b>' }
+          { t: 'Visit application submitted', d: '11 Nov 2026 • 10:15', m: 'By visitor via web' },
+          { t: 'Approved', d: '11 Nov 2026 • 14:20', m: 'By <b>Sample Approver (Operations)</b>' },
+          { t: 'QR pass scanned at guard post', d: '12 Nov 2026 • 09:02', m: 'By <b>Sample Guard</b>' },
+          { t: 'Checked in', d: '12 Nov 2026 • 09:02', m: 'Vehicle photo taken at the guard post' },
+          { t: 'Checked out', d: '12 Nov 2026 • 10:35', m: 'By <b>Sample Guard</b>' }
         ] }
     ];
 
@@ -2438,9 +2438,9 @@
         '<button type="button" class="history-photo" data-photo="vehicle" aria-label="View vehicle photo (at check-in)">' + GH_CAR + '</button>' +
         '<div class="flex-1 min-w-[200px]">' +
           '<div class="v-ref">' + v.ref + '</div>' +
-          '<div class="v-site">' + v.visitor + ' · ' + v.org + '</div>' +
-          '<div class="v-meta">' + v.purpose + ' · ' + v.loc + '</div>' +
-          '<div class="v-meta">' + v.disp + ' · Checked in ' + v.checkedIn + ' · Checked out ' + v.checkedOut + '</div>' +
+          '<div class="v-site">' + v.visitor + ' • ' + v.org + '</div>' +
+          '<div class="v-meta">' + v.purpose + ' • ' + v.loc + '</div>' +
+          '<div class="v-meta">' + v.disp + ' • Checked in ' + v.checkedIn + ' • Checked out ' + v.checkedOut + '</div>' +
         '</div>' +
         '<span class="badge badge-completed">Checked out</span>' +
         '<button type="button" class="btn btn-sm" data-gh-chronology>Chronology</button>' +
@@ -2481,7 +2481,7 @@
       var v = GH_VISITS.filter(function (x) { return x.ref === ref; })[0];
       if (!v) return;
       $('#cr-ref').textContent = ref;
-      $('#cr-visitor').textContent = v.visitor + ' · ' + v.org;
+      $('#cr-visitor').textContent = v.visitor + ' • ' + v.org;
       $('#chrono-list').innerHTML = (v.events || []).map(function (ev, i, arr) {
         return '<li class="' + (i === arr.length - 1 ? 'done' : '') + '">' +
           '<div class="c-t">' + ev.t + '</div>' +
@@ -2507,7 +2507,7 @@
       var v = GH_VISITS.filter(function (x) { return x.ref === (row && row.getAttribute('data-visit')); })[0] || {};
       var kind = thumb.getAttribute('data-photo');
       $('#photo-modal-title').textContent = kind === 'vehicle' ? 'Vehicle photo' : 'Visitor photo';
-      $('#photo-modal-sub').textContent = (v.visitor || '—') + (kind === 'vehicle' ? ' · at check-in' : ' · from the application');
+      $('#photo-modal-sub').textContent = (v.visitor || '—') + (kind === 'vehicle' ? ' • at check-in' : ' • from the application');
       $('#photo-view-body').innerHTML = kind === 'vehicle' ? GH_CAR.replace('width="30" height="30"', 'width="110" height="110"') : GH_PERSON.replace('width="30" height="30"', 'width="110" height="110"');
       ghPhModal.classList.remove('hidden');
       $('#photo-modal-close').focus();
@@ -2535,21 +2535,21 @@
         visitor: 'Nurul Aina binti Hassan', org: 'SMK Taman Universiti 2',
         type: 'School / University — SMK Taman Universiti 2', mykad: '000000-00-0000',
         host: 'me (Operations)', purpose: 'School / University visit',
-        loc: 'WTP Sg Layang · LRA/WTP', when: '02 Dec 2026 · 09:00 – 12:00',
+        loc: 'WTP Sg Layang • LRA/WTP', when: '02 Dec 2026 • 09:00 – 12:00',
         requested: '30 Nov 2026', time: '09:00 – 12:00'
       },
       'KUNCI-DEMO-011': {
         visitor: 'Tan Weng Choon', org: 'ABC Construction Sdn Bhd',
         type: 'Contractor — ABC Construction Sdn Bhd', mykad: '000000-00-0001',
         host: 'me (Operations)', purpose: 'Contractor site visit',
-        loc: 'WTP Semangar · LRA/WTP', when: '03 Dec 2026 · 14:00 – 17:00',
+        loc: 'WTP Semangar • LRA/WTP', when: '03 Dec 2026 • 14:00 – 17:00',
         requested: '29 Nov 2026', time: '14:00 – 17:00'
       },
       'KUNCI-DEMO-012': {
         visitor: 'Siti Rahmah binti Omar', org: 'Jabatan Kerja Raya',
         type: 'Government — Jabatan Kerja Raya', mykad: '000000-00-0002',
         host: 'me (Operations)', purpose: 'Government — agency / department visit',
-        loc: 'HQ Johor Bahru · HQ', when: '04 Dec 2026 · 10:00 – 11:00',
+        loc: 'HQ Johor Bahru • HQ', when: '04 Dec 2026 • 10:00 – 11:00',
         requested: '28 Nov 2026', time: '10:00 – 11:00'
       }
     };
@@ -2567,7 +2567,7 @@
       var ref = row ? (row.getAttribute('data-req') || row.getAttribute('data-visit')) : '—';
       var v = REQUESTS[ref] || {};
       $('#photo-modal-title').textContent = 'Visitor photo';
-      $('#photo-modal-sub').textContent = (v.visitor || ref) + ' · from the application';
+      $('#photo-modal-sub').textContent = (v.visitor || ref) + ' • from the application';
       $('#photo-view-body').innerHTML = '<svg viewBox="0 0 24 24" width="110" height="110" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 21v-1a7.5 7.5 0 0 1 15 0v1"/></svg>';
       phModal2.classList.remove('hidden');
       $('#photo-modal-close').focus();
@@ -2585,7 +2585,7 @@
       rqRef = ref;
       var v = REQUESTS[ref] || {};
       $('#rq-ref').textContent = ref;
-      $('#rq-visitor').textContent = (v.visitor || '—') + (v.org ? ' · ' + v.org : '');
+      $('#rq-visitor').textContent = (v.visitor || '—') + (v.org ? ' • ' + v.org : '');
       $('#rq-type').textContent = v.type || '—';
       $('#rq-mykad').textContent = v.mykad || '—';
       $('#rq-host').textContent = v.host || '—';
@@ -2790,65 +2790,65 @@
     // chronology events + vehicle photo state follow the status (script.js renders).
     var SV_VISITS = [
       { ref: 'KUNCI-DEMO-010', date: '2026-12-02', disp: '02 Dec 2026', visitor: 'Nurul Aina binti Hassan', org: 'SMK Taman Universiti 2', type: 'School / University visit', host: 'me (Operations)', purpose: 'School / University visit', loc: 'WTP Sg Layang', time: '09:00 – 12:00', status: 'pending', chronology: [
-        { label: 'Visit application submitted', ts: '30 Nov 2026 · 14:22', by: 'By visitor via web' },
+        { label: 'Visit application submitted', ts: '30 Nov 2026 • 14:22', by: 'By visitor via web' },
         { label: 'Pending approval', ts: null, by: 'Waiting for me (Operations)' }
       ] },
       { ref: 'KUNCI-DEMO-011', date: '2026-12-03', disp: '03 Dec 2026', visitor: 'Tan Weng Choon', org: 'ABC Construction Sdn Bhd', type: 'Contractor', host: 'me (Operations)', purpose: 'Contractor site visit', loc: 'WTP Semangar', time: '14:00 – 17:00', status: 'pending', chronology: [
-        { label: 'Visit application submitted', ts: '01 Dec 2026 · 09:10', by: 'By visitor via web' },
+        { label: 'Visit application submitted', ts: '01 Dec 2026 • 09:10', by: 'By visitor via web' },
         { label: 'Pending approval', ts: null, by: 'Waiting for me (Operations)' }
       ] },
       { ref: 'KUNCI-DEMO-012', date: '2026-12-04', disp: '04 Dec 2026', visitor: 'Siti Rahmah binti Omar', org: 'Jabatan Kerja Raya', type: 'Government', host: 'me (Operations)', purpose: 'Agency / department visit', loc: 'HQ Johor Bahru', time: '10:00 – 11:00', status: 'pending', chronology: [
-        { label: 'Visit application submitted', ts: '02 Dec 2026 · 11:36', by: 'By visitor via web' },
+        { label: 'Visit application submitted', ts: '02 Dec 2026 • 11:36', by: 'By visitor via web' },
         { label: 'Pending approval', ts: null, by: 'Waiting for me (Operations)' }
       ] },
       { ref: 'KUNCI-DEMO-013', date: '2026-12-01', disp: '01 Dec 2026', visitor: 'Faizal bin Karim', org: 'Ranhill Utilities', type: 'SAJ / Group', host: 'me (Operations)', purpose: 'Meeting', loc: 'HQ Johor Bahru', time: '09:00 – 10:30', status: 'approved', chronology: [
-        { label: 'Visit application submitted', ts: '28 Nov 2026 · 10:14', by: 'By visitor via web' },
-        { label: 'Visit approved', ts: '29 Nov 2026 · 08:52', by: 'By me (Operations)' }
+        { label: 'Visit application submitted', ts: '28 Nov 2026 • 10:14', by: 'By visitor via web' },
+        { label: 'Visit approved', ts: '29 Nov 2026 • 08:52', by: 'By me (Operations)' }
       ] },
       { ref: 'KUNCI-DEMO-014', date: '2026-12-01', disp: '01 Dec 2026', visitor: 'Mei Ling Sample', org: 'Pump House Kulai', type: 'SAJ / Group', host: 'Sample Staff B (Engineering)', purpose: 'Site visit', loc: 'Pump House Kulai', time: '11:00 – 12:00', status: 'approved', chronology: [
-        { label: 'Visit application submitted', ts: '27 Nov 2026 · 16:40', by: 'By visitor via web' },
-        { label: 'Visit approved', ts: '28 Nov 2026 · 09:15', by: 'By Sample Staff B (Engineering)' }
+        { label: 'Visit application submitted', ts: '27 Nov 2026 • 16:40', by: 'By visitor via web' },
+        { label: 'Visit approved', ts: '28 Nov 2026 • 09:15', by: 'By Sample Staff B (Engineering)' }
       ] },
       { ref: 'KUNCI-DEMO-001', date: '2026-12-01', disp: '01 Dec 2026', visitor: 'Sample Visitor', org: 'SMK Taman Universiti 2', type: 'School / University visit', host: 'Sample Approver (Operations)', purpose: 'Meeting', loc: 'WTP Sg Layang', time: '09:00 – 12:00', status: 'checkedin', checkedIn: '09:04', vehiclePhoto: true, chronology: [
-        { label: 'Visit application submitted', ts: '28 Nov 2026 · 10:22', by: 'By visitor via web' },
-        { label: 'Visit approved', ts: '29 Nov 2026 · 08:30', by: 'By Sample Approver (Operations)' },
-        { label: 'QR pass scanned at guard post', ts: '01 Dec 2026 · 09:04', by: 'By Sample Guard' },
-        { label: 'Checked in', ts: '01 Dec 2026 · 09:04', by: 'Vehicle photo recorded' }
+        { label: 'Visit application submitted', ts: '28 Nov 2026 • 10:22', by: 'By visitor via web' },
+        { label: 'Visit approved', ts: '29 Nov 2026 • 08:30', by: 'By Sample Approver (Operations)' },
+        { label: 'QR pass scanned at guard post', ts: '01 Dec 2026 • 09:04', by: 'By Sample Guard' },
+        { label: 'Checked in', ts: '01 Dec 2026 • 09:04', by: 'Vehicle photo recorded' }
       ] },
       { ref: 'KUNCI-DEMO-008', date: '2026-11-30', disp: '30 Nov 2026', visitor: 'Chong Mei Sample', org: 'Depot Parit Raja', type: 'Contractor', host: 'Sample Staff C (Finance)', purpose: 'Document drop-off', loc: 'Depot Parit Raja', time: '10:00 – 11:00', status: 'checkedin', checkedIn: '10:22', chronology: [
-        { label: 'Visit application submitted', ts: '27 Nov 2026 · 13:05', by: 'By visitor via web' },
-        { label: 'Visit approved', ts: '28 Nov 2026 · 09:44', by: 'By Sample Staff C (Finance)' },
-        { label: 'QR pass scanned at guard post', ts: '30 Nov 2026 · 10:22', by: 'By Sample Guard' },
-        { label: 'Checked in', ts: '30 Nov 2026 · 10:22', by: 'Vehicle photo pending — add it in the details' }
+        { label: 'Visit application submitted', ts: '27 Nov 2026 • 13:05', by: 'By visitor via web' },
+        { label: 'Visit approved', ts: '28 Nov 2026 • 09:44', by: 'By Sample Staff C (Finance)' },
+        { label: 'QR pass scanned at guard post', ts: '30 Nov 2026 • 10:22', by: 'By Sample Guard' },
+        { label: 'Checked in', ts: '30 Nov 2026 • 10:22', by: 'Vehicle photo pending — add it in the details' }
       ] },
       { ref: 'KUNCI-DEMO-004', date: '2026-11-17', disp: '17 Nov 2026', visitor: 'Ravi a/l Sample', org: 'XYZ Works Sdn Bhd', type: 'Contractor', host: 'Sample Approver (Engineering)', purpose: 'Construction', loc: 'WTP Congok', time: '08:00 – 17:00', status: 'completed', checkedIn: '08:12', checkedOut: '16:48', vehiclePhoto: true, chronology: [
-        { label: 'Visit application submitted', ts: '16 Nov 2026 · 15:20', by: 'By visitor via web' },
-        { label: 'Visit approved', ts: '16 Nov 2026 · 17:02', by: 'By Sample Approver (Engineering)' },
-        { label: 'QR pass scanned at guard post', ts: '17 Nov 2026 · 08:12', by: 'By Sample Guard' },
-        { label: 'Checked in', ts: '17 Nov 2026 · 08:12', by: 'Vehicle photo recorded' },
-        { label: 'Checked out', ts: '17 Nov 2026 · 16:48', by: 'By Sample Guard · pass returned' }
+        { label: 'Visit application submitted', ts: '16 Nov 2026 • 15:20', by: 'By visitor via web' },
+        { label: 'Visit approved', ts: '16 Nov 2026 • 17:02', by: 'By Sample Approver (Engineering)' },
+        { label: 'QR pass scanned at guard post', ts: '17 Nov 2026 • 08:12', by: 'By Sample Guard' },
+        { label: 'Checked in', ts: '17 Nov 2026 • 08:12', by: 'Vehicle photo recorded' },
+        { label: 'Checked out', ts: '17 Nov 2026 • 16:48', by: 'By Sample Guard • pass returned' }
       ] },
       { ref: 'KUNCI-DEMO-003', date: '2026-11-16', disp: '16 Nov 2026', visitor: 'Aisyah binti Sample', org: 'FMD Office, HQ', type: 'Government', host: 'Sample Staff D (HR)', purpose: 'Document drop-off', loc: 'HQ Johor Bahru', time: '10:00 – 11:00', status: 'completed', checkedIn: '10:05', checkedOut: '10:52', vehiclePhoto: true, chronology: [
-        { label: 'Visit application submitted', ts: '15 Nov 2026 · 09:40', by: 'By visitor via web' },
-        { label: 'Visit approved', ts: '15 Nov 2026 · 11:15', by: 'By Sample Staff D (HR) (delegated)' },
-        { label: 'QR pass scanned at guard post', ts: '16 Nov 2026 · 10:05', by: 'By Sample Guard' },
-        { label: 'Checked in', ts: '16 Nov 2026 · 10:05', by: 'Vehicle photo recorded' },
-        { label: 'Checked out', ts: '16 Nov 2026 · 10:52', by: 'By Sample Guard · pass returned' }
+        { label: 'Visit application submitted', ts: '15 Nov 2026 • 09:40', by: 'By visitor via web' },
+        { label: 'Visit approved', ts: '15 Nov 2026 • 11:15', by: 'By Sample Staff D (HR) (delegated)' },
+        { label: 'QR pass scanned at guard post', ts: '16 Nov 2026 • 10:05', by: 'By Sample Guard' },
+        { label: 'Checked in', ts: '16 Nov 2026 • 10:05', by: 'Vehicle photo recorded' },
+        { label: 'Checked out', ts: '16 Nov 2026 • 10:52', by: 'By Sample Guard • pass returned' }
       ] },
       { ref: 'KUNCI-DEMO-002', date: '2026-11-15', disp: '15 Nov 2026', visitor: 'Lim Wei Sample', org: 'Depot Senai', type: 'SAJ / Group', host: 'Sample Approver (HSE)', purpose: 'Meeting', loc: 'Depot Senai', time: '09:30 – 11:30', status: 'completed', checkedIn: '09:28', checkedOut: '11:40', vehiclePhoto: true, chronology: [
-        { label: 'Visit application submitted', ts: '12 Nov 2026 · 14:18', by: 'By visitor via web' },
-        { label: 'Visit approved', ts: '13 Nov 2026 · 08:40', by: 'By Sample Approver (HSE)' },
-        { label: 'QR pass scanned at guard post', ts: '15 Nov 2026 · 09:28', by: 'By Sample Guard' },
-        { label: 'Checked in', ts: '15 Nov 2026 · 09:28', by: 'Vehicle photo recorded' },
-        { label: 'Checked out', ts: '15 Nov 2026 · 11:40', by: 'By Sample Guard · pass returned' }
+        { label: 'Visit application submitted', ts: '12 Nov 2026 • 14:18', by: 'By visitor via web' },
+        { label: 'Visit approved', ts: '13 Nov 2026 • 08:40', by: 'By Sample Approver (HSE)' },
+        { label: 'QR pass scanned at guard post', ts: '15 Nov 2026 • 09:28', by: 'By Sample Guard' },
+        { label: 'Checked in', ts: '15 Nov 2026 • 09:28', by: 'Vehicle photo recorded' },
+        { label: 'Checked out', ts: '15 Nov 2026 • 11:40', by: 'By Sample Guard • pass returned' }
       ] },
       { ref: 'KUNCI-DEMO-009', date: '2026-11-10', disp: '10 Nov 2026', visitor: 'Gopal a/l Sample', org: 'Agency Batu Pahat', type: 'Government', host: 'me (Operations)', purpose: 'Site visit', loc: 'Agency Batu Pahat', time: '11:00 – 13:00', status: 'rejected', remark: 'Visit window clashes with scheduled maintenance', chronology: [
-        { label: 'Visit application submitted', ts: '08 Nov 2026 · 09:22', by: 'By visitor via web' },
-        { label: 'Visit rejected', ts: '09 Nov 2026 · 10:05', by: 'By me (Operations)' }
+        { label: 'Visit application submitted', ts: '08 Nov 2026 • 09:22', by: 'By visitor via web' },
+        { label: 'Visit rejected', ts: '09 Nov 2026 • 10:05', by: 'By me (Operations)' }
       ] },
       { ref: 'KUNCI-DEMO-005', date: '2026-11-08', disp: '08 Nov 2026', visitor: 'Wan Ahmad Sample', org: 'Agency Johor Bahru', type: 'Government', host: 'me (Operations)', purpose: 'Meeting', loc: 'Agency Johor Bahru', time: '15:00 – 16:00', status: 'rejected', remark: 'Incomplete supporting documents', chronology: [
-        { label: 'Visit application submitted', ts: '06 Nov 2026 · 11:48', by: 'By visitor via web' },
-        { label: 'Visit rejected', ts: '07 Nov 2026 · 09:30', by: 'By me (Operations)' }
+        { label: 'Visit application submitted', ts: '06 Nov 2026 • 11:48', by: 'By visitor via web' },
+        { label: 'Visit rejected', ts: '07 Nov 2026 • 09:30', by: 'By me (Operations)' }
       ] }
     ];
     var SV_BADGE = {
@@ -2871,8 +2871,8 @@
         '<button type="button" class="history-photo" data-photo="visitor" aria-label="View visitor photo (from application)">' + PHOTO_SVG + '</button>' +
         '<div class="flex-1 min-w-[200px]">' +
           '<div class="v-ref">' + v.ref + '</div>' +
-          '<div class="v-site">' + v.visitor + ' · ' + v.org + '</div>' +
-          '<div class="v-meta">' + v.disp + ' · ' + v.time + '</div>' +
+          '<div class="v-site">' + v.visitor + ' • ' + v.org + '</div>' +
+          '<div class="v-meta">' + v.disp + ' • ' + v.time + '</div>' +
         '</div>' +
         '<span class="badge ' + b[0] + '">' + b[1] + '</span>' +
         '<button type="button" class="btn btn-sm" data-sv-detail>View details</button>' +
@@ -2909,12 +2909,12 @@
       var badge = $('#svd-status');
       badge.className = 'badge ' + b[0];
       badge.textContent = b[1];
-      $('#svd-visitor').textContent = v.visitor + ' · ' + v.org;
+      $('#svd-visitor').textContent = v.visitor + ' • ' + v.org;
       $('#svd-type').textContent = v.type;
       $('#svd-host').textContent = v.host;
       $('#svd-purpose').textContent = v.purpose;
       $('#svd-loc').textContent = v.loc;
-      $('#svd-when').textContent = v.disp + ' · ' + v.time;
+      $('#svd-when').textContent = v.disp + ' • ' + v.time;
       $('#svd-in').textContent = v.checkedIn || '—';
       $('#svd-out').textContent = v.checkedOut || '—';
       $('#svd-remark').textContent = v.remark || '—';
@@ -3030,7 +3030,7 @@
       var row = thumb.closest('.visit-row');
       var v = SV_VISITS.filter(function (x) { return x.ref === (row && row.getAttribute('data-visit')); })[0] || {};
       $('#photo-modal-title').textContent = 'Visitor photo';
-      $('#photo-modal-sub').textContent = (v.visitor || '—') + ' · from the application';
+      $('#photo-modal-sub').textContent = (v.visitor || '—') + ' • from the application';
       $('#photo-view-body').innerHTML = '<svg viewBox="0 0 24 24" width="110" height="110" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 21v-1a7.5 7.5 0 0 1 15 0v1"/></svg>';
       svPhModal.classList.remove('hidden');
       $('#photo-modal-close').focus();

@@ -1,5 +1,5 @@
 /* ============================================================
-   KUNCI VMS · service worker — offline-first app shell.
+   KUNCI VMS • service worker — offline-first app shell.
    Strategy:
    - Precache every page + shared asset at install so the whole
      mockup works offline after the first visit.
@@ -8,7 +8,7 @@
    - Stale-while-revalidate for Google Fonts CSS (needs fresh
      font files at runtime) with a soft cache for the font files.
    ============================================================ */
-var CACHE = 'kunci-vms-pwa-v1';
+var CACHE = 'kunci-vms-pwa-v2';
 var PRECACHE = [
   'index.html',
   'login.html',

@@ -4,17 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Visitor check-in | Kunci</title>
-<link rel="stylesheet" href="tailwind.css?v=41">
+<link rel="stylesheet" href="tailwind.css?v=43">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#FDF9FA">
 <meta name="theme-color" content="#1E293B" media="(prefers-color-scheme: dark)">
 <link rel="apple-touch-icon" href="assets/icon-192.png">
-<script src="theme.js?v=31"></script>
+<script src="theme.js?v=32"></script>
 </head>
 <body>
 
 <!-- ==========================================================
-     GUARD POST â€” visitor check-in wizard (1 visitor per scan).
+     GUARD POST — visitor check-in wizard (1 visitor per scan).
      Step 1: scan the visitor QR pass (in-app camera).
      Step 2: review visit details (person to visit, purpose,
              timing, approval status, approved by) + the
@@ -31,7 +31,7 @@ Vehicle photo (at the guard post)
       <div class="page-head">
         <div>
           <h2 class="page-h">Visitor check-in</h2>
-          <p class="greet-sub">Scan the visitor's QR pass, verify, and check in â€” one visitor per scan.</p>
+          <p class="greet-sub">Scan the visitor's QR pass, verify, and check in — one visitor per scan.</p>
         </div>
         <a class="btn" href="guard-visits.html">Visits list</a>
       </div>
@@ -57,7 +57,7 @@ Vehicle photo (at the guard post)
 
       <!-- ============ STAGE 1: SCAN QR ============ -->
       <section class="wz-stage card p-5 sm:p-6" id="stage-1" aria-labelledby="stage-1-t">
-        <p class="section-t" id="stage-1-t">Step 1 of 3 Â· Scan the visitor QR pass</p>
+        <p class="section-t" id="stage-1-t">Step 1 of 3 • Scan the visitor QR pass</p>
 
         <div class="scan-view" id="scan-view">
           <div class="scan-frame" aria-hidden="true">
@@ -65,8 +65,8 @@ Vehicle photo (at the guard post)
             <span class="scan-corner bl"></span><span class="scan-corner br"></span>
             <div class="scan-line"></div>
           </div>
-          <div class="scan-hint">Point the camera at the QR pass<br>(in-app camera â€” mock preview)</div>
-          <div class="scan-state hidden" id="scan-state" role="status">Scanningâ€¦</div>
+          <div class="scan-hint">Point the camera at the QR pass<br>(in-app camera — mock preview)</div>
+          <div class="scan-state hidden" id="scan-state" role="status">Scanning…</div>
           <div class="qr-box" id="scan-qr" aria-label="Mock QR code">
             <svg viewBox="0 0 21 21" width="132" height="132" shape-rendering="crispEdges" id="scan-qr-svg"></svg>
           </div>
@@ -80,20 +80,20 @@ Vehicle photo (at the guard post)
 
       <!-- ============ STAGE 2: REVIEW VISIT DETAILS ============ -->
       <section class="wz-stage card p-5 sm:p-6 hidden" id="stage-2" aria-labelledby="stage-2-t">
-        <p class="section-t" id="stage-2-t">Step 2 of 3 Â· Review visit details</p>
+        <p class="section-t" id="stage-2-t">Step 2 of 3 • Review visit details</p>
 
         <div class="review-dl" aria-label="Visit details from QR pass">
           <dt>Ref No</dt><dd id="rv-ref">KUNCI-DEMO-001</dd>
-          <dt>Visitor</dt><dd id="rv-name">Sample Visitor Â· School / University â€” SMK Taman Universiti 2</dd>
+          <dt>Visitor</dt><dd id="rv-name">Sample Visitor • School / University — SMK Taman Universiti 2</dd>
           <dt>Person to visit</dt><dd id="rv-host">Sample Approver (Operations)</dd>
           <dt>Purpose</dt><dd id="rv-purpose">Meeting</dd>
           <dt>Location</dt><dd id="rv-loc">WTP Sg Layang</dd>
-          <dt>Visit date &amp; time</dt><dd id="rv-when">17 Nov 2026 Â· 09:00 â€“ 12:00</dd>
+          <dt>Visit date &amp; time</dt><dd id="rv-when">17 Nov 2026 • 09:00 – 12:00</dd>
           <dt>Approval status</dt><dd><span class="badge badge-approved" id="rv-status">Approved</span></dd>
-          <dt>Approved by</dt><dd id="rv-approver">Sample Approver (Operations) â€” HSE</dd>
+          <dt>Approved by</dt><dd id="rv-approver">Sample Approver (Operations) — HSE</dd>
         </div>
 
-        <!-- visitor photo uploaded with the visit application â€”
+        <!-- visitor photo uploaded with the visit application —
              click to expand; the guard compares it against the
              person at the gate -->
         <div class="visitor-photo-block" aria-label="Visitor photo from application">
@@ -107,7 +107,7 @@ Vehicle photo (at the guard post)
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M8 11h6M11 8v6"/></svg>
             </span>
           </button>
-          <p class="field-hint" style="text-align:center">Mock placeholder â€” the visitor's uploaded photo loads here at integration. Click to enlarge. Compare it with the person at the gate before verifying.</p>
+          <p class="field-hint" style="text-align:center">Mock placeholder — the visitor's uploaded photo loads here at integration. Click to enlarge. Compare it with the person at the gate before verifying.</p>
         </div>
 
         <div class="wz-nav">
@@ -123,14 +123,14 @@ Vehicle photo (at the guard post)
 
       <!-- ============ STAGE 3: VERIFY & CHECK-IN ============ -->
       <section class="wz-stage card p-5 sm:p-6 hidden" id="stage-3" aria-labelledby="stage-3-t">
-        <p class="section-t" id="stage-3-t">Step 3 of 3 Â· Take the vehicle photo, then check in</p>
+        <p class="section-t" id="stage-3-t">Step 3 of 3 • Take the vehicle photo, then check in</p>
 
         <!-- the visitor being checked in (this scan's single visitor) -->
         <div class="visit-row" id="verify-row">
           <div class="flex-1 min-w-[200px]">
             <div class="v-ref">KUNCI-DEMO-001</div>
             <div class="v-site">Sample Visitor</div>
-            <div class="v-meta">MyKad 000000-00-0000 Â· School / University â€” SMK Taman Universiti 2</div>
+            <div class="v-meta">MyKad 000000-00-0000 • School / University — SMK Taman Universiti 2</div>
           </div>
         </div>
 
@@ -144,7 +144,7 @@ Vehicle photo (at the guard post)
             </button>
 
           </div>
-          <p class="field-hint">Captured with the in-app camera at integration â€” mock only.</p>
+          <p class="field-hint">Captured with the in-app camera at integration — mock only.</p>
           <p class="field-err">A vehicle photo is required</p>
         </div>
 
@@ -195,11 +195,11 @@ Vehicle photo (at the guard post)
       </button>
     </div>
     <div class="modal-b" style="padding:16px">
-      <p class="text-[12.5px] text-ink-3" id="photo-modal-sub" style="margin-top:0">KUNCI-DEMO-001 Â· from the application</p>
+      <p class="text-[12.5px] text-ink-3" id="photo-modal-sub" style="margin-top:0">KUNCI-DEMO-001 • from the application</p>
       <div class="photo-view" id="photo-view-body" aria-label="Expanded photo">
         <svg viewBox="0 0 24 24" width="150" height="150" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 21v-1a7.5 7.5 0 0 1 15 0v1"/></svg>
       </div>
-      <p class="field-hint" style="text-align:center; margin-bottom:0">Mock placeholder â€” the real photo loads here at integration. Compare with the person at the gate.</p>
+      <p class="field-hint" style="text-align:center; margin-bottom:0">Mock placeholder — the real photo loads here at integration. Compare with the person at the gate.</p>
     </div>
   </div>
 </div>
@@ -207,8 +207,8 @@ Vehicle photo (at the guard post)
 <!-- Toast region -->
 <div class="toast-wrap" id="toasts" aria-live="polite"></div>
 
-<script src="shell.js?v=31"></script>
-<script src="script.js?v=42"></script>
+<script src="shell.js?v=32"></script>
+<script src="script.js?v=43"></script>
 <script src="pwa.js?v=1"></script>
 </body>
 </html>

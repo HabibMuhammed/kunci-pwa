@@ -1,5 +1,5 @@
 /* ============================================================
-   KUNCI VMS · PWA runtime — service worker registration +
+   KUNCI VMS • PWA runtime — service worker registration +
    install prompt wiring.
    - Registers sw.js (offline shell cache) on every page.
    - Listens for beforeinstallprompt: when captured, the

@@ -4,19 +4,19 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Apply for a visit | Kunci</title>
-<link rel="stylesheet" href="tailwind.css?v=41">
+<link rel="stylesheet" href="tailwind.css?v=43">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#FDF9FA">
 <meta name="theme-color" content="#1E293B" media="(prefers-color-scheme: dark)">
 <link rel="apple-touch-icon" href="assets/icon-192.png">
-<script src="theme.js?v=31"></script>
+<script src="theme.js?v=32"></script>
 </head>
 <body>
 
 <!-- ==========================================================
-     STAFF â€” NEW VISIT APPLICATION (same 3-step wizard as the
+     STAFF — NEW VISIT APPLICATION (same 3-step wizard as the
      visitor app, pre-filled from the Entra ID corporate account).
-     Dropdowns #1â€“#4 dependent, FROMâ€“TO date/time, purpose #5,
+     Dropdowns #1–#4 dependent, FROM–TO date/time, purpose #5,
      photo, visitor type #6, dual policy acknowledgement gating
      Submit. Shell injected by shell.js (staff shell).
      ========================================================== -->
@@ -53,7 +53,7 @@
 
       <!-- ============ STAGE 1: VISITOR DETAILS (pre-filled from account) ============ -->
       <section class="wz-stage card p-5 sm:p-6" id="stage-1" aria-labelledby="stage-1-t">
-        <p class="section-t" id="stage-1-t">Step 1 of 3 Â· Visitor details â€” pre-filled</p>
+        <p class="section-t" id="stage-1-t">Step 1 of 3 • Visitor details — pre-filled</p>
         <div class="grid-form">
           <div class="field"><label for="nv-name">Full name *</label><input class="input" id="nv-name" type="text" value="Sample Staff A (Operations)" readonly></div>
           <div class="field"><label for="nv-mykad">MyKad *</label><input class="input" id="nv-mykad" type="text" value="000000-00-0000" readonly></div>
@@ -72,9 +72,9 @@
 
       <!-- ============ STAGE 2: VISIT DETAILS ============ -->
       <section class="wz-stage card p-5 sm:p-6 hidden" id="stage-2" aria-labelledby="stage-2-t">
-        <p class="section-t" id="stage-2-t">Step 2 of 3 Â· Visit details</p>
+        <p class="section-t" id="stage-2-t">Step 2 of 3 • Visit details</p>
 
-        <!-- Dropdown #1 â€” type of location -->
+        <!-- Dropdown #1 — type of location -->
         <div class="field" id="f-loc-type">
           <label for="nv-loc-type">Type of location *</label>
           <select class="select" id="nv-loc-type">
@@ -84,7 +84,7 @@
           <p class="field-err">Select a type of location</p>
         </div>
 
-        <!-- Dropdown #2 â€” district, dependent on #1 -->
+        <!-- Dropdown #2 — district, dependent on #1 -->
         <div class="field" id="f-loc-district">
           <label for="nv-loc-district">District *</label>
           <select class="select" id="nv-loc-district" disabled>
@@ -93,7 +93,7 @@
           <p class="field-err">Select a district</p>
         </div>
 
-        <!-- Dropdown #3 â€” location, dependent on #2 -->
+        <!-- Dropdown #3 — location, dependent on #2 -->
         <div class="field" id="f-loc-2">
           <label for="nv-loc">Location *</label>
           <select class="select" id="nv-loc" disabled>
@@ -102,7 +102,7 @@
           <p class="field-err">Select a location</p>
         </div>
 
-        <!-- Dropdown #3 â€” department -->
+        <!-- Dropdown #3 — department -->
         <div class="field">
           <label for="nv-dept">Department *</label>
           <select class="select" id="nv-dept">
@@ -112,7 +112,7 @@
           <p class="field-err">Select a department</p>
         </div>
 
-        <!-- Dropdown #4 â€” dependent on #3; searchable so the host
+        <!-- Dropdown #4 — dependent on #3; searchable so the host
              can be found by typing a name -->
         <div class="field" id="f-host">
           <label for="nv-host">Host (staff to visit) *</label>
@@ -140,7 +140,7 @@
           <div class="field"><label for="nv-time-to">To time *</label><input class="input" id="nv-time-to" type="time"><p class="field-err">Select a to time</p></div>
         </div>
 
-        <!-- Dropdown #5 â€” purpose -->
+        <!-- Dropdown #5 — purpose -->
         <div class="field">
           <label for="nv-purpose">Purpose of visit *</label>
           <select class="select" id="nv-purpose">
@@ -157,7 +157,7 @@
           <p class="field-err">Specify the purpose</p>
         </div>
 
-        <!-- Dropdown #6 â€” type of visitor -->
+        <!-- Dropdown #6 — type of visitor -->
         <div class="field">
           <label for="nv-type">Type of visitor *</label>
           <select class="select" id="nv-type">
@@ -183,7 +183,7 @@
               Take photo
             </button>
             </div>
-          <p class="field-hint">Photo captured with the in-app camera in the real app â€” mock only.</p>
+          <p class="field-hint">Photo captured with the in-app camera in the real app — mock only.</p>
           <p class="field-err">A visitor photo is required</p>
         </div>
 
@@ -200,7 +200,7 @@
 
       <!-- ============ STAGE 3: REVIEW & ACKNOWLEDGEMENT ============ -->
       <section class="wz-stage card p-5 sm:p-6 hidden" id="stage-3" aria-labelledby="stage-3-t">
-        <p class="section-t" id="stage-3-t">Step 3 of 3 Â· Review &amp; acknowledgement</p>
+        <p class="section-t" id="stage-3-t">Step 3 of 3 • Review &amp; acknowledgement</p>
 
         <!-- summary of entered data -->
         <dl class="review-dl" id="review-list" aria-label="Application summary"></dl>
@@ -238,7 +238,7 @@
           <button type="button" class="btn btn-primary btn-lg" id="btn-submit-visit" disabled>Submit application</button>
         </div>
 
-        <!-- Cancel sits below the wizard footer â€” aborting the
+        <!-- Cancel sits below the wizard footer — aborting the
              application is deliberately away from the primary flow -->
         <a class="btn btn-cancel btn-block" href="staff-my-visit.html" style="margin-top:12px">Cancel</a>
       </section>
@@ -260,7 +260,7 @@
   </div>
 </div>
 
-<!-- Submit success modal â€” request number + pending approval -->
+<!-- Submit success modal — request number + pending approval -->
 <div class="modal-veil hidden" id="submit-modal" role="dialog" aria-modal="true" aria-labelledby="submit-modal-title">
   <div class="modal" style="text-align:center">
     <div class="modal-b" style="padding-top:28px">
@@ -287,8 +287,8 @@
 <!-- Toast region -->
 <div class="toast-wrap" id="toasts" aria-live="polite"></div>
 
-<script src="shell.js?v=31"></script>
-<script src="script.js?v=42"></script>
+<script src="shell.js?v=32"></script>
+<script src="script.js?v=43"></script>
 <script src="pwa.js?v=1"></script>
 </body>
 </html>

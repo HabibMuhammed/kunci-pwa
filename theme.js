@@ -1,5 +1,5 @@
 /* ============================================================
-   KUNCI · theme (light/dark) + language (BM/ENG) — runs before
+   KUNCI • theme (light/dark) + language (BM/ENG) — runs before
    body renders. Applies <html data-theme> from localStorage or
    system preference; the toggle buttons are injected on every
    page.

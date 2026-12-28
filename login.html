@@ -4,19 +4,19 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Sign in | Kunci</title>
-<link rel="stylesheet" href="tailwind.css?v=41">
+<link rel="stylesheet" href="tailwind.css?v=43">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#FDF9FA">
 <meta name="theme-color" content="#1E293B" media="(prefers-color-scheme: dark)">
 <link rel="apple-touch-icon" href="assets/icon-192.png">
-<script src="theme.js?v=31"></script>
+<script src="theme.js?v=32"></script>
 </head>
 <body>
 
 <!-- ==========================================================
      LOGIN PAGE (START of the sitemap flow)
-     role choice â†’ sign in (Visitor/Guard: Google Â· Staff: Entra ID)
-     Helpdesk ticket modal is NOT part of this phase â€” hidden.
+     role choice → sign in (Visitor/Guard: Google • Staff: Entra ID)
+     Helpdesk ticket modal is NOT part of this phase — hidden.
      ========================================================== -->
 
 <div class="min-h-dvh flex" id="view-login">
@@ -35,7 +35,7 @@
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="left:52%; animation-delay:12s;   animation-duration:21s"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
     </div>
 
-    <!-- decorative padlock â€” closed at rest; script.js adds .padlock-open
+    <!-- decorative padlock — closed at rest; script.js adds .padlock-open
          when sign-in is verified and the shackle swings open before redirect -->
     <svg class="padlock-hero absolute -right-24 -top-24 w-[420px] h-[420px] opacity-[.55] float-y" id="padlock-hero" viewBox="0 0 200 200" fill="none" aria-hidden="true">
       <circle cx="100" cy="100" r="86" stroke="rgba(255,143,171,.35)" stroke-width="1.5"/>
@@ -62,14 +62,14 @@
 
     </div>
 
-    <div class="relative text-[11.5px] text-ink-3">Â© 2026 Ranhill SAJ Sdn Bhd</div>
+    <div class="relative text-[11.5px] text-ink-3">© 2026 Ranhill SAJ Sdn Bhd</div>
   </aside>
 
-  <!-- Right column: role select â†’ auth forms -->
+  <!-- Right column: role select → auth forms -->
   <main class="flex-1 flex items-center justify-center p-6 sm:p-10">
     <div class="w-full max-w-[420px]">
 
-      <!-- Mobile padlock hero â€” compact unlock mark above the card;
+      <!-- Mobile padlock hero — compact unlock mark above the card;
            script.js animates it open on sign-in like the desktop one -->
       <div class="padlock-mobile" aria-hidden="true">
         <svg class="padlock-hero float-y" id="padlock-hero-mobile" viewBox="0 0 200 200" width="128" height="128" fill="none">
@@ -82,7 +82,7 @@
         </svg>
       </div>
 
-      <!-- Mobile brand header â€” production layout: KUNCI lockup with the
+      <!-- Mobile brand header — production layout: KUNCI lockup with the
            "Visitor pass for Ranhill SAJ sites" tagline, Kiko waving beside it -->
       <div class="lg:hidden mb-8 flex items-end justify-between">
         <div>
@@ -124,7 +124,7 @@
             </span>
             <span>
               <span class="block font-bold text-[14.5px]">Internal Staff SAJ</span>
-              <span class="block text-[12.5px] text-ink-3 mt-1">Approver and admin â€” sign in with Microsoft Entra ID</span>
+              <span class="block text-[12.5px] text-ink-3 mt-1">Approver and admin — sign in with Microsoft Entra ID</span>
             </span>
           </button>
         </div>
@@ -142,7 +142,7 @@
           All roles
         </button>
 
-        <!-- 2a. SIGN IN (Visitor/Guard â€” Google only) -->
+        <!-- 2a. SIGN IN (Visitor/Guard — Google only) -->
         <div id="auth-signin">
           <h2 class="font-display font-extrabold text-[24px] tracking-tight">Sign in</h2>
           <p class="text-[13.5px] text-ink-3 mt-1 mb-7" id="signin-sub">Sign in to continue to your visitor account.</p>
@@ -155,7 +155,7 @@
           </button>
 
           <p class="text-[12px] text-ink-3 mt-4 leading-relaxed">
-            Use your Google account â€” no password needed. Don't have access? Contact your site administrator.
+            Use your Google account — no password needed. Don't have access? Contact your site administrator.
           </p>
 
           <p class="text-center text-[13px] text-ink-3 mt-8 flex items-center justify-center gap-1.5">
@@ -163,7 +163,7 @@
           </p>
         </div>
 
-        <!-- 2a-staff. INTERNAL STAFF SAJ â€” Entra ID only (no username/password) -->
+        <!-- 2a-staff. INTERNAL STAFF SAJ — Entra ID only (no username/password) -->
         <div id="auth-signin-staff" class="hidden">
           <h2 class="font-display font-extrabold text-[24px] tracking-tight">Staff sign in</h2>
           <p class="text-[13.5px] text-ink-3 mt-1 mb-7">Internal SAJ staff sign in with Microsoft Entra ID.</p>
@@ -191,13 +191,13 @@
   </main>
 </div>
 
-<!-- Helpdesk ticket modal â€” hidden for this phase (no helpdesk features).
+<!-- Helpdesk ticket modal — hidden for this phase (no helpdesk features).
      Restore the markup + script.js wiring when Phase 2 lands. -->
 
 <!-- Toast region -->
 <div class="toast-wrap" id="toasts" aria-live="polite"></div>
 
-<script src="script.js?v=42"></script>
+<script src="script.js?v=43"></script>
 <script src="pwa.js?v=1"></script>
 </body>
 </html>

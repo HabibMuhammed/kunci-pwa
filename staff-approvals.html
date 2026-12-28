@@ -4,17 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Approvals | Kunci</title>
-<link rel="stylesheet" href="tailwind.css?v=41">
+<link rel="stylesheet" href="tailwind.css?v=43">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#FDF9FA">
 <meta name="theme-color" content="#1E293B" media="(prefers-color-scheme: dark)">
 <link rel="apple-touch-icon" href="assets/icon-192.png">
-<script src="theme.js?v=31"></script>
+<script src="theme.js?v=32"></script>
 </head>
 <body>
 
 <!-- ==========================================================
-     STAFF (APPROVER) â€” visit application requests. Each row:
+     STAFF (APPROVER) — visit application requests. Each row:
      visitor details (line by line) + visitor photo (from the
      application, click to expand) + Approve / Reject.
      Shell (sidebar/topbar) is injected by staff shell code.
@@ -27,7 +27,7 @@
       <div class="page-head">
         <div>
           <h2 class="page-h">Visit applications</h2>
-          <p class="greet-sub">Requests awaiting your approval â€” select one or more, then approve or reject.</p>
+          <p class="greet-sub">Requests awaiting your approval — select one or more, then approve or reject.</p>
         </div>
       </div>
 
@@ -79,9 +79,9 @@
             <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 21v-1a7.5 7.5 0 0 1 15 0v1"/></svg>
           </button></div>
           <div class="flex-1 min-w-[200px]">
-            <div class="v-ref">KUNCI-DEMO-010 Â· Pending approval</div>
-            <div class="v-site">Nurul Aina binti Hassan Â· SMK Taman Universiti 2</div>
-            <div class="v-meta">02 Dec 2026 Â· 09:00 â€“ 12:00</div>
+            <div class="v-ref">KUNCI-DEMO-010 • Pending approval</div>
+            <div class="v-site">Nurul Aina binti Hassan • SMK Taman Universiti 2</div>
+            <div class="v-meta">02 Dec 2026 • 09:00 – 12:00</div>
           </div>
           <div class="row-actions"><button type="button" class="btn btn-sm" data-request-detail>View details</button><button type="button" class="btn btn-approve btn-sm" data-approve>Approve</button><button type="button" class="btn btn-reject btn-sm" data-reject>Reject</button></div>
         </div>
@@ -93,9 +93,9 @@
             <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 21v-1a7.5 7.5 0 0 1 15 0v1"/></svg>
           </button></div>
           <div class="flex-1 min-w-[200px]">
-            <div class="v-ref">KUNCI-DEMO-011 Â· Pending approval</div>
-            <div class="v-site">Tan Weng Choon Â· ABC Construction Sdn Bhd</div>
-            <div class="v-meta">03 Dec 2026 Â· 14:00 â€“ 17:00</div>
+            <div class="v-ref">KUNCI-DEMO-011 • Pending approval</div>
+            <div class="v-site">Tan Weng Choon • ABC Construction Sdn Bhd</div>
+            <div class="v-meta">03 Dec 2026 • 14:00 – 17:00</div>
           </div>
           <div class="row-actions"><button type="button" class="btn btn-sm" data-request-detail>View details</button><button type="button" class="btn btn-approve btn-sm" data-approve>Approve</button><button type="button" class="btn btn-reject btn-sm" data-reject>Reject</button></div>
         </div>
@@ -107,9 +107,9 @@
             <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 21v-1a7.5 7.5 0 0 1 15 0v1"/></svg>
           </button></div>
           <div class="flex-1 min-w-[200px]">
-            <div class="v-ref">KUNCI-DEMO-012 Â· Pending approval</div>
-            <div class="v-site">Siti Rahmah binti Omar Â· Jabatan Kerja Raya</div>
-            <div class="v-meta">04 Dec 2026 Â· 10:00 â€“ 11:00</div>
+            <div class="v-ref">KUNCI-DEMO-012 • Pending approval</div>
+            <div class="v-site">Siti Rahmah binti Omar • Jabatan Kerja Raya</div>
+            <div class="v-meta">04 Dec 2026 • 10:00 – 11:00</div>
           </div>
           <div class="row-actions"><button type="button" class="btn btn-sm" data-request-detail>View details</button><button type="button" class="btn btn-approve btn-sm" data-approve>Approve</button><button type="button" class="btn btn-reject btn-sm" data-reject>Reject</button></div>
         </div>
@@ -134,19 +134,19 @@
           <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 21v-1a7.5 7.5 0 0 1 15 0v1"/></svg>
         </button>
         <dl class="review-dl" aria-label="Application summary" style="flex:1; margin:0">
-          <dt>Ref No</dt><dd id="rq-ref">â€”</dd>
+          <dt>Ref No</dt><dd id="rq-ref">—</dd>
           <dt>Status</dt><dd><span class="badge badge-pending" id="rq-status">Pending approval</span></dd>
         </dl>
       </div>
       <dl class="review-dl" aria-label="Visit details" style="margin-top:14px">
-        <dt>Visitor</dt><dd id="rq-visitor">â€”</dd>
-        <dt>Type of visitor</dt><dd id="rq-type">â€”</dd>
-        <dt>MyKad</dt><dd id="rq-mykad">â€”</dd>
-        <dt>Person to visit</dt><dd id="rq-host">â€”</dd>
-        <dt>Purpose</dt><dd id="rq-purpose">â€”</dd>
-        <dt>Location</dt><dd id="rq-loc">â€”</dd>
-        <dt>Visit date &amp; time</dt><dd id="rq-when">â€”</dd>
-        <dt>Requested</dt><dd id="rq-requested">â€”</dd>
+        <dt>Visitor</dt><dd id="rq-visitor">—</dd>
+        <dt>Type of visitor</dt><dd id="rq-type">—</dd>
+        <dt>MyKad</dt><dd id="rq-mykad">—</dd>
+        <dt>Person to visit</dt><dd id="rq-host">—</dd>
+        <dt>Purpose</dt><dd id="rq-purpose">—</dd>
+        <dt>Location</dt><dd id="rq-loc">—</dd>
+        <dt>Visit date &amp; time</dt><dd id="rq-when">—</dd>
+        <dt>Requested</dt><dd id="rq-requested">—</dd>
       </dl>
       <div class="flex gap-3" style="margin-top:18px">
         <button type="button" class="btn btn-approve btn-lg" style="flex:1" id="rq-approve">Approve</button>
@@ -190,11 +190,11 @@
       </button>
     </div>
     <div class="modal-b" style="padding:16px">
-      <p class="text-[12.5px] text-ink-3" id="photo-modal-sub" style="margin-top:0">â€” Â· from the application</p>
+      <p class="text-[12.5px] text-ink-3" id="photo-modal-sub" style="margin-top:0">— • from the application</p>
       <div class="photo-view" id="photo-view-body" aria-label="Expanded photo">
         <svg viewBox="0 0 24 24" width="110" height="110" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 21v-1a7.5 7.5 0 0 1 15 0v1"/></svg>
       </div>
-      <p class="field-hint" style="text-align:center; margin-bottom:0">Mock placeholder â€” the real photo loads here at integration.</p>
+      <p class="field-hint" style="text-align:center; margin-bottom:0">Mock placeholder — the real photo loads here at integration.</p>
     </div>
   </div>
 </div>
@@ -210,12 +210,12 @@
     </div>
     <div class="modal-b">
       <dl class="review-dl" aria-label="Application to reject">
-        <dt>Ref No</dt><dd id="rj-ref">â€”</dd>
-        <dt>Visitor</dt><dd id="rj-visitor">â€”</dd>
+        <dt>Ref No</dt><dd id="rj-ref">—</dd>
+        <dt>Visitor</dt><dd id="rj-visitor">—</dd>
       </dl>
       <div class="field mb-5" id="f-rj-remark" style="margin-top:16px">
         <label for="rj-remark">Remark for the visitor *</label>
-        <textarea class="input" id="rj-remark" placeholder="Reason for rejection â€” shown to the visitor"></textarea>
+        <textarea class="input" id="rj-remark" placeholder="Reason for rejection — shown to the visitor"></textarea>
         <p class="field-err">A remark is required to reject</p>
       </div>
       <button type="button" class="btn btn-primary btn-block btn-lg" id="btn-reject-confirm">Confirm rejection</button>
@@ -248,8 +248,8 @@
 <!-- Toast region -->
 <div class="toast-wrap" id="toasts" aria-live="polite"></div>
 
-<script src="shell.js?v=31"></script>
-<script src="script.js?v=42"></script>
+<script src="shell.js?v=32"></script>
+<script src="script.js?v=43"></script>
 <script src="pwa.js?v=1"></script>
 </body>
 </html>

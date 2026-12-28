@@ -4,17 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Your visits | Kunci</title>
-<link rel="stylesheet" href="tailwind.css?v=41">
+<link rel="stylesheet" href="tailwind.css?v=43">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#FDF9FA">
 <meta name="theme-color" content="#1E293B" media="(prefers-color-scheme: dark)">
 <link rel="apple-touch-icon" href="assets/icon-192.png">
-<script src="theme.js?v=31"></script>
+<script src="theme.js?v=32"></script>
 </head>
 <body>
 
 <!-- ==========================================================
-     VISITOR APP â€” Dashboard (homepage).
+     VISITOR APP — Dashboard (homepage).
      My Visit / My Account / Helpdesk are separate pages.
      Shell (sidebar/topbar) is injected by shell.js.
      Logo & sidebar brand link back to Dashboard.
@@ -30,36 +30,39 @@
           <div>
             <h2 class="greet"><span class="greet-time">Selamat pagi</span></h2>
             <p class="greet-name">Hello, Sample Visitor</p>
-            <p class="greet-sub">Wednesday, 24 November 2026 · You have 1 upcoming visit</p>
+            <p class="greet-sub">Wednesday, 24 November 2026 • You have 1 upcoming visit</p>
           </div>
-          <a class="btn btn-primary" href="visitor-new-visit.html">
-            <span class="btn-ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
-            New Visit Application
-          </a>
         </div>
 
         <!-- notification banner -->
         <div class="notif" role="status">
-          <span aria-hidden="true">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>
+          <span class="notif-ic" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14h1M14 20h1M18 18h3v3h-3z"/></svg>
           </span>
-          <span>Your visit to <b>WTP Sg Layang</b> on 17 Nov 2026 has been approved. Your QR pass is ready â€”</span>
-          <a class="link" href="visitor-my-visit.html">View QR Pass</a>
+          <span>Your visit to <b>WTP Sg Layang</b> on 17 Nov 2026 has been approved. Your QR pass is ready —</span>
+          <a class="notif-pill" href="visitor-my-visit.html">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14h1M14 20h1M18 18h3v3h-3z"/></svg>
+            View QR Pass
+          </a>
         </div>
 
         <!-- status cards -->
         <div class="kpis stagger">
-          <a class="kpi pending" href="visitor-my-visit.html" style="text-decoration:none">
-            <div class="k-n">1</div><div class="k-l">Pending â€” awaiting approval</div>
+          <a class="kpi pending" href="visitor-my-visit.html">
+            <span class="k-dot" aria-hidden="true"></span>
+            <div class="k-n">1</div><div class="k-l">Pending approval</div>
           </a>
-          <a class="kpi approved" href="visitor-my-visit.html" style="text-decoration:none">
-            <div class="k-n">2</div><div class="k-l">Approved â€” upcoming visits</div>
+          <a class="kpi approved" href="visitor-my-visit.html">
+            <span class="k-dot" aria-hidden="true"></span>
+            <div class="k-n">2</div><div class="k-l">Upcoming visits</div>
           </a>
-          <a class="kpi completed" href="visitor-my-visit.html" style="text-decoration:none">
-            <div class="k-n">12</div><div class="k-l">Completed â€” past visits this year</div>
+          <a class="kpi completed" href="visitor-my-visit.html">
+            <span class="k-dot" aria-hidden="true"></span>
+            <div class="k-n">12</div><div class="k-l">Completed visits</div>
           </a>
-          <a class="kpi rejected" href="visitor-my-visit.html" style="text-decoration:none">
-            <div class="k-n">1</div><div class="k-l">Rejected â€” see remark in My Visit</div>
+          <a class="kpi rejected" href="visitor-my-visit.html">
+            <span class="k-dot" aria-hidden="true"></span>
+            <div class="k-n">1</div><div class="k-l">Rejected (see remark)</div>
           </a>
         </div>
 
@@ -68,7 +71,7 @@
           <div>
             <div class="sec-head">
               <h3>Recent Applications</h3>
-              <a class="view-all" href="visitor-my-visit.html">View all â†’</a>
+              <a class="view-all" href="visitor-my-visit.html">View all →</a>
             </div>
             <div class="tbl-wrap card">
               <div class="tbl-scroll">
@@ -167,8 +170,8 @@
 
 <div class="toast-wrap" id="toasts" aria-live="polite"></div>
 
-<script src="shell.js?v=31"></script>
-<script src="script.js?v=42"></script>
+<script src="shell.js?v=32"></script>
+<script src="script.js?v=43"></script>
 <script src="pwa.js?v=1"></script>
 </body>
 </html>

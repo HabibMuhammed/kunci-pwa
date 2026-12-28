@@ -4,20 +4,20 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Visits | Kunci</title>
-<link rel="stylesheet" href="tailwind.css?v=41">
+<link rel="stylesheet" href="tailwind.css?v=43">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#FDF9FA">
 <meta name="theme-color" content="#1E293B" media="(prefers-color-scheme: dark)">
 <link rel="apple-touch-icon" href="assets/icon-192.png">
-<script src="theme.js?v=31"></script>
+<script src="theme.js?v=32"></script>
 </head>
 <body>
 
 <!-- ==========================================================
-     GUARD POST â€” visits list. Two sections:
-     Â· Checked-in visits â€” select a visit to check out.
-     Â· Visit history (checked-out) â€” click a visit to open its
-       full chronology (applied â†’ approved â†’ checked in â†’
+     GUARD POST — visits list. Two sections:
+     • Checked-in visits — select a visit to check out.
+     • Visit history (checked-out) — click a visit to open its
+       full chronology (applied → approved → checked in →
        checked out) in the chronology modal.
      Shell (sidebar/topbar) is injected by guard shell code.
      ========================================================== -->
@@ -29,7 +29,7 @@
       <div class="page-head">
         <div>
           <h2 class="page-h">Visits</h2>
-          <p class="greet-sub">Visitors currently checked in â€” select a visit to check out. History shows completed visits.</p>
+          <p class="greet-sub">Visitors currently checked in — select a visit to check out. History shows completed visits.</p>
         </div>
         <a class="btn btn-primary" href="guard-checkin.html">
           <span class="btn-ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M8 12h8"/></svg></span>
@@ -42,7 +42,7 @@
         <span class="text-[12px] text-ink-3" style="font-weight:600">Sort by</span>
         <button type="button" class="btn btn-sm sort-btn active" data-sort="newest">Newest check-in</button>
         <button type="button" class="btn btn-sm sort-btn" data-sort="oldest">Oldest check-in</button>
-        <button type="button" class="btn btn-sm sort-btn" data-sort="visitor">Visitor Aâ€“Z</button>
+        <button type="button" class="btn btn-sm sort-btn" data-sort="visitor">Visitor A–Z</button>
         <button type="button" class="btn btn-sm sort-btn" data-sort="ref">Ref No</button>
       </div>
 
@@ -58,10 +58,10 @@
           </button></div>
           <div class="flex-1 min-w-[200px]">
             <div class="v-ref">KUNCI-DEMO-001</div>
-            <div class="v-site">Sample Visitor Â· WTP Sg Layang</div>
-            <div class="v-meta">Meeting Â· Person to visit: Sample Approver (Operations)</div>
-            <div class="v-meta">Time 09:00 â€“ 12:00</div>
-            <div class="v-meta">17 Nov 2026 Â· Checked in 09:04</div>
+            <div class="v-site">Sample Visitor • WTP Sg Layang</div>
+            <div class="v-meta">Meeting • Person to visit: Sample Approver (Operations)</div>
+            <div class="v-meta">Time 09:00 – 12:00</div>
+            <div class="v-meta">17 Nov 2026 • Checked in 09:04</div>
           </div>
           <span class="badge badge-checkedin">Checked in</span>
           <button type="button" class="btn btn-primary btn-sm" data-checkout>Check out</button>
@@ -74,10 +74,10 @@
           </button></div>
           <div class="flex-1 min-w-[200px]">
             <div class="v-ref">KUNCI-DEMO-007</div>
-            <div class="v-site">Ahmad bin Sample Â· WTP Semangar</div>
-            <div class="v-meta">Site visit Â· Person to visit: Sample Staff A (Operations)</div>
-            <div class="v-meta">Time 14:00 â€“ 17:00</div>
-            <div class="v-meta">17 Nov 2026 Â· Checked in 14:12</div>
+            <div class="v-site">Ahmad bin Sample • WTP Semangar</div>
+            <div class="v-meta">Site visit • Person to visit: Sample Staff A (Operations)</div>
+            <div class="v-meta">Time 14:00 – 17:00</div>
+            <div class="v-meta">17 Nov 2026 • Checked in 14:12</div>
           </div>
           <span class="badge badge-checkedin">Checked in</span>
           <button type="button" class="btn btn-primary btn-sm" data-checkout>Check out</button>
@@ -90,10 +90,10 @@
           </button></div>
           <div class="flex-1 min-w-[200px]">
             <div class="v-ref">KUNCI-DEMO-008</div>
-            <div class="v-site">Chong Mei Sample Â· Depot Parit Raja</div>
-            <div class="v-meta">Document drop-off Â· Person to visit: Sample Staff C (Finance)</div>
-            <div class="v-meta">Time 10:00 â€“ 11:00</div>
-            <div class="v-meta">17 Nov 2026 Â· Checked in 10:22</div>
+            <div class="v-site">Chong Mei Sample • Depot Parit Raja</div>
+            <div class="v-meta">Document drop-off • Person to visit: Sample Staff C (Finance)</div>
+            <div class="v-meta">Time 10:00 – 11:00</div>
+            <div class="v-meta">17 Nov 2026 • Checked in 10:22</div>
           </div>
           <span class="badge badge-checkedin">Checked in</span>
           <button type="button" class="btn btn-primary btn-sm" data-checkout>Check out</button>
@@ -111,10 +111,10 @@
           </button></div>
           <div class="flex-1 min-w-[200px]">
             <div class="v-ref">KUNCI-DEMO-004</div>
-            <div class="v-site">Ravi a/l Sample Â· WTP Congok</div>
-            <div class="v-meta">Construction Â· Person to visit: Sample Approver (Engineering)</div>
-            <div class="v-meta">Time 08:00 â€“ 17:00</div>
-            <div class="v-meta">17 Nov 2026 Â· Checked in 08:12 Â· Checked out 16:48</div>
+            <div class="v-site">Ravi a/l Sample • WTP Congok</div>
+            <div class="v-meta">Construction • Person to visit: Sample Approver (Engineering)</div>
+            <div class="v-meta">Time 08:00 – 17:00</div>
+            <div class="v-meta">17 Nov 2026 • Checked in 08:12 • Checked out 16:48</div>
           </div>
           <span class="badge badge-completed">Checked out</span>
           <button type="button" class="btn btn-sm" data-chronology>Chronology</button>
@@ -127,10 +127,10 @@
           </button></div>
           <div class="flex-1 min-w-[200px]">
             <div class="v-ref">KUNCI-DEMO-003</div>
-            <div class="v-site">Aisyah binti Sample Â· FMD Office, HQ</div>
-            <div class="v-meta">Document drop-off Â· Person to visit: Sample Staff D (HR)</div>
-            <div class="v-meta">Time 10:00 â€“ 11:00</div>
-            <div class="v-meta">16 Nov 2026 Â· Checked in 10:05 Â· Checked out 10:52</div>
+            <div class="v-site">Aisyah binti Sample • FMD Office, HQ</div>
+            <div class="v-meta">Document drop-off • Person to visit: Sample Staff D (HR)</div>
+            <div class="v-meta">Time 10:00 – 11:00</div>
+            <div class="v-meta">16 Nov 2026 • Checked in 10:05 • Checked out 10:52</div>
           </div>
           <span class="badge badge-completed">Checked out</span>
           <button type="button" class="btn btn-sm" data-chronology>Chronology</button>
@@ -143,10 +143,10 @@
           </button></div>
           <div class="flex-1 min-w-[200px]">
             <div class="v-ref">KUNCI-DEMO-002</div>
-            <div class="v-site">Lim Wei Sample Â· Depot Senai</div>
-            <div class="v-meta">Meeting Â· Person to visit: Sample Approver (HSE)</div>
-            <div class="v-meta">Time 09:30 â€“ 11:30</div>
-            <div class="v-meta">15 Nov 2026 Â· Checked in 09:28 Â· Checked out 11:40</div>
+            <div class="v-site">Lim Wei Sample • Depot Senai</div>
+            <div class="v-meta">Meeting • Person to visit: Sample Approver (HSE)</div>
+            <div class="v-meta">Time 09:30 – 11:30</div>
+            <div class="v-meta">15 Nov 2026 • Checked in 09:28 • Checked out 11:40</div>
           </div>
           <span class="badge badge-completed">Checked out</span>
           <button type="button" class="btn btn-sm" data-chronology>Chronology</button>
@@ -177,8 +177,8 @@
           </button>
         </div>
         <dl class="review-dl" aria-label="Visit summary" style="flex:1; margin:0">
-          <dt>Ref No</dt><dd id="cr-ref">â€”</dd>
-          <dt>Visitor</dt><dd id="cr-visitor">â€”</dd>
+          <dt>Ref No</dt><dd id="cr-ref">—</dd>
+          <dt>Visitor</dt><dd id="cr-visitor">—</dd>
           <dt>Status</dt><dd><span class="badge badge-completed" id="cr-status">Checked out</span></dd>
         </dl>
       </div>
@@ -201,8 +201,8 @@
       <dl class="review-dl" aria-label="Visit to check out">
         <dt>Ref No</dt><dd id="co-ref">KUNCI-DEMO-001</dd>
         <dt>Visitor</dt><dd id="co-visitor">Sample Visitor</dd>
-        <dt>Checked in</dt><dd id="co-in">17 Nov 2026 Â· 09:04</dd>
-        <dt>Visit window</dt><dd id="co-window">09:00 â€“ 12:00</dd>
+        <dt>Checked in</dt><dd id="co-in">17 Nov 2026 • 09:04</dd>
+        <dt>Visit window</dt><dd id="co-window">09:00 – 12:00</dd>
       </dl>
       <label class="check flex items-center gap-3" style="margin-top:16px; padding:10px 12px; border:1px solid var(--k-line); border-radius:12px">
         <input type="checkbox" id="co-pass-returned">
@@ -248,11 +248,11 @@
       </button>
     </div>
     <div class="modal-b" style="padding:16px">
-      <p class="text-[12.5px] text-ink-3" id="photo-modal-sub" style="margin-top:0">KUNCI-DEMO-001 Â· from the application</p>
+      <p class="text-[12.5px] text-ink-3" id="photo-modal-sub" style="margin-top:0">KUNCI-DEMO-001 • from the application</p>
       <div class="photo-view" id="photo-view-body" aria-label="Expanded photo">
         <svg viewBox="0 0 24 24" width="110" height="110" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 21v-1a7.5 7.5 0 0 1 15 0v1"/></svg>
       </div>
-      <p class="field-hint" style="text-align:center; margin-bottom:0">Mock placeholder â€” the real photo loads here at integration.</p>
+      <p class="field-hint" style="text-align:center; margin-bottom:0">Mock placeholder — the real photo loads here at integration.</p>
     </div>
   </div>
 </div>
@@ -260,8 +260,8 @@
 <!-- Toast region -->
 <div class="toast-wrap" id="toasts" aria-live="polite"></div>
 
-<script src="shell.js?v=31"></script>
-<script src="script.js?v=42"></script>
+<script src="shell.js?v=32"></script>
+<script src="script.js?v=43"></script>
 <script src="pwa.js?v=1"></script>
 </body>
 </html>

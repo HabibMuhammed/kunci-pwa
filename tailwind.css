@@ -221,7 +221,7 @@
 [data-theme="dark"] .btn-dark { background: #E2E8F0; color: #16213B !important; }
 [data-theme="dark"] .role-card:hover .role-ic { background: rgba(255,143,171,.25); color: #FFB3C6; }
 [data-theme="dark"] .role-ic { background: var(--k-slate-bg); }
-[data-theme="dark"] .kpi { border-width: 1px; border-color: rgba(203,213,225,.3); }
+[data-theme="dark"] .kpi { border-width: 1px; border-color: rgba(203,213,225,.14); }
 [data-theme="dark"] table.tbl tr:hover td { background: #243356; }
 [data-theme="dark"] table.tbl th { background: #243356; color: #C3CDDD; }
 [data-theme="dark"] .modal { background: var(--k-card); }
@@ -1084,10 +1084,12 @@ textarea.input { min-height: 96px; resize: vertical; }
   border-bottom: 1px solid #D9DFE7;
   box-shadow: var(--sh-card);
 }
-.appbar-brand { display: inline-flex; align-items: center; }
-.appbar-brand img { display: block; }
-/* production app bar: navy lockup tile + wordmark + role line */
-.appbar-brand .nav-logo { height: 36px; width: auto; }
+.appbar-brand { display: inline-flex; align-items: center; flex-shrink: 0; }
+.appbar-brand img { display: block; height: 40px; width: auto; max-width: 46vw; object-fit: contain; }
+/* production app bar: navy lockup tile + wordmark + role line.
+   The lockup SVG already stacks the tile + wordmark + "VISITOR" line
+   on one baseline — no extra markup, so alignment is exact by design. */
+.appbar-brand .nav-logo { height: 40px; width: auto; }
 .appbar-role {
   font: 600 11px/1 'Kunci', 'Inter', sans-serif; letter-spacing: 1.5px;
   text-transform: uppercase; color: var(--k-nav-muted); margin-left: 2px;
@@ -1099,15 +1101,20 @@ textarea.input { min-height: 96px; resize: vertical; }
 .appbar .theme-toggle { width: 40px; height: 40px; border-radius: 10px; }
 .appbar .lang-toggle { height: 40px; min-width: 40px; padding: 0 10px; border-radius: 10px; }
 
-/* Bottom tab bar: fixed, safe-area aware, blurred surface. The tab
-   labels hide on very short screens so the bar never crowds content. */
+/* Bottom tab bar: fixed, safe-area aware, frosted-glass surface.
+   5 slots on the visitor shell — the center slot is a raised circular
+   FAB (New Visit). Tab labels hide on very short screens so the bar
+   never crowds content. */
 .tabbar {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
   display: flex; align-items: stretch; justify-content: space-around;
-  background: var(--k-tab-bg); color: #E2E8F0;
+  background: var(--k-tab-bg);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  backdrop-filter: blur(16px) saturate(1.4);
   border-top: 1px solid rgba(255,143,171,.25);
   padding-bottom: env(safe-area-inset-bottom);
   box-shadow: 0 -8px 24px rgba(30,41,59,.35);
+  user-select: none; -webkit-user-select: none;
 }
 @media (max-height: 480px) { .tabbar .tab-link span { display: none; } }
 
@@ -1120,9 +1127,12 @@ textarea.input { min-height: 96px; resize: vertical; }
   text-decoration: none; cursor: pointer;
   border: 0; background: none;
   -webkit-tap-highlight-color: transparent;
-  transition: color var(--dur-1) var(--ease-out);
+  touch-action: manipulation;
+  user-select: none; -webkit-user-select: none;
+  transition: color var(--dur-1) var(--ease-out), opacity var(--dur-1) var(--ease-out);
 }
-.tab-link svg { flex-shrink: 0; opacity: .8; transition: color var(--dur-1) var(--ease-out), transform var(--dur-1) var(--ease-spring); }
+.tab-link:active { opacity: .6; }
+.tab-link svg { flex-shrink: 0; opacity: .8; transition: transform var(--dur-1) var(--ease-spring); }
 .tab-link:active svg { transform: scale(.92); }
 /* active tab on the navy bar: Soft Rose Pink label + icon */
 .tab-link.active { color: var(--k-tab-active); }
@@ -1132,6 +1142,46 @@ textarea.input { min-height: 96px; resize: vertical; }
 .tab-link.active span::after {
   content: ''; position: absolute; left: 50%; transform: translateX(-50%);
   top: -2px; width: 18px; height: 2.5px; border-radius: 2px; background: var(--k-gold);
+}
+
+/* Center FAB — raised circular primary action ("New Visit") sitting in
+   the middle slot of the 5-slot tab bar. Deep rose disc, white + icon,
+   soft ambient shadow, scale press feedback. Half overlaps the bar edge
+   like a native material/iOS center action button. */
+.tab-fab {
+  flex: 1 1 0; display: flex; align-items: center; justify-content: center;
+  position: relative; min-height: 54px;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  user-select: none; -webkit-user-select: none;
+  text-decoration: none; cursor: pointer;
+}
+.tab-fab::before {
+  content: ''; position: absolute; top: -16px; left: 50%; transform: translateX(-50%);
+  width: 56px; height: 56px; border-radius: 50%;
+  background: radial-gradient(120% 120% at 30% 25%, #C2546F 0%, var(--k-brand-600) 60%, #8A2C47 100%);
+  box-shadow: 0 10px 24px rgba(185, 74, 99, .45), 0 3px 8px rgba(30, 41, 59, .3),
+    inset 0 1px 0 rgba(255, 255, 255, .22);
+  display: flex; align-items: center; justify-content: center;
+  color: #fff;
+  transition: transform .18s cubic-bezier(.2, 0, 0, 1), box-shadow .18s cubic-bezier(.2, 0, 0, 1);
+  will-change: transform;
+}
+.tab-fab svg {
+  position: relative; z-index: 1; margin-top: -16px;
+  color: #fff; opacity: 1; filter: none;
+  stroke-width: 2.2;
+  transition: transform .18s cubic-bezier(.2, 0, 0, 1);
+  will-change: transform;
+}
+.tab-fab:hover::before { transform: translateX(-50%) scale(1.05); box-shadow: 0 14px 30px rgba(185, 74, 99, .55), 0 4px 10px rgba(30, 41, 59, .35), inset 0 1px 0 rgba(255,255,255,.22); }
+.tab-fab:active::before { transform: translateX(-50%) scale(0.92); }
+.tab-fab:active svg { transform: scale(0.92); }
+/* a faint ring where the FAB meets the bar so it reads as anchored */
+.tab-fab::after {
+  content: ''; position: absolute; top: 4px; left: 50%; transform: translateX(-50%);
+  width: 44px; height: 44px; border-radius: 50%;
+  background: rgba(255,143,171,.12);
 }
 
 /* "More" sheet: bottom sheet that slides up over the scrim. Holds
@@ -1229,40 +1279,83 @@ textarea.input { min-height: 96px; resize: vertical; }
 .greet-name { font: 800 24px/1.25 'Kunci','Plus Jakarta Sans','Inter',sans-serif; letter-spacing: -0.03em; color: var(--k-ink); margin: 2px 0 0; }
 .page-head .greet-sub { font-size: 12.5px; color: var(--k-ink-3); margin-top: 6px; }
 
-/* notification banner */
+/* notification banner: tinted card with a check-circle badge and the
+   "View QR Pass" action as a crisp inline pill button */
 .notif {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
-  border-radius: 12px; padding: 12px 16px; margin-bottom: 18px;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+  border-radius: 14px; padding: 12px 14px; margin-bottom: 18px;
   font-size: 13px; line-height: 1.5;
-  background: var(--k-blue-bg); color: var(--k-blue-deep);
-  border: 1px solid rgba(29,95,138,.22);
+  background: var(--k-green-bg); color: var(--k-green);
+  border: 1px solid rgba(21,128,61,.22);
+  box-shadow: var(--sh-1);
 }
+.notif .notif-ic {
+  flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center;
+  width: 34px; height: 34px; border-radius: 10px;
+  background: rgba(21,128,61,.12); color: var(--k-green);
+}
+.notif .notif-ic svg { flex-shrink: 0; }
+.notif .notif-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  margin-left: auto; flex-shrink: 0;
+  padding: 7px 13px; border-radius: 999px;
+  background: var(--k-green); color: #fff; border: 0;
+  font: 700 12px/1 'Kunci', 'Inter', sans-serif;
+  text-decoration: none; cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  box-shadow: 0 2px 8px rgba(21,128,61,.3);
+  transition: transform .18s cubic-bezier(.2,0,0,1), box-shadow .18s cubic-bezier(.2,0,0,1), filter .18s var(--ease-out);
+  will-change: transform;
+}
+.notif .notif-pill:hover { filter: brightness(1.08); transform: translateY(-1px); }
+.notif .notif-pill:active { transform: scale(0.96); }
+.notif .notif-pill svg { flex-shrink: 0; }
 
-/* KPI status cards — 4-up grid on desktop, 2-up on phones */
+/* KPI status cards — clean Apple-style white cards: no colored left
+   border, a tinted status dot badge in the corner instead, soft
+   ambient shadow, bold number on top, 2-word label below.
+   4-up grid on desktop, 2-up on phones. */
 .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 22px; }
 @media (max-width: 900px) { .kpis { grid-template-columns: repeat(2, 1fr); } }
 .kpi {
-  padding: 16px 18px; border-radius: 14px; background: var(--k-card);
-  border: 1px solid var(--k-line); box-shadow: var(--sh-1);
-  border-left: 4px solid var(--k-line);
+  position: relative;
+  padding: 16px 16px 14px; border-radius: 18px; background: var(--k-card);
+  border: 1px solid rgba(0,0,0,.06);
+  box-shadow: 0 1px 2px rgba(30,41,59,.04), 0 10px 30px rgba(30,41,59,.07);
   display: block; min-width: 0; color: inherit;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: transform .18s cubic-bezier(.2,0,0,1), box-shadow .18s cubic-bezier(.2,0,0,1);
+  will-change: transform;
 }
-.kpi .k-n { font: 800 26px/1 'Plus Jakarta Sans', 'Inter', sans-serif; }
-.kpi .k-l { font-size: 11.5px; font-weight: 600; color: var(--k-ink-3); margin-top: 6px; overflow-wrap: break-word; }
+.kpi:hover { transform: translateY(-2px); box-shadow: 0 2px 4px rgba(30,41,59,.05), 0 16px 40px rgba(30,41,59,.12); }
+.kpi:active { transform: scale(0.97); }
+[data-theme="dark"] .kpi { border-color: rgba(203,213,225,.14); box-shadow: 0 1px 2px rgba(0,0,0,.3), 0 10px 30px rgba(0,0,0,.25); }
+/* corner status dot: small tinted badge top-right */
+.kpi .k-dot {
+  position: absolute; top: 14px; right: 14px;
+  width: 9px; height: 9px; border-radius: 50%;
+  background: var(--k-slate);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--k-slate) 18%, transparent);
+}
+.kpi .k-n { font: 800 28px/1 'Plus Jakarta Sans', 'Inter', sans-serif; color: var(--k-ink); }
+.kpi .k-l { font-size: 11.5px; font-weight: 600; color: var(--k-ink-3); margin-top: 7px; overflow-wrap: break-word; }
 @media (max-width: 430px) {
-  .kpi { padding: 13px 14px; }
-  .kpi .k-n { font-size: 22px; }
+  .kpi { padding: 13px 14px 12px; }
+  .kpi .k-n { font-size: 24px; }
   .kpi .k-l { font-size: 10.5px; line-height: 1.4; }
 }
-.kpi.pending   { border-left-color: #F59E0B; }
-.kpi.approved  { border-left-color: var(--k-green); }
-.kpi.completed { border-left-color: var(--k-blue-deep); }
-.kpi.rejected  { border-left-color: var(--k-red); }
-.kpi.rejected .k-n { color: var(--k-red); }
-
-.kpi.approved .k-n { color: var(--k-green); }
+.kpi.pending .k-dot   { background: var(--k-amber); box-shadow: 0 0 0 4px color-mix(in srgb, var(--k-amber) 18%, transparent); }
+.kpi.approved .k-dot  { background: var(--k-green); box-shadow: 0 0 0 4px color-mix(in srgb, var(--k-green) 18%, transparent); }
+.kpi.completed .k-dot { background: var(--k-blue-deep); box-shadow: 0 0 0 4px color-mix(in srgb, var(--k-blue-deep) 18%, transparent); }
+.kpi.rejected .k-dot  { background: var(--k-red); box-shadow: 0 0 0 4px color-mix(in srgb, var(--k-red) 18%, transparent); }
+.kpi .k-n { transition: color var(--dur-1) var(--ease-out); }
+.kpi.pending .k-n   { color: var(--k-amber); }
+.kpi.approved .k-n  { color: var(--k-green); }
 .kpi.completed .k-n { color: var(--k-blue-deep); }
-.kpi.pending .k-n { color: var(--k-amber); }
+.kpi.rejected .k-n  { color: var(--k-red); }
 
 /* section header with view-all */
 .sec-head { display: flex; align-items: baseline; justify-content: space-between; margin: 0 0 10px; }
@@ -1300,18 +1393,28 @@ table.tbl tr:hover td { background: #FFF9FA; }
    narrower, .tbl-scroll scrolls rather than clipping the last column */
 table.tbl.tbl-wide { min-width: 760px; }
 
-/* stacked-card fallback under 640px — each row becomes a labelled card */
+/* stacked-card fallback under 640px — each row becomes a card:
+   ref + status badge on the top band (badge pinned top-right), meta
+   below, then a full-width touch-friendly action button */
 @media (max-width: 639.5px) {
   .tbl-scroll { overflow: visible; }
   table.tbl, table.tbl tbody, table.tbl tr, table.tbl td { display: block; width: 100%; }
   table.tbl thead { display: none; }
   table.tbl { min-width: 0; }
-  table.tbl tr { border-bottom: 1px solid var(--k-line); padding: 12px 16px; }
+  table.tbl tr {
+    display: grid; grid-template-columns: 1fr auto;
+    grid-template-areas: "ref status" "loc loc" "date date" "act act";
+    column-gap: 10px; row-gap: 3px;
+    border-bottom: 1px solid var(--k-line); padding: 14px 16px;
+  }
   table.tbl tr:last-child { border-bottom: 0; }
-  table.tbl td { border: 0; padding: 3px 0; }
-  /* stacked cards: the action row may wrap to a second line for
-     touch-friendly 44px targets */
-  table.tbl td.t-act { padding-top: 8px; }
+  table.tbl td { border: 0; padding: 2px 0; }
+  table.tbl td.t-status { grid-area: status; justify-self: end; text-align: right; }
+  table.tbl td.t-ref { grid-area: ref; }
+  table.tbl td:nth-child(2) { grid-area: loc; font-weight: 700; }
+  table.tbl td.t-meta { grid-area: date; }
+  table.tbl td.t-act { grid-area: act; padding-top: 10px; }
+  table.tbl td.t-act .btn { width: 100%; justify-content: center; min-height: 40px; }
   table.tbl .t-act-row { flex-wrap: wrap; }
   table.tbl td[data-col]::before {
     content: attr(data-col) ": ";
@@ -1500,12 +1603,20 @@ table.tbl.tbl-wide { min-width: 760px; }
 /* ============ Modal (policy pages) ============ */
 .modal-veil {
   position: fixed; inset: 0; z-index: 80; display: flex; align-items: center; justify-content: center;
-  background: rgba(30,41,59,.45); padding: 18px;
+  background: rgba(30,41,59,.45);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  padding: 18px;
   animation: fade var(--dur-2) var(--ease-out) both;
 }
 .modal {
   background: var(--k-card); border-radius: 16px; box-shadow: var(--sh-3);
   width: 100%; max-width: 520px; max-height: 82dvh; display: flex; flex-direction: column;
+  animation: sheet-up .28s cubic-bezier(.2, 0, 0, 1) both;
+}
+@keyframes sheet-up {
+  from { transform: translateY(24px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
 }
 .modal-h { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 20px; border-bottom: 1px solid var(--k-line-soft); }
 .modal-b { padding: 18px 20px; overflow-y: auto; font-size: 13px; line-height: 1.65; color: var(--k-ink-2); }
@@ -1625,3 +1736,65 @@ table.tbl.tbl-wide { min-width: 760px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+/* ============ Native-app feel layer (iOS/Android polish) ============
+   GPU-accelerated transitions only (transform + opacity), native touch
+   behavior, tactile press feedback on every interactive surface. */
+
+html {
+  overscroll-behavior-y: none;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  overscroll-behavior-y: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+button, a, .btn, .tab-link, .tab-fab, .kpi, .visit-row, .role-card,
+.modal-x, .theme-toggle, .lang-toggle, .s-link, .s-signout {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  user-select: none; -webkit-user-select: none;
+}
+/* tactile press: interactive cards + buttons compress slightly */
+.btn { transition: transform .18s cubic-bezier(.2, 0, 0, 1), background var(--dur-1) var(--ease-out), box-shadow var(--dur-1) var(--ease-out); will-change: transform; }
+.btn:active { transform: scale(0.97); }
+.visit-row { transition: transform .18s cubic-bezier(.2, 0, 0, 1), box-shadow .18s cubic-bezier(.2, 0, 0, 1); }
+.visit-row:active { transform: scale(0.985); }
+.tbl tr[data-visit] { transition: background var(--dur-1) var(--ease-out); }
+.modal-x:active { transform: scale(0.9); }
+.modal-x { transition: transform .18s cubic-bezier(.2, 0, 0, 1); }
+
+/* SPA-style view entrance: the section content of each page cross-
+   fades + slides up 12px on load — reads as an in-place view switch
+   instead of a hard page paint (all transform/opacity = 60fps). */
+.view { animation: view-in .3s cubic-bezier(.2, 0, 0, 1) both; }
+@keyframes view-in {
+  from { transform: translateY(12px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .view, .modal { animation: none; }
+}
+
+/* theme + language toggles: smooth color cross-fade, no flash.
+   Colors already come from CSS variables which transition on the
+   surfaces below; background/canvas get a short color transition. */
+body, .appbar, .card, .kpi, .modal, .more-sheet, .notif {
+  transition-property: background-color, color, border-color;
+  transition-duration: var(--dur-2);
+  transition-timing-function: var(--ease-out);
+}
+
+/* More sheet: frosted glass like the tab bar */
+.more-sheet {
+  -webkit-backdrop-filter: blur(16px) saturate(1.3);
+  backdrop-filter: blur(16px) saturate(1.3);
+}
+@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  .more-sheet { background: color-mix(in srgb, var(--k-card) 88%, transparent); }
+  .tabbar { background: color-mix(in srgb, var(--k-tab-bg) 82%, transparent); }
+}
+
+/* dark-mode frosted tab bar stays readable */
+[data-theme="dark"] .tabbar { background: rgba(15, 27, 46, .82); }

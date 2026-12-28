@@ -1,14 +1,15 @@
 /* ============================================================
-   KUNCI · PWA app shell — top app bar + bottom tab bar + "More"
+   KUNCI • PWA app shell — top app bar + bottom tab bar + "More"
    sheet. Shared by every app page so tab order/state stays
    identical across pages.
    Mobile-app layout: no sidebar, no drawer — the primary
-   destinations live in a fixed bottom tab bar (4 tabs max),
-   everything else (account, helpdesk, admin tiers, install,
-   sign out) lives in the "More" bottom sheet.
-   Visitor tabs: Dashboard · New Visit · My Visit · More.
-   Guard tabs: Check-in · Visits · History · More.
-   Staff tabs: Dashboard · Approvals · Visits · More.
+   destinations live in a fixed bottom tab bar, everything else
+   (account, helpdesk, admin tiers, install, sign out) lives in
+   the "More" bottom sheet.
+   Visitor tabs: Dashboard • My Visits • [+ New Visit FAB] •
+   QR Pass • More (5 slots, FAB dead-center).
+   Guard tabs: Check-in • Visits • History • More.
+   Staff tabs: Dashboard • Approvals • Visits • More.
    Logo → role home (Dashboard / Check-in).
    Helpdesk is shared across roles (helpdesk.html) and lives in
    the More sheet. The staff More sheet adds the "Super Admin"
@@ -18,7 +19,7 @@
 (function () {
   'use strict';
 
-  var VERSION = 'Kunci Visitor Pass · © 2026 Ranhill SAJ Sdn Bhd';
+  var VERSION = 'Kunci Visitor Pass • © 2026 Ranhill SAJ Sdn Bhd';
 
   var INSTALL_ICON = '<path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/>';
   var HELPDESK_ICON = '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/>';
@@ -32,6 +33,13 @@
   function tabLink(n, activeId) {
     return '<a class="s-link tab-link' + (n.id === activeId ? ' active' : '') + '" href="' + n.href + '"' +
       ' aria-current="' + (n.id === activeId ? 'page' : 'false') + '">' + svg(n.icon, 23) + '<span>' + n.label + '</span></a>';
+  }
+
+  /* Center FAB: raised circular primary action (New Visit) sitting in
+     the middle slot of the 5-slot visitor tab bar. */
+  function tabFab(href, label, activeId) {
+    return '<a class="tab-fab' + (activeId === 'new-visit' ? ' active' : '') + '" href="' + href + '" aria-label="' + label + '">' +
+      svg('<path d="M12 5v14M5 12h14"/>', 26) + '</a>';
   }
 
   function moreTab(active) {
@@ -75,26 +83,37 @@
 
   /* Which nav entries sit in the tab bar (id → also used to mark the
      More tab active when a sheet-only page is open). */
+  /* sheet-only visitor pages: My Account, Helpdesk and the New Visit
+     application form keep the More tab highlighted */
   var MORE_ACTIVE = {
-    'account': true, 'helpdesk': true,
+    'account': true, 'helpdesk': true, 'new-visit': true,
     'staff-my-visit': true, 'staff-new-visit': true, 'staff-my-account': true,
     'systemadmin-users': true, 'superadmin-users': true, 'superadmin-configuration': true,
     'admin-audit': true, 'admin-tickets': true
   };
 
-  /* ---------------- visitor shell ---------------- */
+  /* ---------------- visitor shell ----------------
+     5-slot tab bar: Dashboard | My Visits | [+ FAB New Visit] | QR Pass | More. */
   var NAV = [
     { id: 'dashboard', label: 'Dashboard', href: 'visitor-dashboard.html', icon: '<rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/>' },
-    { id: 'new-visit', label: 'New Visit', href: 'visitor-new-visit.html', icon: '<path d="M12 5v14M5 12h14"/>' },
-    { id: 'my-visit',  label: 'My Visit',  href: 'visitor-my-visit.html', icon: '<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18M8 15h3"/>' },
-    { id: 'account',   label: 'My Account', href: 'visitor-my-account.html', icon: '<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>' }
+    { id: 'my-visit',  label: 'My Visits', href: 'visitor-my-visit.html', icon: '<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18M8 15h3"/>' },
+    { id: 'qr-pass',   label: 'QR Pass',   href: 'visitor-my-visit.html', icon: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14h1M14 20h1M18 18h3v3h-3z"/>' }
   ];
-  var VISITOR_TABS = NAV.slice(0, 3);
-  var VISITOR_SHEET = [ NAV[3], { id: 'helpdesk', label: 'Helpdesk', href: 'helpdesk.html', icon: HELPDESK_ICON } ];
+  /* sheet-only destinations: My Account + Helpdesk live in "More" */
+  var VISITOR_SHEET = [
+    { id: 'new-visit', label: 'New Visit Application', href: 'visitor-new-visit.html', icon: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M12 18v-6M9 15h6"/>' },
+    { id: 'account',   label: 'My Account', href: 'visitor-my-account.html', icon: '<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>' },
+    { id: 'helpdesk',  label: 'Helpdesk', href: 'helpdesk.html', icon: HELPDESK_ICON }
+  ];
 
   function build(activeId) {
     var moreActive = !!MORE_ACTIVE[activeId];
-    var tabs = VISITOR_TABS.map(function (n) { return tabLink(n, activeId); }).join('') + moreTab(moreActive);
+    var tabs =
+      tabLink(NAV[0], activeId) +
+      tabLink(NAV[1], activeId) +
+      tabFab('visitor-new-visit.html', 'New Visit Application', activeId) +
+      tabLink(NAV[2], activeId) +
+      moreTab(moreActive);
 
     var sheetInner =
       '<nav class="flex flex-col gap-1" aria-label="More">' +
