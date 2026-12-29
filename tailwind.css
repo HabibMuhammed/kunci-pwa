@@ -625,14 +625,15 @@ body {
   box-shadow: 0 0 0 2px var(--k-card);
 }
 
-/* ============ KUNCI Pixel Mascot Sprite (4-Frame 2048x512 Sheet) ============
-   Follows kunci-mascot-sprite-ai-spec.md:
-   - 4 equal 512x512 frames in one horizontal strip (400% x 100%)
-   - Nearest-neighbor pixelated rendering (zero blur)
-   - 0.9s steps(4) infinite idle + wave loop
+/* ============ KUNCI Pixel Mascot Sprite (32-Frame 4096x256 Sheet) ============
+   The official sheet carries 32 micro-frames of 256x256 — the 4-phase idle
+   + wave cycle animated at 8 sub-steps per phase (a far higher framerate
+   than the 4-frame spec cut). Playing every frame in order:
+   - background-size: 3200% 100% (32 cells), nearest-neighbor pixelated
+   - 1.6s steps(32) infinite ≈ 20fps, smooth pixel animation
    - Configurable sizes: sm (48px), md (80px), default (96px), lg (128px)
-   - Uses calc(var(--km-size) * -4) so steps(4) lands precisely on
-     0, -1x, -2x, -3x frame offsets without CSS % background-position drift. */
+   - calc(var(--km-size) * -32) so steps(32) lands precisely on each frame
+     offset without CSS % background-position drift. */
 .kunci-mascot-stage {
   position: relative;
   display: inline-flex;
@@ -650,13 +651,13 @@ body {
   flex-shrink: 0;
   background-image: url('assets/kunci-mascot-sprite.png');
   background-repeat: no-repeat;
-  background-size: 400% 100%;
+  background-size: 3200% 100%;
   background-position: 0 0;
   image-rendering: -moz-crisp-edges;
   image-rendering: -webkit-optimize-contrast;
   image-rendering: crisp-edges;
   image-rendering: pixelated;
-  animation: kunci-idle-wave 0.9s steps(4) infinite;
+  animation: kunci-idle-wave 3.2s steps(32) infinite;
 }
 
 .kunci-mascot--sm { --km-size: 48px; }
@@ -665,7 +666,7 @@ body {
 
 @keyframes kunci-idle-wave {
   from { background-position: 0 0; }
-  to   { background-position: calc(var(--km-size) * -4) 0; }
+  to   { background-position: calc(var(--km-size) * -32) 0; }
 }
 
 /* Neo-pixel companion overlays (loading dots, verified check, sparkles, alert) */
@@ -725,7 +726,7 @@ body {
   opacity: 1;
 }
 .kunci-mascot-stage.mascot-open .kunci-mascot {
-  animation-duration: 0.55s;
+  animation-duration: 1.6s;
 }
 .km-px-star {
   position: absolute;
@@ -823,28 +824,45 @@ body {
 
 .mascot-tip-bubble {
   position: absolute;
-  left: 14px;
-  right: 14px;
-  bottom: -10px;
-  transform: translateY(100%) scale(0.96);
+  right: -6px;
+  top: calc(100% + 10px);
+  width: max-content;
+  max-width: 230px;
+  transform: translateY(-6px) scale(0.92);
+  transform-origin: 85% 0%;
   opacity: 0;
   pointer-events: none;
-  z-index: 25;
+  z-index: 30;
   padding: 10px 14px;
   border-radius: 14px;
-  background: var(--k-ink);
-  color: #F8FAFC;
+  border: 1.5px solid #0F172A;
+  background: var(--k-card);
+  color: var(--k-ink);
   font: 600 12px/1.45 'Inter', sans-serif;
-  box-shadow: var(--sh-3);
-  transition: opacity 200ms var(--ease-out), transform 220ms var(--ease-spring);
+  box-shadow: 3px 3px 0 rgba(15, 23, 42, 0.9);
+  transition: opacity 180ms var(--ease-out), transform 200ms var(--ease-spring);
 }
-[data-theme="dark"] .mascot-tip-bubble {
+.mascot-tip-bubble::after {
+  content: '';
+  position: absolute;
+  right: 18px;
+  top: -8px;
+  width: 12px;
+  height: 12px;
+  background: var(--k-card);
+  border-left: 1.5px solid #0F172A;
+  border-top: 1.5px solid #0F172A;
+  transform: rotate(45deg);
+}
+[data-theme="dark"] .mascot-tip-bubble,
+[data-theme="dark"] .mascot-tip-bubble::after {
   background: var(--k-gold);
+  border-color: #0F172A;
   color: var(--k-on-gold);
 }
 .mascot-tip-bubble.show {
   opacity: 1;
-  transform: translateY(calc(100% + 4px)) scale(1);
+  transform: translateY(0) scale(1);
 }
 
 /* ============ Login Screen (Mobile PWA Welcome) ============ */

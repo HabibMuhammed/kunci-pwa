@@ -2,8 +2,8 @@
    KUNCI · Pixel Mascot Component (kunci-mascot-sprite.png)
    Implements kunci-mascot-sprite-ai-spec.md:
      - 4-frame horizontal pixel sprite sheet (2048x512, 4x 512x512)
-     - CSS background-size: 400% 100%, image-rendering: pixelated,
-       and 0.9s steps(4) infinite animation
+     - CSS background-size: 3200% 100%, image-rendering: pixelated,
+       and 1.6s steps(32) infinite animation (all 32 micro-frames)
      - Configurable sizes: 'sm' (48px), 'md' (80px), 'lg' (128px),
        or any custom numeric pixel size
      - Accessibility prefers-reduced-motion fallback freezing Frame 1
@@ -176,24 +176,23 @@
           var msg = pool[tipIdx % pool.length];
           tipIdx++;
 
-          var hostCard = el.closest('.hero-greet, .mascot-stage');
-          if (hostCard) {
-            var bubble = hostCard.querySelector('.mascot-tip-bubble');
-            if (!bubble) {
-              bubble = document.createElement('div');
-              bubble.className = 'mascot-tip-bubble';
-              bubble.setAttribute('role', 'status');
-              hostCard.appendChild(bubble);
-            }
-            bubble.textContent = msg;
-            bubble.classList.remove('show');
-            void bubble.offsetWidth;
-            bubble.classList.add('show');
-            clearTimeout(el._tipTimer);
-            el._tipTimer = setTimeout(function () {
-              bubble.classList.remove('show');
-            }, 3800);
+          // Chat bubble anchored to the mascot stage (tail points at the mascot)
+          var hostCard = el.querySelector('.kunci-mascot-stage') || el;
+          var bubble = hostCard.querySelector(':scope > .mascot-tip-bubble');
+          if (!bubble) {
+            bubble = document.createElement('div');
+            bubble.className = 'mascot-tip-bubble';
+            bubble.setAttribute('role', 'status');
+            hostCard.appendChild(bubble);
           }
+          bubble.textContent = msg;
+          bubble.classList.remove('show');
+          void bubble.offsetWidth;
+          bubble.classList.add('show');
+          clearTimeout(el._tipTimer);
+          el._tipTimer = setTimeout(function () {
+            bubble.classList.remove('show');
+          }, 3800);
         }
         el.addEventListener('click', triggerHop);
         el.addEventListener('keydown', function (e) {
