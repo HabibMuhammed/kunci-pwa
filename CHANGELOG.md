@@ -1,3 +1,32 @@
+## [0.8.1] — 2026-12-29
+
+### Added — Approver Delegation (sync from the web mockup's unreleased 0.7.0 batch)
+
+- **`admin-delegation.html` (new) / `shell.js` / `script.js` / `tailwind.css`** —
+  **Approver Delegation screen** shared by the System Admin and Super Admin More-sheet
+  sections (nav entry "Approver Delegation", pencil icon, in both). Admins grant a
+  temporary delegated approver to cover for an absent approver during a fixed period
+  (start / end date-time).
+- The approver roster on the page is **read-only** — one card per regular location
+  (live from the shared `LOC_DATA`; Sasaran Tinggi locations are paired on Approval
+  Workflow and not listed) showing the location's assigned approver in a read-only
+  field; the approver privilege itself stays managed on User Management (notice links
+  there).
+- **Add delegation modal**: absent approver + delegated approver (any roster member
+  other than the absent one) + start / end date-time — validated (end ≥ start) with
+  the standard field-error pattern. "+ Delegated approver" on a card preselects that
+  location's approver.
+- Each delegation shows as a quiet chip (`.dlg-chip`, reuses `.wf-held`); expired
+  delegations (end in the past) stay visible but are marked "— expired" and dimmed.
+  Chip removal behind a confirm modal; delegations persist in localStorage
+  (`kunci-delegation-data-v1`, seeded with one active example).
+- Sidebar/More-sheet highlight follows the section entered from (sessionStorage
+  nav-section memory), defaulting to the Super Admin copy — same shared-link rule as
+  Guard Management / Approval Workflow / Audit Log.
+- Cache bumps: `tailwind.css?v=56`, `script.js?v=63`, `shell.js?v=37` across all
+  pages; service-worker cache `kunci-vms-pwa-v10` with `admin-delegation.html`
+  precached. New page = minor bump → **0.8.1**.
+
 ## [0.8.0] — 2026-12-29
 
 ### Added — feature sync with the web mockup (mockup/ 0.6.1 unreleased batch)

@@ -2218,3 +2218,25 @@ body, .appbar, .card, .kpi, .modal, .more-sheet, .notif {
   font: 700 10.5px 'Inter', sans-serif; text-transform: uppercase;
   letter-spacing: .08em; color: var(--k-ink-3);
 }
+
+/* ---- Approver Delegation cards (admin-delegation.html) ---- */
+.dlg-loc { padding: 15px; }
+.dlg-loc-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.dlg-loc-name { font: 700 14.5px 'Inter', sans-serif; color: var(--k-ink); }
+.dlg-loc-meta { font-size: 12px; color: var(--k-ink-3); margin-top: 2px; }
+.dlg-ro {
+  display: inline-flex; align-items: center; gap: 5px;
+  font: 700 9.5px/1 'Inter', sans-serif; letter-spacing: 0.08em;
+  color: var(--k-ink-3); background: var(--k-slate-bg);
+  border: 1px solid var(--k-line); border-radius: 999px; padding: 5px 10px;
+}
+.dlg-row { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+.dlg-appr-lab { font: 700 10px 'Inter', sans-serif; letter-spacing: 0.08em; color: var(--k-amber); }
+.dlg-appr-field {
+  font: 600 13px 'Inter', sans-serif; color: var(--k-ink-2);
+  background: var(--k-slate-bg); border: 1px dashed var(--k-line);
+  border-radius: 10px; padding: 10px 12px;
+}
+.dlg-chips { margin-top: 10px; display: flex; gap: 8px; flex-wrap: wrap; }
+.dlg-chip { gap: 6px; }
+.dlg-expired { opacity: 0.68; }

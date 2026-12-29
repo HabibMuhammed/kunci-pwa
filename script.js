@@ -170,6 +170,41 @@
     else delete LOC_APPROVER[locName];
   }
 
+  /* Approver Delegation (admin-delegation.html — shared by the System
+     Admin and Super Admin sections): temporary delegated approvers per
+     absent approver for a fixed period. Persisted locally so a reload
+     keeps the delegations (same pattern as the guard roster store).
+     Each entry: { id, approver, delegate, from: 'YYYY-MM-DDTHH:MM',
+     to: 'YYYY-MM-DDTHH:MM' }. TODO(integration): GET/POST/DELETE
+     /api/admin/approvals/delegations — the backend enforces the period
+     (an expired delegation grants no approval rights). */
+  var DLG_STORE_KEY = 'kunci-delegation-data-v1';
+  function dlgLoadAll() {
+    try {
+      var raw = localStorage.getItem(DLG_STORE_KEY);
+      if (raw) {
+        var list = JSON.parse(raw);
+        if (Array.isArray(list)) return list;
+      }
+    } catch (e) {}
+    /* seed: one active delegation so the screen shows the pattern */
+    var seed = [{
+      id: 'dlg-1',
+      approver: 'sample.approver.ops',
+      delegate: 'sample.staff.g',
+      from: '2026-12-28T09:00',
+      to: '2027-01-04T18:00'
+    }];
+    try { localStorage.setItem(DLG_STORE_KEY, JSON.stringify(seed)); } catch (e) {}
+    return seed;
+  }
+  function dlgPersist(list) {
+    try { localStorage.setItem(DLG_STORE_KEY, JSON.stringify(list)); } catch (e) {}
+  }
+  function dlgRemove(id) {
+    dlgPersist(dlgLoadAll().filter(function (d) { return d.id !== id; }));
+  }
+
   var GUARD_STORE_KEY = 'kunci-guard-data-v1';
   function guardSeedData() {
     return [
@@ -750,6 +785,7 @@
       'superadmin-configuration.html': { nav: 'superadmin-configuration', shell: 'staff' },
       'admin-tickets.html':     { nav: 'admin-tickets', shell: 'staff' },
       'admin-audit.html':       { nav: 'admin-audit', shell: 'staff' },
+      'admin-delegation.html':  { nav: 'superadmin-delegation', shell: 'staff' },
       'helpdesk.html':          { nav: null, shell: 'helpdesk' } // role-aware below
     };
     var thisFile = (location.pathname.split('/').pop() || 'visitor-dashboard.html');
@@ -763,6 +799,15 @@
       var wfFrom = null;
       try { wfFrom = sessionStorage.getItem('kunci-nav-section'); } catch (e) {}
       page.nav = wfFrom === 'system' ? 'systemadmin-workflow' : 'superadmin-workflow';
+    }
+    /* Approver Delegation is shared by both admin sections: highlight
+       follows the section entered from (nav-section memory), defaulting
+       to the Super Admin copy on direct entry — same rule as the
+       Approval Workflow and the Audit Log. */
+    if (thisFile === 'admin-delegation.html') {
+      var dlgFrom = null;
+      try { dlgFrom = sessionStorage.getItem('kunci-nav-section'); } catch (e) {}
+      page.nav = dlgFrom === 'system' ? 'systemadmin-delegation' : 'superadmin-delegation';
     }
     /* staff-visits doubles as the Super Admin "Visit Submissions"
        screen (every submission regardless of status): when entered
@@ -1092,6 +1137,191 @@
       });
 
       dfApplyFilter(); // initial render
+    }
+
+    /* Approver Delegation — system admin + super admin
+       (admin-delegation.html). The approver roster is READ-ONLY here
+       (the approver privilege itself is managed on User Management);
+       admins add temporary delegated approvers per absent approver for
+       a start/end period. One card per regular location; each lists the
+       location's assigned approver in a read-only field and its
+       delegations as chips — active ones plain, expired ones marked —
+       with a remove button on each. Sasaran Tinggi locations are paired
+       on the Approval Workflow page and are not listed here. */
+    var dlgList = $('#dlg-list');
+    if (dlgList) {
+      var dlgModal = $('#delegation-modal');
+
+      function dlgNameFor(uid) {
+        var a = ST_APPROVERS.filter(function (x) { return x.id === uid; })[0];
+        return a ? a.name : stNameFor(uid);
+      }
+      function dlgNow() {
+        var d = new Date(), p = function (n) { return String(n).padStart(2, '0'); };
+        return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) +
+          'T' + p(d.getHours()) + ':' + p(d.getMinutes());
+      }
+      /* "30 Dec 2026, 09:00" for chip/confirm labels (input value is
+         "YYYY-MM-DDTHH:MM"); falls back to the raw value if malformed */
+      function dlgFmt(dt) {
+        var m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(dt || '');
+        if (!m) return dt || '';
+        var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+        return parseInt(m[3], 10) + ' ' + months[parseInt(m[2], 10) - 1] + ' ' + m[1] + ', ' + m[4] + ':' + m[5];
+      }
+      function dlgChip(d) {
+        var expired = d.to < dlgNow();
+        var label = dlgNameFor(d.delegate) + ' · ' + dlgFmt(d.from) + ' – ' + dlgFmt(d.to);
+        var remove = '<button type="button" class="btn btn-sm btn-ghost dlg-remove" data-id="' + d.id + '" aria-label="Remove delegation of ' + dlgNameFor(d.delegate) + '" title="Remove delegation">' +
+          '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>' +
+        '</button>';
+        return '<span class="wf-held dlg-chip' + (expired ? ' dlg-expired' : '') + '">' + label +
+          (expired ? ' — expired' : '') + remove + '</span>';
+      }
+      function dlgRender() {
+        var all = dlgLoadAll();
+        var locs = LOC_DATA.filter(function (l) { return !l.st; });
+        dlgList.innerHTML = locs.map(function (l) {
+          var uid = locApproverFor(l.name);
+          var aName = uid ? dlgNameFor(uid) : '';
+          var mine = uid ? all.filter(function (d) { return d.approver === uid; }) : [];
+          return '<div class="card dlg-loc" data-loc="' + l.name + '">' +
+            '<div class="dlg-loc-head">' +
+              '<div>' +
+                '<div class="dlg-loc-name">' + l.name + '</div>' +
+                '<div class="dlg-loc-meta">' + l.type + ' · ' + (l.district || '—') + '</div>' +
+              '</div>' +
+              '<span class="dlg-ro">READ-ONLY</span>' +
+            '</div>' +
+            '<div class="dlg-row">' +
+              '<span class="dlg-appr-lab">APPROVER</span>' +
+              '<div class="dlg-appr-field">' + (aName || 'Not assigned') + '</div>' +
+              '<button type="button" class="btn dlg-add" data-loc="' + l.name + '"' + (uid ? '' : ' disabled title="This location has no approver to delegate for"') + '>+ Delegated approver</button>' +
+            '</div>' +
+            (mine.length
+              ? '<div class="dlg-chips">' + mine.map(dlgChip).join('') + '</div>'
+              : '') +
+          '</div>';
+        }).join('');
+      }
+
+      /* "+ Delegated approver" on a card — open the modal with that
+         location's approver preselected */
+      dlgList.addEventListener('click', function (e) {
+        var btn = e.target.closest('.dlg-add');
+        if (!btn || btn.disabled) return;
+        openDlgModal();
+        var uid = locApproverFor(btn.getAttribute('data-loc'));
+        if (uid) { $('#dlg-approver').value = uid; dlgFillDelegates(); }
+      });
+
+      /* fill the modal pickers: approver = every approver in the
+         read-only roster; delegate = any roster member who is not the
+         selected absent approver */
+      function dlgFillPickers() {
+        var selA = $('#dlg-approver'), selD = $('#dlg-delegate');
+        var chosenA = selA.value;
+        var opts = ST_APPROVERS.map(function (a) {
+          return '<option value="' + a.id + '">' + a.name + '</option>';
+        }).join('');
+        selA.innerHTML = '<option value="">Select approver</option>' + opts;
+        selA.value = chosenA;
+        dlgFillDelegates();
+      }
+      function dlgFillDelegates() {
+        var selA = $('#dlg-approver'), selD = $('#dlg-delegate');
+        var chosenD = selD.value;
+        selD.innerHTML = '<option value="">Select delegated approver</option>' +
+          ST_APPROVERS.filter(function (a) { return a.id !== selA.value; }).map(function (a) {
+            return '<option value="' + a.id + '">' + a.name + '</option>';
+          }).join('');
+        if (chosenD && selD.querySelector('option[value="' + chosenD + '"]')) selD.value = chosenD;
+      }
+
+      function openDlgModal() {
+        ['f-dlg-approver', 'f-dlg-delegate', 'f-dlg-from', 'f-dlg-to'].forEach(function (f) { clearInvalid($('#' + f)); });
+        $('#dlg-approver').value = '';
+        $('#dlg-delegate').value = '';
+        $('#dlg-from').value = '';
+        $('#dlg-to').value = '';
+        dlgFillPickers();
+        dlgModal.classList.remove('hidden');
+        $('#dlg-approver').focus();
+      }
+      function closeDlgModal() { dlgModal.classList.add('hidden'); }
+
+      var dlgAddBtn = $('#btn-add-delegation');
+      if (dlgAddBtn) dlgAddBtn.addEventListener('click', openDlgModal);
+      $('#dlg-close').addEventListener('click', closeDlgModal);
+      dlgModal.addEventListener('click', function (e) { if (e.target === dlgModal) closeDlgModal(); });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !dlgModal.classList.contains('hidden')) closeDlgModal();
+      });
+      $('#dlg-approver').addEventListener('change', dlgFillDelegates);
+
+      $('#dlg-save').addEventListener('click', function () {
+        var selA = $('#dlg-approver'), selD = $('#dlg-delegate');
+        var from = $('#dlg-from'), to = $('#dlg-to');
+        var bad = null;
+        ['f-dlg-approver', 'f-dlg-delegate', 'f-dlg-from', 'f-dlg-to'].forEach(function (f) { clearInvalid($('#' + f)); });
+        if (!selA.value) { markInvalid($('#f-dlg-approver'), selA); bad = selA; }
+        if (!selD.value) { markInvalid($('#f-dlg-delegate'), selD); if (!bad) bad = selD; }
+        if (!from.value) { markInvalid($('#f-dlg-from'), from); if (!bad) bad = from; }
+        if (!to.value) { markInvalid($('#f-dlg-to'), to); if (!bad) bad = to; }
+        if (!bad && to.value < from.value) { markInvalid($('#f-dlg-to'), to); bad = to; }
+        if (bad) { toast('Please complete the highlighted fields', 'err'); return; }
+        // TODO(integration): POST /api/admin/approvals/delegations
+        // { approver, delegate, from, to }
+        var list = dlgLoadAll();
+        list.push({
+          id: 'dlg-' + Date.now(),
+          approver: selA.value,
+          delegate: selD.value,
+          from: from.value,
+          to: to.value
+        });
+        dlgPersist(list);
+        closeDlgModal();
+        dlgRender();
+        toast('Delegation added — ' + dlgNameFor(selD.value) + ' approves for ' + dlgNameFor(selA.value) + ' until ' + to.value, 'ok');
+      });
+
+      /* remove a delegation chip (confirm modal, same pattern as guard
+         removal) — the absent approver keeps their own privilege */
+      var dlgConfirm = $('#delegation-remove-modal');
+      if (dlgConfirm) {
+        var dlgPendingId = null;
+        function openDlgConfirm(id) {
+          dlgPendingId = id;
+          var all = dlgLoadAll();
+          var d = all.filter(function (x) { return x.id === id; })[0];
+          if (!d) return;
+          $('#dlg-confirm-text').textContent = 'Remove ' + dlgNameFor(d.delegate) + ' as delegated approver for ' + dlgNameFor(d.approver) + ' (' + d.from + ' → ' + d.to + ')?';
+          dlgConfirm.classList.remove('hidden');
+        }
+        function closeDlgConfirm() { dlgConfirm.classList.add('hidden'); }
+        dlgList.addEventListener('click', function (e) {
+          var btn = e.target.closest('.dlg-remove');
+          if (btn) openDlgConfirm(btn.getAttribute('data-id'));
+        });
+        $('#dlg-confirm-close').addEventListener('click', closeDlgConfirm);
+        $('#dlg-confirm-cancel').addEventListener('click', closeDlgConfirm);
+        dlgConfirm.addEventListener('click', function (e) { if (e.target === dlgConfirm) closeDlgConfirm(); });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && !dlgConfirm.classList.contains('hidden')) closeDlgConfirm();
+        });
+        $('#dlg-confirm-remove').addEventListener('click', function () {
+          if (!dlgPendingId) return;
+          // TODO(integration): DELETE /api/admin/approvals/delegations/{id}
+          dlgRemove(dlgPendingId);
+          dlgPendingId = null;
+          closeDlgConfirm();
+          dlgRender();
+          toast('Delegation removed', 'ok');
+        });
+      }
+
+      dlgRender(); // initial render
     }
 
     /* Audit log — system admin (admin-audit.html). Data-driven table

@@ -9,7 +9,7 @@
    - Offline navigation fallback: the role-agnostic shell cache
      keeps the app usable; never bounce a signed-in user to login.
    ============================================================ */
-var CACHE = 'kunci-vms-pwa-v9';
+var CACHE = 'kunci-vms-pwa-v10';
 /* must match the icons declared in manifest.json so an installed,
    offline app never shows a broken icon */
 var PRECACHE = [
@@ -34,6 +34,7 @@ var PRECACHE = [
   'superadmin-configuration.html',
   'systemadmin-users.html',
   'admin-audit.html',
+  'admin-delegation.html',
   'helpdesk.html',
   'tailwind.css',
   'script.js',
