@@ -3,134 +3,133 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Your visits | Kunci</title>
-<link rel="stylesheet" href="tailwind.css?v=57">
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#1E293B">
-<meta name="theme-color" content="#FDF9FA" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1E293B" media="(prefers-color-scheme: dark)">
-<link rel="apple-touch-icon" href="assets/prod-icon-192.png">
-<script src="theme.js?v=34"></script>
+<title>KUNCI — Visitor Home</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="tailwind.css?v=1">
+<script src="theme.js?v=1"></script>
 </head>
 <body>
-
-<!-- ==========================================================
-     VISITOR APP — Dashboard (homepage).
-     My Visit / My Account / Helpdesk are separate pages.
-     Shell (sidebar/topbar) is injected by shell.js.
-     Logo & sidebar brand link back to Dashboard.
-     ========================================================== -->
 
 <div class="shell" id="shell">
   <div class="shell-main">
     <div class="shell-body">
 
-      <!-- ============ DASHBOARD (homepage) ============ -->
       <section id="view-dashboard" class="view">
+        <!-- Greeting Hero Card with Interactive Kunci Mascot -->
         <div class="hero-greet">
           <div class="hero-greet-text">
-            <h2 class="greet"><span class="greet-time">Selamat pagi</span></h2>
-            <p class="greet-name">Hello, Sample Visitor</p>
-            <p class="greet-sub">Wednesday, 24 November 2026 • You have 1 upcoming visit</p>
+            <div class="text-[11px] font-bold uppercase text-gold-deep" style="letter-spacing:0.08em">Visitor Pass Wallet</div>
+            <h2 class="greet mt-1">Selamat pagi, Sample Visitor</h2>
+            <p class="greet-sub">Wed, 24 Nov 2026 · Ranhill SAJ</p>
           </div>
           <div class="hero-mascot-btn" data-mascot-pose="visitor" data-mascot-size="md" data-mascot-interactive aria-label="Tap Kunci mascot for a visitor tip"></div>
         </div>
 
-        <!-- notification banner -->
+        <!-- Ready QR Pass Banner -->
         <div class="notif" role="status">
-          <span class="notif-ic" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14h1M14 20h1M18 18h3v3h-3z"/></svg>
-          </span>
-          <span>Your visit to <b>WTP Sg Layang</b> on 17 Nov 2026 has been approved. Your QR pass is ready —</span>
-          <a class="notif-pill" href="visitor-my-visit.html">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14h1M14 20h1M18 18h3v3h-3z"/></svg>
-            View QR Pass
-          </a>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
+          <div class="flex-1 min-w-0">
+            Your visit to <b>WTP Sg Layang</b> (17 Nov · 09:00–12:00) is approved.
+            <a class="link ml-1" href="visitor-my-visit.html">Open QR Pass →</a>
+          </div>
         </div>
 
-        <!-- status cards -->
+        <!-- Primary Mobile CTA -->
+        <a class="btn btn-primary btn-block btn-lg mb-4" href="visitor-new-visit.html">
+          <span class="btn-ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+          New Visit Application
+        </a>
+
+        <!-- 2x2 Bento KPI Tiles -->
         <div class="kpis stagger">
           <a class="kpi pending" href="visitor-my-visit.html">
-            <span class="k-dot" aria-hidden="true"></span>
-            <div class="k-n">1</div><div class="k-l">Pending approval</div>
+            <div class="k-n">1</div>
+            <div class="k-l">Pending approval</div>
           </a>
           <a class="kpi approved" href="visitor-my-visit.html">
-            <span class="k-dot" aria-hidden="true"></span>
-            <div class="k-n">2</div><div class="k-l">Upcoming visits</div>
+            <div class="k-n">2</div>
+            <div class="k-l">Approved passes</div>
           </a>
           <a class="kpi completed" href="visitor-my-visit.html">
-            <span class="k-dot" aria-hidden="true"></span>
-            <div class="k-n">12</div><div class="k-l">Completed visits</div>
+            <div class="k-n">12</div>
+            <div class="k-l">Completed visits</div>
           </a>
           <a class="kpi rejected" href="visitor-my-visit.html">
-            <span class="k-dot" aria-hidden="true"></span>
-            <div class="k-n">1</div><div class="k-l">Rejected — view remark</div>
+            <div class="k-n">1</div>
+            <div class="k-l">Rejected — see note</div>
           </a>
         </div>
 
         <div class="dash-grid">
-          <!-- recent applications table -->
           <div>
             <div class="sec-head">
               <h3>Recent Applications</h3>
               <a class="view-all" href="visitor-my-visit.html">View all →</a>
             </div>
-            <div class="tbl-wrap card">
-              <div class="tbl-scroll">
-                <table class="tbl">
-                  <thead>
-                    <tr><th>Ref No</th><th>Location</th><th>Date</th><th>Status</th><th>Action</th></tr>
-                  </thead>
-                  <tbody>
-                    <tr data-visit="KUNCI-DEMO-001">
-                      <td class="t-ref">KUNCI-DEMO-001</td>
-                      <td>WTP Sg Layang</td>
-                      <td class="t-meta">17 Nov 2026</td>
-                      <td class="t-status"><span class="badge badge-approved">Approved</span></td>
-                      <td class="t-act"><button type="button" class="btn btn-primary btn-sm" data-qr>QR Pass</button></td>
-                    </tr>
-                    <tr data-visit="KUNCI-DEMO-002">
-                      <td class="t-ref">KUNCI-DEMO-002</td>
-                      <td>WTP Semangar</td>
-                      <td class="t-meta">21 Nov 2026</td>
-                      <td class="t-status"><span class="badge badge-pending">Pending</span></td>
-                      <td class="t-act"><button type="button" class="btn btn-sm" data-detail>View</button></td>
-                    </tr>
-                    <tr data-visit="KUNCI-DEMO-003">
-                      <td class="t-ref">KUNCI-DEMO-003</td>
-                      <td>FMD Office, HQ</td>
-                      <td class="t-meta">03 Nov 2026</td>
-                      <td class="t-status"><span class="badge badge-completed">Completed</span></td>
-                      <td class="t-act"><button type="button" class="btn btn-sm" data-detail>View</button></td>
-                    </tr>
-                    <tr data-visit="KUNCI-DEMO-004">
-                      <td class="t-ref">KUNCI-DEMO-004</td>
-                      <td>WTP Congok</td>
-                      <td class="t-meta">28 Oct 2026</td>
-                      <td class="t-status"><span class="badge badge-rejected">Rejected</span></td>
-                      <td class="t-act"><button type="button" class="btn btn-sm" data-detail>View</button></td>
-                    </tr>
-                  </tbody>
-                </table>
+            <div class="flex flex-col gap-2.5 stagger">
+              <div class="visit-row" data-visit="KUNCI-DEMO-001">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="v-ref">KUNCI-DEMO-001</span>
+                  <span class="badge badge-approved">Approved</span>
+                </div>
+                <div>
+                  <div class="v-site">WTP Sg Layang</div>
+                  <div class="v-meta">Meeting · 17 Nov 2026 · 09:00 – 12:00</div>
+                </div>
+                <button type="button" class="btn btn-primary btn-sm" data-qr>
+                  <span class="btn-ic" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM18 18h3v3h-3z"/></svg></span>
+                  Show QR Pass
+                </button>
+              </div>
+
+              <div class="visit-row" data-visit="KUNCI-DEMO-002">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="v-ref">KUNCI-DEMO-002</span>
+                  <span class="badge badge-pending">Pending</span>
+                </div>
+                <div>
+                  <div class="v-site">WTP Semangar</div>
+                  <div class="v-meta">Site visit · 21 Nov 2026 · 14:00 – 17:00</div>
+                </div>
+                <button type="button" class="btn btn-sm" data-detail>View details</button>
+              </div>
+
+              <div class="visit-row" data-visit="KUNCI-DEMO-003">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="v-ref">KUNCI-DEMO-003</span>
+                  <span class="badge badge-completed">Completed</span>
+                </div>
+                <div>
+                  <div class="v-site">FMD Office, HQ</div>
+                  <div class="v-meta">Document drop-off · 03 Nov 2026 · 10:00 – 11:00</div>
+                </div>
+                <button type="button" class="btn btn-sm" data-detail>View details</button>
+              </div>
+
+              <div class="visit-row" data-visit="KUNCI-DEMO-004">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="v-ref">KUNCI-DEMO-004</span>
+                  <span class="badge badge-rejected">Rejected</span>
+                </div>
+                <div>
+                  <div class="v-site">WTP Congok</div>
+                  <div class="v-meta">Construction · 28 Oct 2026 · 08:00 – 17:00</div>
+                </div>
+                <button type="button" class="btn btn-sm" data-detail>View remark</button>
               </div>
             </div>
           </div>
 
-          <!-- quick actions -->
-          <aside aria-label="Quick actions">
-            <div class="sec-head"><h3>Quick Actions</h3></div>
-            <div class="qa stagger">
-              <a class="btn btn-primary" href="visitor-new-visit.html">
-                <span class="btn-ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M12 18v-6M9 15h6"/></svg></span>
-                Apply for Visit
-              </a>
+          <aside aria-label="Quick shortcuts">
+            <div class="sec-head"><h3>Quick Shortcuts</h3></div>
+            <div class="qa">
               <a class="btn" href="visitor-my-visit.html">
-                <span class="btn-ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14h1M14 20h1M18 18h3v3h-3z"/></svg></span>
-                My QR Pass
+                <span class="btn-ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM18 18h3v3h-3z"/></svg></span>
+                My Passes
               </a>
               <a class="btn" href="visitor-my-account.html">
-                <span class="btn-ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
-                My Account
+                <span class="btn-ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+                My Profile
               </a>
             </div>
           </aside>
@@ -141,29 +140,26 @@
   </div>
 </div>
 
-<!-- QR / detail modal -->
+<!-- Visit Detail Sheet -->
 <div class="modal-veil hidden" id="detail-modal" role="dialog" aria-modal="true" aria-labelledby="detail-title">
   <div class="modal">
     <div class="modal-h">
-      <h3 class="font-display font-bold text-[17px]" id="detail-title">Visit details</h3>
+      <h3 class="font-display font-bold text-[17px]" id="detail-title" style="margin:0">Visit details</h3>
       <button type="button" class="modal-x" id="detail-close" aria-label="Close">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
       </button>
     </div>
     <div class="modal-b" id="detail-body"></div>
   </div>
 </div>
 
-<!-- Toast region -->
-
-<!-- full-screen QR pass modal: the code fills the screen so the guard
-     can scan it easily at the post -->
+<!-- Full-screen Apple Wallet-style QR Pass Sheet -->
 <div class="modal-veil hidden" id="qr-modal" role="dialog" aria-modal="true" aria-labelledby="qr-modal-title">
   <div class="modal">
     <div class="modal-h">
-      <h3 class="font-display font-bold text-[17px]" id="qr-modal-title">QR Pass</h3>
+      <h3 class="font-display font-bold text-[16px]" id="qr-modal-title" style="margin:0">Mobile QR Pass</h3>
       <button type="button" class="modal-x" id="qr-modal-close" aria-label="Close">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
       </button>
     </div>
     <div class="modal-b" id="qr-modal-body"></div>
@@ -172,10 +168,9 @@
 
 <div class="toast-wrap" id="toasts" aria-live="polite"></div>
 
-<script src="mascot.js?v=2"></script>
-<script src="shell.js?v=38"></script>
+<script src="mascot.js?v=1"></script>
+<script src="shell.js?v=1"></script>
 <script src="notifications.js?v=1"></script>
-<script src="script.js?v=64"></script>
-<script src="pwa.js?v=2"></script>
+<script src="script.js?v=1"></script>
 </body>
 </html>

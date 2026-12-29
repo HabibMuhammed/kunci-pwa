@@ -1,0 +1,70 @@
+{
+  "name": "KUNCI VMS — Ranhill SAJ",
+  "short_name": "KUNCI",
+  "description": "Paperless mobile Visitor Management System across Ranhill SAJ sites — apply for visits, receive QR passes, approve applications, and check in at guard posts.",
+  "id": "./login.html",
+  "start_url": "./login.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#FDF9FA",
+  "theme_color": "#1E293B",
+  "lang": "en-MY",
+  "categories": ["business", "productivity", "security"],
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "assets/kunci-mascot-frame1.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "New Visit Application",
+      "short_name": "New Visit",
+      "description": "Apply for a new visitor pass",
+      "url": "./visitor-new-visit.html",
+      "icons": [{ "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "My QR Pass",
+      "short_name": "My Visits",
+      "description": "View your approved QR pass",
+      "url": "./visitor-my-visit.html",
+      "icons": [{ "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Guard Check-In",
+      "short_name": "Scan QR",
+      "description": "Guard post QR pass verification",
+      "url": "./guard-checkin.html",
+      "icons": [{ "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Staff Approvals",
+      "short_name": "Approvals",
+      "description": "Review pending visit requests",
+      "url": "./staff-approvals.html",
+      "icons": [{ "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}

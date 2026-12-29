@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none" role="img" aria-label="Kunci — Ranhill SAJ Smart Padlock Mascot">
+  <defs>
+    <radialGradient id="k-aura" cx="50%" cy="52%" r="48%">
+      <stop offset="0%" stop-color="#FF8FAB" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#FF8FAB" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="k-body" x1="52" y1="84" x2="148" y2="176" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#293850"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+    <linearGradient id="k-shackle" x1="68" y1="30" x2="134" y2="96" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFB3C6"/>
+      <stop offset="55%" stop-color="#FF8FAB"/>
+      <stop offset="100%" stop-color="#E56B8B"/>
+    </linearGradient>
+  </defs>
+  <!-- Ambient soft rose halo -->
+  <circle cx="100" cy="106" r="88" fill="url(#k-aura)"/>
+  <!-- Floating shadow -->
+  <ellipse cx="100" cy="184" rx="42" ry="7" fill="#1E293B" fill-opacity="0.12"/>
+  <!-- Open Soft Rose Pink Shackle -->
+  <path d="M70 94V62a30 30 0 0 1 60 0v14" stroke="url(#k-shackle)" stroke-width="14" stroke-linecap="round"/>
+  <path d="M70 86V62a30 30 0 0 1 48-24" stroke="#FFF0F4" stroke-opacity="0.55" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Mascot Squircle Body (Deep Charcoal) -->
+  <rect x="48" y="88" width="104" height="84" rx="28" fill="url(#k-body)"/>
+  <rect x="49" y="89" width="102" height="82" rx="27" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="2"/>
+  <!-- Expressive Eyes -->
+  <circle cx="79" cy="118" r="8.5" fill="#FFFFFF"/>
+  <circle cx="121" cy="118" r="8.5" fill="#FFFFFF"/>
+  <circle cx="80.5" cy="118.5" r="4.5" fill="#1E293B"/>
+  <circle cx="122.5" cy="118.5" r="4.5" fill="#1E293B"/>
+  <circle cx="82.5" cy="116" r="2" fill="#FFFFFF"/>
+  <circle cx="124.5" cy="116" r="2" fill="#FFFFFF"/>
+  <!-- Soft Rose Blush -->
+  <ellipse cx="66" cy="128" rx="6.5" ry="4" fill="#FF8FAB" fill-opacity="0.45"/>
+  <ellipse cx="134" cy="128" rx="6.5" ry="4" fill="#FF8FAB" fill-opacity="0.45"/>
+  <!-- Cheerful Smile -->
+  <path d="M92 125.5c2.4 4.2 13.6 4.2 16 0" stroke="#FF8FAB" stroke-width="3" stroke-linecap="round"/>
+  <!-- Glowing Rose Keyhole Badge -->
+  <circle cx="100" cy="145" r="6.5" fill="#FF8FAB"/>
+  <rect x="97" y="147" width="6" height="13" rx="3" fill="#FF8FAB"/>
+  <!-- Friendly Floating Paws -->
+  <circle cx="35" cy="130" r="8" fill="#FF8FAB"/>
+  <circle cx="165" cy="114" r="8" fill="#FF8FAB"/>
+  <!-- Sparkle Star -->
+  <path d="M158 46l2.4 5.6 5.6 2.4-5.6 2.4-2.4 5.6-2.4-5.6-5.6-2.4 5.6-2.4 2.4-5.6Z" fill="#FF8FAB"/>
+</svg>

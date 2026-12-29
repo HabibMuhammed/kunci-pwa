@@ -3,23 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Helpdesk | Kunci</title>
-<link rel="stylesheet" href="tailwind.css?v=57">
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#1E293B">
-<meta name="theme-color" content="#FDF9FA" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1E293B" media="(prefers-color-scheme: dark)">
-<link rel="apple-touch-icon" href="assets/prod-icon-192.png">
-<script src="theme.js?v=34"></script>
+<title>KUNCI — Helpdesk</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="tailwind.css?v=1">
+<script src="theme.js?v=1"></script>
 </head>
 <body>
-
-<!-- ==========================================================
-     HELPDESK — submit a support ticket.
-     Role-agnostic page: the visitor shell is injected by
-     shell.js here, but other roles (guard/staff) will link to
-     this same page later with their own shells.
-     ========================================================== -->
 
 <div class="shell" id="shell">
   <div class="shell-main">
@@ -29,10 +18,10 @@
         <div class="page-head">
           <div>
             <h2 class="page-h">Helpdesk</h2>
-            <p class="greet-sub">Facing an issue? Submit a ticket and our admin team will assist you.</p>
+            <p class="greet-sub">Submit a support ticket and our admin team will assist you.</p>
           </div>
         </div>
-        <div class="card p-5 sm:p-6" style="max-width:640px">
+        <div class="card p-5">
           <div class="field mb-4">
             <label for="hd-email">Account email</label>
             <input class="input" id="hd-email" type="email" value="sample.visitor@example.com">
@@ -49,12 +38,11 @@
   </div>
 </div>
 
-<!-- Toast region -->
 <div class="toast-wrap" id="toasts" aria-live="polite"></div>
 
-<script src="shell.js?v=38"></script>
+<script src="mascot.js?v=1"></script>
+<script src="shell.js?v=1"></script>
 <script src="notifications.js?v=1"></script>
-<script src="script.js?v=64"></script>
-<script src="pwa.js?v=2"></script>
+<script src="script.js?v=1"></script>
 </body>
 </html>

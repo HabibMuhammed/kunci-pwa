@@ -3,140 +3,74 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Guard Management | Kunci</title>
-<link rel="stylesheet" href="tailwind.css?v=57">
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#1E293B">
-<meta name="theme-color" content="#FDF9FA" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1E293B" media="(prefers-color-scheme: dark)">
-<link rel="apple-touch-icon" href="assets/prod-icon-192.png">
-<script src="theme.js?v=34"></script>
+<title>KUNCI — Guard Management</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="tailwind.css?v=1">
+<script src="theme.js?v=1"></script>
 </head>
 <body>
 
-<!-- ==========================================================
-     SUPER ADMIN — Guard Management. Lists the SAJ accounts that
-     are allowed to sign in to KUNCI as guard post staff. The
-     super admin adds a guard by granting KUNCI guard access to
-     an existing SAJ account (email), can edit each guard's email
-     and assigned location, and can remove access.
-     Guard accounts sign in with their SAJ account and land on
-     the guard post shell (Check-in).
-     Shell (tab bar + More sheet) is injected by staff shell code.
-     ========================================================== -->
-
 <div class="shell" id="shell">
   <div class="shell-main">
-    <div class="shell-body" style="max-width:860px">
+    <div class="shell-body">
 
       <div class="page-head">
         <div>
           <h2 class="page-h">Guard Management</h2>
-          <p class="greet-sub">Super admin — guard post accounts that can sign in to KUNCI as guard.</p>
+          <p class="greet-sub">Guard post accounts &amp; assigned locations of duty.</p>
         </div>
-        <div class="flex items-center gap-2 flex-wrap">
-          <!-- same location dataset as the Configuration page's Location
-               list — the modal edits it in place (adds, renames, deletes
-               blocked while guards are assigned) -->
-          <button type="button" class="btn" id="btn-manage-loc">
-            <span class="btn-ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
-            Manage Location
+        <div class="grid-form-2">
+          <button type="button" class="btn btn-sm" id="btn-manage-loc">
+            <span class="btn-ic" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
+            Locations
           </button>
-          <button type="button" class="btn btn-primary" id="btn-add-guard">
-          <span class="btn-ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
-          Add guard
-        </button>
+          <button type="button" class="btn btn-primary btn-sm" id="btn-add-guard">
+            <span class="btn-ic" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+            Add guard
+          </button>
         </div>
       </div>
 
-      <!-- filter bar: text search + location filter + clear -->
-      <div class="card p-4" id="guards-filter">
+      <div class="card p-4 mb-4" id="guards-filter">
         <div class="grid-form">
-          <div class="field" style="margin:0">
-            <label for="gf-search">Search</label>
+          <div class="field">
+            <label for="gf-search">Search guard</label>
             <input class="input" id="gf-search" type="search" placeholder="Name, email…">
           </div>
-          <div class="field" style="margin:0">
+          <div class="field">
             <label for="gf-post">Location</label>
             <select class="select" id="gf-post">
               <option value="">All locations</option>
-              <option>Main Gate</option>
-              <option>West Gate</option>
-              <option>Headquarters Lobby</option>
             </select>
           </div>
         </div>
-        <div class="flex items-center justify-between" style="margin-top:12px">
-          <p class="field-hint" id="gf-count" style="margin:0">Showing all guards</p>
-          <button type="button" class="btn btn-sm" id="gf-clear">Clear filter</button>
+        <div class="flex items-center justify-between mt-3">
+          <p class="field-hint" id="gf-count">Showing all guards</p>
+          <button type="button" class="btn btn-sm" id="gf-clear">Clear</button>
         </div>
       </div>
 
-      <!-- guard list: one row per guard account — name · email ·
-           assigned location · edit action · remove action. Edit
-           opens a modal to change the email and location; removing
-           asks for confirmation (the account loses guard sign-in). -->
-      <div class="card user-list" id="guards-list" style="padding:6px; margin-top:16px">
-
-        <div class="user-row" data-guard="sample.guard.a" data-name="Sample Guard A" data-email="sample.guard.a@saj.com.my" data-post="Main Gate">
-          <div class="ur-line1">
-            <span class="ur-name">Sample Guard A</span>
-            <span class="ur-email">sample.guard.a@saj.com.my</span>
-            <span class="ur-dept">Main Gate</span>
-          </div>
-          <div class="ur-line2">
-            <button type="button" class="btn btn-sm guard-edit" data-name="Sample Guard A">Edit</button>
-            <button type="button" class="btn btn-sm guard-remove" data-name="Sample Guard A">Remove access</button>
-          </div>
-        </div>
-
-        <div class="user-row" data-guard="sample.guard.b" data-name="Sample Guard B" data-email="sample.guard.b@saj.com.my" data-post="West Gate">
-          <div class="ur-line1">
-            <span class="ur-name">Sample Guard B</span>
-            <span class="ur-email">sample.guard.b@saj.com.my</span>
-            <span class="ur-dept">West Gate</span>
-          </div>
-          <div class="ur-line2">
-            <button type="button" class="btn btn-sm guard-edit" data-name="Sample Guard B">Edit</button>
-            <button type="button" class="btn btn-sm guard-remove" data-name="Sample Guard B">Remove access</button>
-          </div>
-        </div>
-
-        <div class="user-row" data-guard="sample.guard.c" data-name="Sample Guard C" data-email="sample.guard.c@saj.com.my" data-post="Headquarters Lobby">
-          <div class="ur-line1">
-            <span class="ur-name">Sample Guard C</span>
-            <span class="ur-email">sample.guard.c@saj.com.my</span>
-            <span class="ur-dept">Headquarters Lobby</span>
-          </div>
-          <div class="ur-line2">
-            <button type="button" class="btn btn-sm guard-edit" data-name="Sample Guard C">Edit</button>
-            <button type="button" class="btn btn-sm guard-remove" data-name="Sample Guard C">Remove access</button>
-          </div>
-        </div>
-
-      </div>
+      <div class="user-list" id="guards-list"></div>
 
     </div>
   </div>
 </div>
 
-<!-- add guard modal: grant guard-role sign-in to a SAJ account -->
+<!-- Add Guard Sheet -->
 <div class="modal-veil hidden" id="addguard-modal" role="dialog" aria-modal="true" aria-labelledby="addguard-modal-title">
-  <div class="modal" style="max-width:480px">
+  <div class="modal">
     <div class="modal-h">
-      <h3 class="font-display font-bold text-[17px]" id="addguard-modal-title">Add guard</h3>
+      <h3 class="font-display font-bold text-[17px]" id="addguard-modal-title" style="margin:0">Add guard</h3>
       <button type="button" class="modal-x" id="ag-close" aria-label="Close">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
       </button>
     </div>
     <div class="modal-b">
-      <div class="notice info" role="status" style="margin-top:0">
-        <span class="n-ic" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></svg>
-        </span>
-        <div>Grant guard post access to an existing SAJ account. The guard signs in with that account and lands on the guard post shell.</div>
+      <div class="notice info mb-4" role="status">
+        <span class="n-ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></svg></span>
+        <div>Grant guard post sign-in access to an existing SAJ account.</div>
       </div>
-      <div class="flex flex-col gap-4" style="margin-top:14px">
+      <div class="flex flex-col gap-3">
         <div class="field" id="f-ag-name">
           <label for="ag-name">Full name *</label>
           <input class="input" id="ag-name" type="text" placeholder="e.g. Sample Guard D">
@@ -145,34 +79,30 @@
         <div class="field" id="f-ag-email">
           <label for="ag-email">SAJ email *</label>
           <input class="input" id="ag-email" type="email" placeholder="firstname.lastname@saj.com.my">
-          <p class="field-err">Enter a valid SAJ email address</p>
+          <p class="field-err">Enter a valid @saj.com.my email</p>
         </div>
         <div class="field" id="f-ag-post">
           <label for="ag-post">Location of Duty *</label>
-          <!-- options filled from LOC_DATA by script.js -->
-          <select class="select" id="ag-post">
-            <option value="">Select location</option>
-          </select>
+          <select class="select" id="ag-post"><option value="">Select location</option></select>
           <p class="field-err">Select a location</p>
         </div>
       </div>
-      <button type="button" class="btn btn-primary btn-block btn-lg" id="ag-save" style="margin-top:18px">Add guard</button>
+      <button type="button" class="btn btn-primary btn-block btn-lg mt-4" id="ag-save">Add guard</button>
     </div>
   </div>
 </div>
 
-<!-- edit guard modal: update a guard's email, Location of Duty and
-     any number of Additional Locations of Duty -->
+<!-- Edit Guard Sheet -->
 <div class="modal-veil hidden" id="editguard-modal" role="dialog" aria-modal="true" aria-labelledby="editguard-modal-title">
-  <div class="modal" style="max-width:480px">
+  <div class="modal">
     <div class="modal-h">
-      <h3 class="font-display font-bold text-[17px]" id="editguard-modal-title">Edit guard</h3>
+      <h3 class="font-display font-bold text-[17px]" id="editguard-modal-title" style="margin:0">Edit guard</h3>
       <button type="button" class="modal-x" id="eg-close" aria-label="Close">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
       </button>
     </div>
     <div class="modal-b">
-      <div class="flex flex-col gap-4">
+      <div class="flex flex-col gap-3">
         <div class="field">
           <label>Guard</label>
           <input class="input" id="eg-name" type="text" disabled>
@@ -180,29 +110,23 @@
         <div class="field" id="f-eg-email">
           <label for="eg-email">SAJ email *</label>
           <input class="input" id="eg-email" type="email" placeholder="firstname.lastname@saj.com.my">
-          <p class="field-err">Enter a valid SAJ email address</p>
+          <p class="field-err">Enter a valid @saj.com.my email</p>
         </div>
         <div class="field" id="f-eg-post">
           <label for="eg-post">Location of Duty *</label>
-          <!-- options filled from LOC_DATA by script.js -->
-          <select class="select" id="eg-post">
-            <option value="">Select location</option>
-          </select>
+          <select class="select" id="eg-post"><option value="">Select location</option></select>
           <p class="field-err">Select a location</p>
         </div>
-        <!-- additional duty locations: no limit — one row per extra
-             location, each row can be removed; rows are built by
-             script.js into this container -->
         <div class="field" id="f-eg-add-locs">
           <label>Additional Location of Duty</label>
           <div class="flex flex-col gap-2" id="eg-add-locs"></div>
-          <button type="button" class="btn btn-sm" id="eg-add-loc" style="margin-top:6px">
-            <span class="btn-ic" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+          <button type="button" class="btn btn-sm mt-1" id="eg-add-loc">
+            <span class="btn-ic" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
             Add additional location
           </button>
         </div>
       </div>
-      <div class="flex gap-3" style="margin-top:18px">
+      <div class="flex gap-3 mt-4">
         <button type="button" class="btn btn-block" id="eg-cancel">Cancel</button>
         <button type="button" class="btn btn-primary btn-block" id="eg-save">Save changes</button>
       </div>
@@ -210,94 +134,79 @@
   </div>
 </div>
 
-<!-- remove guard confirm modal -->
+<!-- Remove Guard Confirm Sheet -->
 <div class="modal-veil hidden" id="removeguard-modal" role="dialog" aria-modal="true" aria-labelledby="removeguard-modal-title">
-  <div class="modal" style="max-width:440px">
+  <div class="modal">
     <div class="modal-h">
-      <h3 class="font-display font-bold text-[17px]" id="removeguard-modal-title">Remove guard access</h3>
+      <h3 class="font-display font-bold text-[17px]" id="removeguard-modal-title" style="margin:0">Remove guard access</h3>
       <button type="button" class="modal-x" id="rg-close" aria-label="Close">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
       </button>
     </div>
     <div class="modal-b">
-      <div class="notice danger" role="status" style="margin-top:0">
-        <span class="n-ic" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4m0 4h.01"/></svg>
-        </span>
+      <div class="notice danger" role="status">
+        <span class="n-ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4m0 4h.01"/></svg></span>
         <div id="rg-msg">Remove guard access?</div>
       </div>
-      <div class="flex gap-3" style="margin-top:18px">
+      <div class="flex gap-3 mt-4">
         <button type="button" class="btn btn-block" id="rg-cancel">Cancel</button>
-        <button type="button" class="btn btn-primary btn-block" id="rg-confirm">Remove</button>
+        <button type="button" class="btn btn-reject btn-block" id="rg-confirm">Remove</button>
       </div>
     </div>
   </div>
 </div>
 
-<!-- Toast region -->
-<div class="toast-wrap" id="toasts" aria-live="polite"></div>
-
-<script src="shell.js?v=38"></script>
-<!-- Manage Location modal: edit the SAME location dataset the
-     Configuration page's Location list maintains. Add, rename,
-     reassign type/district, toggle Sasaran Tinggi, delete (blocked
-     while any guard is still assigned to the location). Changes
-     persist through the shared localStorage dataset, so Configuration
-     and the visit forms see them immediately (cross-tab via the
-     storage event). -->
+<!-- Manage Location Sheet -->
 <div class="modal-veil hidden" id="manageloc-modal" role="dialog" aria-modal="true" aria-labelledby="manageloc-modal-title">
-  <div class="modal" style="max-width:560px">
+  <div class="modal">
     <div class="modal-h">
-      <h3 class="font-display font-bold text-[17px]" id="manageloc-modal-title">Manage Location</h3>
+      <h3 class="font-display font-bold text-[17px]" id="manageloc-modal-title" style="margin:0">Manage Location</h3>
       <button type="button" class="modal-x" id="ml-close" aria-label="Close">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
       </button>
     </div>
     <div class="modal-b">
-      <div class="notice info" role="status" style="margin-top:0">
-        <span class="n-ic" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></svg>
-        </span>
-        <div>The same location list as Configuration — edits here are shared everywhere (visit forms, Configuration, guard assignments). A location with guards assigned cannot be removed.</div>
+      <div class="notice info mb-3" role="status">
+        <span class="n-ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></svg></span>
+        <div>Shared live with Configuration &amp; visit forms. Locations with guards assigned cannot be deleted.</div>
       </div>
-      <div class="card user-list" id="ml-list" style="padding:6px; margin-top:14px; max-height:240px; overflow:auto"></div>
-      <div style="margin-top:14px; border-top:1px solid var(--k-line, #e2e8f0); padding-top:14px">
-        <p class="section-t" id="ml-editor-title" style="margin-bottom:10px">Add a location</p>
+      <div class="user-list" id="ml-list" style="max-height:210px; overflow:auto"></div>
+      <div class="mt-4" style="border-top:1px solid var(--k-line); padding-top:14px">
+        <p class="section-t" id="ml-editor-title">Add a location</p>
         <div class="grid-form">
           <div class="field" id="f-ml-name">
             <label for="ml-name">Location name *</label>
             <input class="input" id="ml-name" type="text" placeholder="e.g. WTP Semangar">
             <p class="field-err">Enter the location name</p>
           </div>
-          <div class="field" id="f-ml-type">
-            <label for="ml-type">Type of location *</label>
-            <select class="select" id="ml-type">
-              <option value="">Select type</option>
-            </select>
-            <p class="field-err">Select a type</p>
-          </div>
-          <div class="field" id="f-ml-district">
-            <label for="ml-district">District *</label>
-            <select class="select" id="ml-district">
-              <option value="">Select district</option>
-            </select>
-            <p class="field-err">Select a district</p>
+          <div class="grid-form-2">
+            <div class="field" id="f-ml-type">
+              <label for="ml-type">Type *</label>
+              <select class="select" id="ml-type"><option value="">Select</option></select>
+              <p class="field-err">Select type</p>
+            </div>
+            <div class="field" id="f-ml-district">
+              <label for="ml-district">District *</label>
+              <select class="select" id="ml-district"><option value="">Select</option></select>
+              <p class="field-err">Select district</p>
+            </div>
           </div>
         </div>
-        <label class="check" for="ml-st" style="margin-top:10px">
+        <label class="check mt-3" for="ml-st">
           <input type="checkbox" id="ml-st">
-          <span>Sasaran Tinggi — visits need two approvers</span>
+          <span>Sasaran Tinggi — requires 2 approvers</span>
         </label>
-        <div class="flex gap-3" style="margin-top:14px">
-          <button type="button" class="btn btn-primary btn-block" id="ml-save">Add location</button>
-        </div>
+        <button type="button" class="btn btn-primary btn-block mt-4" id="ml-save">Add location</button>
       </div>
     </div>
   </div>
 </div>
-<script src="notifications.js?v=1"></script>
-<script src="script.js?v=64"></script>
-<script src="pwa.js?v=2"></script>
 
+<div class="toast-wrap" id="toasts" aria-live="polite"></div>
+
+<script src="mascot.js?v=1"></script>
+<script src="shell.js?v=1"></script>
+<script src="notifications.js?v=1"></script>
+<script src="script.js?v=1"></script>
 </body>
 </html>

@@ -1,18 +1,14 @@
 /* ============================================================
    KUNCI · Pixel Mascot Component (kunci-mascot-sprite.png)
-   Extends kunci-mascot-sprite-ai-spec.md for the 8-frame sheet:
-     - 8 equal 512x512 frames in one horizontal strip (4096x512):
-       the 4 authored idle+wave frames plus 4 generated in-between
-       smear frames → background-size: 800% 100%,
-       image-rendering: pixelated, 1.2s steps(8) infinite
-       (double the framerate of the 4-frame cut).
+   Implements kunci-mascot-sprite-ai-spec.md:
+     - 4-frame horizontal pixel sprite sheet (2048x512, 4x 512x512)
+     - CSS background-size: 400% 100%, image-rendering: pixelated,
+       and 0.9s steps(4) infinite animation
      - Configurable sizes: 'sm' (48px), 'md' (80px), 'lg' (128px),
        or any custom numeric pixel size
      - Accessibility prefers-reduced-motion fallback freezing Frame 1
      - Neo-pixel state overlays for loading, success (QR Verified),
        guard portal, and alert (Access Denied)
-     - Interactivity: hover/focus speeds the wave up, tap hops and
-       rotates through per-role tips, double-tap does a happy spin.
    ============================================================ */
 (function () {
   'use strict';
@@ -26,20 +22,17 @@
       'Your details are pre-filled on Step 1 so applying takes under a minute.'
     ],
     staff: [
-      'Approvals with a badge are waiting for your decision.',
-      'Swipe the status chips in Visits to filter before exporting CSV.',
+      'Select multiple requests in Approvals to bulk-approve in one tap.',
+      'Swipe status chips horizontally in Visits to filter before exporting CSV.',
       'Tap "More" on the bottom bar for My Visit, Account, and Admin tools.'
     ],
     guard: [
       'Passes are location-gated — verify the site matches your duty location.',
-      'Adjust the Demo Clock to test visit-window gating live.',
+      'Adjust the Demo Clock above to test visit-window gating live.',
       'Tap any visitor or vehicle thumbnail to inspect it full-size.'
     ],
     welcome: [
       'Hi! I’m Kunci — pick your role below to unlock your mobile pass workspace.'
-    ],
-    empty: [
-      'Nothing here yet — new items will appear as visits move along.'
     ]
   };
 
@@ -164,74 +157,52 @@
       var rawSize = el.getAttribute('data-mascot-size') || 'md';
       el.innerHTML = render(pose, { size: rawSize });
 
-      if (!el.hasAttribute('data-mascot-interactive')) return;
-
-      var tipIdx = 0;
-      var lastTap = 0;
-      el.setAttribute('role', 'button');
-      el.setAttribute('tabindex', '0');
-      if (!el.getAttribute('aria-label')) {
-        el.setAttribute('aria-label', 'Tap Kunci mascot for a quick tip');
-      }
-
-      function stage() { return el.querySelector('.kunci-mascot-stage'); }
-
-      function restart(cls, ms) {
-        var st = stage();
-        if (!st) return;
-        st.classList.remove(cls);
-        void st.offsetWidth;
-        st.classList.add(cls);
-        setTimeout(function () { st.classList.remove(cls); }, ms);
-      }
-
-      /* hover / focus: excited — the wave doubles speed while hovered */
-      el.addEventListener('pointerenter', function () { var st = stage(); if (st) st.classList.add('mascot-excited'); });
-      el.addEventListener('pointerleave', function () { var st = stage(); if (st) st.classList.remove('mascot-excited'); });
-      el.addEventListener('focus', function () { var st = stage(); if (st) st.classList.add('mascot-excited'); });
-      el.addEventListener('blur', function () { var st = stage(); if (st) st.classList.remove('mascot-excited'); });
-
-      function showTip() {
-        var pool = TIPS[pose] || TIPS.visitor;
-        var msg = pool[tipIdx % pool.length];
-        tipIdx++;
-        var hostCard = el.closest('.hero-greet, .mascot-stage, .login-hero-stage, .padlock-mobile');
-        if (!hostCard) return;
-        var bubble = hostCard.querySelector('.mascot-tip-bubble');
-        if (!bubble) {
-          bubble = document.createElement('div');
-          bubble.className = 'mascot-tip-bubble';
-          bubble.setAttribute('role', 'status');
-          hostCard.appendChild(bubble);
+      if (el.hasAttribute('data-mascot-interactive')) {
+        var tipIdx = 0;
+        el.setAttribute('role', 'button');
+        el.setAttribute('tabindex', '0');
+        if (!el.getAttribute('aria-label')) {
+          el.setAttribute('aria-label', 'Tap Kunci mascot for a quick tip');
         }
-        bubble.textContent = msg;
-        bubble.classList.remove('show');
-        void bubble.offsetWidth;
-        bubble.classList.add('show');
-        clearTimeout(el._tipTimer);
-        el._tipTimer = setTimeout(function () { bubble.classList.remove('show'); }, 3800);
-      }
+        function triggerHop() {
+          var stage = el.querySelector('.kunci-mascot-stage');
+          if (!stage) return;
+          stage.classList.remove('mascot-hop');
+          void stage.offsetWidth;
+          stage.classList.add('mascot-hop');
+          setTimeout(function () { stage.classList.remove('mascot-hop'); }, 560);
 
-      function triggerTap() {
-        /* double-tap within 320ms → happy spin instead of the hop */
-        var now = Date.now();
-        if (now - lastTap < 320) {
-          lastTap = 0;
-          restart('mascot-spin', 720);
-          return;
-        }
-        lastTap = now;
-        restart('mascot-hop', 560);
-        showTip();
-      }
+          var pool = TIPS[pose] || TIPS.visitor;
+          var msg = pool[tipIdx % pool.length];
+          tipIdx++;
 
-      el.addEventListener('click', triggerTap);
-      el.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          triggerTap();
+          var hostCard = el.closest('.hero-greet, .mascot-stage');
+          if (hostCard) {
+            var bubble = hostCard.querySelector('.mascot-tip-bubble');
+            if (!bubble) {
+              bubble = document.createElement('div');
+              bubble.className = 'mascot-tip-bubble';
+              bubble.setAttribute('role', 'status');
+              hostCard.appendChild(bubble);
+            }
+            bubble.textContent = msg;
+            bubble.classList.remove('show');
+            void bubble.offsetWidth;
+            bubble.classList.add('show');
+            clearTimeout(el._tipTimer);
+            el._tipTimer = setTimeout(function () {
+              bubble.classList.remove('show');
+            }, 3800);
+          }
         }
-      });
+        el.addEventListener('click', triggerHop);
+        el.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            triggerHop();
+          }
+        });
+      }
     });
   }
 
