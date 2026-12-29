@@ -1,3 +1,46 @@
+## [0.8.0] — 2026-12-29
+
+### Added — feature sync with the web mockup (mockup/ 0.6.1 unreleased batch)
+
+- **`notifications.js` (new) / all pages / `script.js` / `tailwind.css`** — **notification
+  center**: a bell with an unread-count badge floats left of the theme toggle on every page;
+  the dropdown panel lists per-audience demo items (localStorage `kunci-notifications-v1`)
+  with mark-read on click and a Clear-read action. Live pushes from the flow: visit
+  submitted (approver), approved / rejected with remark (visitor), guard check-in and
+  check-out (visitor). Precached in `sw.js` (cache `kunci-vms-pwa-v9`).
+- **`superadmin-guards.html` / `script.js`** — **Guard Management rework**:
+  - Guards persist to localStorage (`kunci-guard-data-v1`) instead of DOM-only rows.
+  - **Location of Duty + any number of Additional Locations of Duty** per guard
+    (`extraLocs`), editable with unlimited add/remove rows; the list shows every duty
+    location tagged "(additional)".
+  - Location dropdowns (add / edit / filter) fill from the shared `LOC_DATA` — the same
+    list Configuration maintains.
+  - **Manage Location** button beside Add guard: compact editor over the shared dataset
+    (add / rename / district / Sasaran Tinggi flag / delete), with deletes blocked while
+    any guard is assigned to the location.
+- **`guard-checkin.html` / `script.js`** — **QR check-in location gate**: a Signed-in guard
+  picker in the page head (roster-driven); the scan step shows the duty locations and denies
+  passes issued for other locations (red mismatch panel) BEFORE the visit-window gate; the
+  review step shows the signed-in guard line.
+- **`superadmin-workflow.html` / `script.js`** — **All Approvers is location-based**: one
+  card per regular location (single approver combobox, assigned badge) replacing the
+  approver-user list; plus a **Search location** box filtering cards in BOTH sections with
+  a live match hint.
+- **`superadmin-configuration.html` / `script.js`** — **"Parked under" parents** in the
+  Modify modal for every dependent list (District → Type of Location, Location → District,
+  Department → Location, Users → Department optional); Users add-modal gains Email +
+  Department fields; `CFG_USERS` roster added; "Type of Visit" renamed "Type of Visitor".
+- **`staff-approvals.html` / `script.js`** — **approved/rejected requests move into the
+  "Approved — history" section** (below the divider) instead of disappearing; chronology
+  updates with the decision; the empty-state counts only pending rows; approve/reject now
+  work through **delegated** handlers (rows re-render).
+- Asset versions bumped (`script.js?v=62`, `tailwind.css?v=55`, `shell.js?v=36`,
+  `notifications.js?v=1`); service-worker cache bumped to `kunci-vms-pwa-v9`.
+
+### Fixed
+- Row-level decision buttons now survive list re-renders (delegated instead of direct
+  listeners that were lost on innerHTML swaps).
+
 ## [0.7.0] — 2026-12-28
 
 ### Added — feature parity with the web mockup (ports of mockup 0.6.x)

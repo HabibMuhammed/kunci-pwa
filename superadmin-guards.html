@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Guard Management | Kunci</title>
-<link rel="stylesheet" href="tailwind.css?v=54">
+<link rel="stylesheet" href="tailwind.css?v=55">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#FDF9FA">
 <meta name="theme-color" content="#1E293B" media="(prefers-color-scheme: dark)">
@@ -33,10 +33,19 @@
           <h2 class="page-h">Guard Management</h2>
           <p class="greet-sub">Super admin — guard post accounts that can sign in to KUNCI as guard.</p>
         </div>
-        <button type="button" class="btn btn-primary" id="btn-add-guard">
+        <div class="flex items-center gap-2 flex-wrap">
+          <!-- same location dataset as the Configuration page's Location
+               list — the modal edits it in place (adds, renames, deletes
+               blocked while guards are assigned) -->
+          <button type="button" class="btn" id="btn-manage-loc">
+            <span class="btn-ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
+            Manage Location
+          </button>
+          <button type="button" class="btn btn-primary" id="btn-add-guard">
           <span class="btn-ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
           Add guard
         </button>
+        </div>
       </div>
 
       <!-- filter bar: text search + location filter + clear -->
@@ -138,12 +147,10 @@
           <p class="field-err">Enter a valid SAJ email address</p>
         </div>
         <div class="field" id="f-ag-post">
-          <label for="ag-post">Assigned location *</label>
+          <label for="ag-post">Location of Duty *</label>
+          <!-- options filled from LOC_DATA by script.js -->
           <select class="select" id="ag-post">
             <option value="">Select location</option>
-            <option>Main Gate</option>
-            <option>West Gate</option>
-            <option>Headquarters Lobby</option>
           </select>
           <p class="field-err">Select a location</p>
         </div>
@@ -153,7 +160,8 @@
   </div>
 </div>
 
-<!-- edit guard modal: update a guard's email and assigned location -->
+<!-- edit guard modal: update a guard's email, Location of Duty and
+     any number of Additional Locations of Duty -->
 <div class="modal-veil hidden" id="editguard-modal" role="dialog" aria-modal="true" aria-labelledby="editguard-modal-title">
   <div class="modal" style="max-width:480px">
     <div class="modal-h">
@@ -174,14 +182,23 @@
           <p class="field-err">Enter a valid SAJ email address</p>
         </div>
         <div class="field" id="f-eg-post">
-          <label for="eg-post">Assigned location *</label>
+          <label for="eg-post">Location of Duty *</label>
+          <!-- options filled from LOC_DATA by script.js -->
           <select class="select" id="eg-post">
             <option value="">Select location</option>
-            <option>Main Gate</option>
-            <option>West Gate</option>
-            <option>Headquarters Lobby</option>
           </select>
           <p class="field-err">Select a location</p>
+        </div>
+        <!-- additional duty locations: no limit — one row per extra
+             location, each row can be removed; rows are built by
+             script.js into this container -->
+        <div class="field" id="f-eg-add-locs">
+          <label>Additional Location of Duty</label>
+          <div class="flex flex-col gap-2" id="eg-add-locs"></div>
+          <button type="button" class="btn btn-sm" id="eg-add-loc" style="margin-top:6px">
+            <span class="btn-ic" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+            Add additional location
+          </button>
         </div>
       </div>
       <div class="flex gap-3" style="margin-top:18px">
@@ -220,7 +237,66 @@
 <div class="toast-wrap" id="toasts" aria-live="polite"></div>
 
 <script src="shell.js?v=36"></script>
-<script src="script.js?v=50"></script>
+<!-- Manage Location modal: edit the SAME location dataset the
+     Configuration page's Location list maintains. Add, rename,
+     reassign type/district, toggle Sasaran Tinggi, delete (blocked
+     while any guard is still assigned to the location). Changes
+     persist through the shared localStorage dataset, so Configuration
+     and the visit forms see them immediately (cross-tab via the
+     storage event). -->
+<div class="modal-veil hidden" id="manageloc-modal" role="dialog" aria-modal="true" aria-labelledby="manageloc-modal-title">
+  <div class="modal" style="max-width:560px">
+    <div class="modal-h">
+      <h3 class="font-display font-bold text-[17px]" id="manageloc-modal-title">Manage Location</h3>
+      <button type="button" class="modal-x" id="ml-close" aria-label="Close">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="modal-b">
+      <div class="notice info" role="status" style="margin-top:0">
+        <span class="n-ic" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></svg>
+        </span>
+        <div>The same location list as Configuration — edits here are shared everywhere (visit forms, Configuration, guard assignments). A location with guards assigned cannot be removed.</div>
+      </div>
+      <div class="card user-list" id="ml-list" style="padding:6px; margin-top:14px; max-height:240px; overflow:auto"></div>
+      <div style="margin-top:14px; border-top:1px solid var(--k-line, #e2e8f0); padding-top:14px">
+        <p class="section-t" id="ml-editor-title" style="margin-bottom:10px">Add a location</p>
+        <div class="grid-form">
+          <div class="field" id="f-ml-name">
+            <label for="ml-name">Location name *</label>
+            <input class="input" id="ml-name" type="text" placeholder="e.g. WTP Semangar">
+            <p class="field-err">Enter the location name</p>
+          </div>
+          <div class="field" id="f-ml-type">
+            <label for="ml-type">Type of location *</label>
+            <select class="select" id="ml-type">
+              <option value="">Select type</option>
+            </select>
+            <p class="field-err">Select a type</p>
+          </div>
+          <div class="field" id="f-ml-district">
+            <label for="ml-district">District *</label>
+            <select class="select" id="ml-district">
+              <option value="">Select district</option>
+            </select>
+            <p class="field-err">Select a district</p>
+          </div>
+        </div>
+        <label class="check" for="ml-st" style="margin-top:10px">
+          <input type="checkbox" id="ml-st">
+          <span>Sasaran Tinggi — visits need two approvers</span>
+        </label>
+        <div class="flex gap-3" style="margin-top:14px">
+          <button type="button" class="btn btn-primary btn-block" id="ml-save">Add location</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="notifications.js?v=1"></script>
+<script src="script.js?v=62"></script>
 <script src="pwa.js?v=2"></script>
+
 </body>
 </html>

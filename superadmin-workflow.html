@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Approval Workflow | Kunci</title>
-<link rel="stylesheet" href="tailwind.css?v=54">
+<link rel="stylesheet" href="tailwind.css?v=55">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#FDF9FA">
 <meta name="theme-color" content="#1E293B" media="(prefers-color-scheme: dark)">
@@ -45,6 +45,17 @@
             Manage locations in Configuration
           </a>
         </div>
+      </div>
+
+      <!-- location search: filters the cards in BOTH sections
+           (name, type of location, district) live as you type -->
+      <div class="card p-4" style="margin-top:16px">
+        <label class="wf-search-label" for="wf-search">Search location</label>
+        <div style="position:relative">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position:absolute; left:12px; top:50%; transform:translateY(-50%); opacity:.55"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="search" id="wf-search" class="input" placeholder="Type a location, type of location or district…" autocomplete="off" style="width:100%; padding-left:34px" aria-label="Search location">
+        </div>
+        <p class="field-hint" id="wf-search-hint" style="margin:8px 0 0" hidden></p>
       </div>
 
       <!-- collapsible section: Sasaran Tinggi Approvers (cards per location) -->
@@ -95,7 +106,8 @@
 <div class="toast-wrap" id="toasts" aria-live="polite"></div>
 
 <script src="shell.js?v=36"></script>
-<script src="script.js?v=50"></script>
+<script src="notifications.js?v=1"></script>
+<script src="script.js?v=62"></script>
 <script src="pwa.js?v=2"></script>
 </body>
 </html>
