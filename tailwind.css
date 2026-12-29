@@ -281,7 +281,7 @@
   --k-nav-signout: #B94A63;
   /* bottom tab bar (production navy) */
   --k-tab-bg: #1E293B;
-  --k-tab-fg: #CBD5E1;
+  --k-tab-fg: #FFFFFF;
   --k-tab-active: #FF8FAB;
 }
 [data-theme="dark"] {
