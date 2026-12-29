@@ -1181,15 +1181,19 @@ textarea.input { min-height: 96px; resize: vertical; }
 .tab-link:active { opacity: .6; }
 .tab-link svg { flex-shrink: 0; opacity: .95; transition: transform var(--dur-1) var(--ease-spring); }
 .tab-link:active svg { transform: scale(.92); }
-/* active tab on the navy bar: Soft Rose Pink label + icon */
-.tab-link.active { color: var(--k-tab-active); }
-[data-theme="dark"] .tab-link.active { color: var(--k-tab-active); }
-.tab-link.active svg { color: var(--k-tab-active); opacity: 1; filter: drop-shadow(0 0 6px rgba(255,143,171,.55)); }
-.tab-link.active span { position: relative; }
-.tab-link.active span::after {
-  content: ''; position: absolute; left: 50%; transform: translateX(-50%);
-  bottom: -5px; width: 18px; height: 2.5px; border-radius: 2px; background: var(--k-gold);
+/* active tab: rounded rose-tinted segment behind a pink icon and
+   white label (matches the reference bottom bar) */
+.tab-link { position: relative; }
+.tab-link.active { color: #FFFFFF; }
+[data-theme="dark"] .tab-link.active { color: #FFFFFF; }
+.tab-link.active::before {
+  content: ''; position: absolute; inset: 5px 8px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(255,143,171,.16), rgba(255,143,171,.09));
+  box-shadow: inset 0 0 0 1px rgba(255,143,171,.22);
 }
+.tab-link.active svg { color: var(--k-tab-active); opacity: 1; position: relative; }
+.tab-link.active span { position: relative; font-weight: 700; }
 
 /* Center FAB — raised circular primary action ("New Visit") sitting in
    the middle slot of the 5-slot tab bar. Deep rose disc, white + icon,
