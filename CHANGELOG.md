@@ -1,3 +1,32 @@
+## [0.9.0] — 2026-12-29
+
+### Added — KUNCI Pixel Mascot (8-frame sprite) + gemini dark-charcoal branding
+
+- **`assets/kunci-mascot-sprite.png` (new, 4096×512)** — the official 4-frame
+  neo-pixel Kunci sprite (per `kunci-mascot-sprite-ai-spec.md`: charcoal `#1E293B`
+  body, rose `#FF8FAB` shackle/arms/feet, white face screen, rose keyhole) extended
+  to **8 frames** by generating four in-between smear frames between the authored
+  ones (50% cross-fade with alpha snapped crisp) — **double the framerate**, same
+  idle + wave loop, locked keyhole/body center.
+- **`mascot.js` (new) / `tailwind.css`** — reusable `.kunci-mascot` sprite component:
+  `background-size: 800% 100%`, `image-rendering: pixelated`, `1.2s steps(8) infinite`
+  (keyed by `calc(var(--km-size) * -8)`); sizes `sm` (48px) / `md` (80px) / default
+  (96px) / `lg` (128px); `prefers-reduced-motion` freezes Frame 1. Neo-pixel overlays:
+  loading dots, QR-verified check badge, sparkles, alert head-shake, guard-cap badge.
+- **More interactive animation** — hover/focus "excited" state (wave doubles speed),
+  tap = hop + rotating per-role tip bubble (visitor / staff / guard / welcome),
+  double-tap within 320ms = happy 360° spin.
+- **Page integrations**: login mobile header (replaces the static Kiko SVG beside the
+  wordmark), visitor dashboard greeting hero (`.hero-greet` card), staff dashboard
+  hero, staff approvals + guard check-in + guard visits page heads, My Account and
+  My Visit heads (visitor + staff). mascot.js precached in `sw.js`.
+- **Branding → gemini dark-charcoal default**: `theme.js` now defaults to **dark**
+  (Deep Charcoal canvas) for first-time visitors — matching the gemini reference —
+  while an explicit light choice is still remembered; `theme-color` meta now leads
+  with `#1E293B`. Cache bumps: `tailwind.css?v=57`, `theme.js?v=34`, `shell.js?v=38`,
+  `script.js?v=64`; service-worker cache `kunci-vms-pwa-v11`. New mascot = minor
+  bump → **0.9.0**.
+
 ## [0.8.1] — 2026-12-29
 
 ### Added — Approver Delegation (sync from the web mockup's unreleased 0.7.0 batch)

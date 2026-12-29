@@ -2240,3 +2240,195 @@ body, .appbar, .card, .kpi, .modal, .more-sheet, .notif {
 .dlg-chips { margin-top: 10px; display: flex; gap: 8px; flex-wrap: wrap; }
 .dlg-chip { gap: 6px; }
 .dlg-expired { opacity: 0.68; }
+
+/* ============ KUNCI Pixel Mascot Sprite (8-Frame 4096x512 Sheet) ============
+   Extends kunci-mascot-sprite-ai-spec.md: the original 4-frame idle+wave
+   loop plus 4 generated in-between smear frames → 8 equal 512x512 frames,
+   background-size: 800% 100%, steps(8) at ~1.2s (double the framerate,
+   same loop). Nearest-neighbor pixelated rendering (zero blur).
+   Sizes: sm (48px), md (80px), default (96px), lg (128px); calc(var(--km-size) * -8)
+   so steps(8) lands precisely on each frame offset. */
+.kunci-mascot-stage {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  user-select: none;
+}
+.mascot-stage { position: relative; }
+
+.kunci-mascot {
+  --km-size: 96px;
+  width: var(--km-size);
+  height: var(--km-size);
+  display: inline-block;
+  flex-shrink: 0;
+  background-image: url('assets/kunci-mascot-sprite.png');
+  background-repeat: no-repeat;
+  background-size: 800% 100%;
+  background-position: 0 0;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+  image-rendering: pixelated;
+  animation: kunci-idle-wave 1.2s steps(8) infinite;
+  transition: animation-duration 200ms ease;
+}
+.kunci-mascot--sm { --km-size: 48px; }
+.kunci-mascot--md { --km-size: 80px; }
+.kunci-mascot--lg { --km-size: 128px; }
+
+@keyframes kunci-idle-wave {
+  from { background-position: 0 0; }
+  to   { background-position: calc(var(--km-size) * -8) 0; }
+}
+
+/* Interactivity: hover/focus speeds the wave up (excited); tap hops +
+   shows a tip; double-tap does a happy spin. */
+.kunci-mascot-stage.mascot-excited .kunci-mascot { animation-duration: 0.6s; }
+.kunci-mascot-stage.mascot-spin .kunci-mascot {
+  animation: kunci-idle-wave 0.6s steps(8) infinite, km-tap-spin 700ms var(--ease-spring) both;
+}
+@keyframes km-tap-spin {
+  0%   { transform: rotate(0) scale(1); }
+  50%  { transform: rotate(360deg) scale(1.12); }
+  100% { transform: rotate(360deg) scale(1); }
+}
+
+/* Neo-pixel companion overlays (loading dots, verified check, sparkles, alert) */
+.km-px-overlay { position: absolute; inset: 0; pointer-events: none; overflow: visible; }
+.km-px-svg { image-rendering: pixelated; shape-rendering: crispEdges; }
+
+/* Loading state: 3 pixel dots bouncing above the open shackle */
+.km-px-dots {
+  position: absolute; top: -8px; left: 50%; transform: translateX(-50%);
+  display: inline-flex; gap: 5px;
+}
+.km-px-dot {
+  width: 7px; height: 7px; background: #FF8FAB;
+  box-shadow: 0 0 0 1.5px #0F172A;
+  animation: km-px-dot-hop 0.8s steps(2) infinite;
+}
+.km-px-dot:nth-child(2) { animation-delay: 0.16s; }
+.km-px-dot:nth-child(3) { animation-delay: 0.32s; }
+@keyframes km-px-dot-hop {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-5px); }
+}
+
+/* Corner pixel badge (QR Verified check, Guard scanner, Alert) */
+.km-px-badge {
+  position: absolute; right: -2px; bottom: 2px;
+  display: inline-flex;
+  filter: drop-shadow(0 2px 0 rgba(15, 23, 42, 0.22));
+}
+
+/* Sparkle pixels for QR Verified / Sign-in Unlock */
+.km-px-sparkles {
+  position: absolute; inset: -6px; pointer-events: none;
+  opacity: 0; transition: opacity 180ms steps(2);
+}
+.kunci-mascot-stage.mascot-open .km-px-sparkles,
+.kunci-mascot-stage--success .km-px-sparkles { opacity: 1; }
+.kunci-mascot-stage.mascot-open .kunci-mascot { animation-duration: 0.7s; }
+.km-px-star { position: absolute; animation: km-px-twinkle 0.8s steps(2) infinite; }
+.km-px-star.s1 { top: 4%; right: 2%; }
+.km-px-star.s2 { top: 14%; left: 0%; animation-delay: 0.25s; }
+.km-px-star.s3 { bottom: 18%; right: -4%; animation-delay: 0.45s; }
+@keyframes km-px-twinkle {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50%      { transform: scale(0.65); opacity: 0.45; }
+}
+
+/* Locked / Access Denied alert state: freeze Frame 1 + crisp pixel shake */
+.kunci-mascot-stage--alert .kunci-mascot { animation: none; background-position: 0 0; }
+.kunci-mascot-stage--alert { animation: km-px-headshake 0.5s steps(2) 2; }
+@keyframes km-px-headshake {
+  0%, 100% { transform: translateX(0); }
+  25%      { transform: translateX(-3px); }
+  75%      { transform: translateX(3px); }
+}
+
+/* Interactive tap hop */
+.kunci-mascot-stage.mascot-hop { animation: km-tap-hop 520ms var(--ease-spring) both; }
+@keyframes km-tap-hop {
+  0%   { transform: translateY(0) scale(1.06, 0.92); }
+  40%  { transform: translateY(-10px) scale(0.96, 1.05); }
+  100% { transform: translateY(0) scale(1, 1); }
+}
+
+/* Empty state card wrapper (charcoal body + rose accent per spec) */
+.empty-mascot-card {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; padding: 24px 18px; border-radius: 18px;
+  background: var(--k-card); border: 1px dashed rgba(255, 143, 171, 0.45);
+}
+
+/* Mascot Greeting Hero Card */
+.hero-greet {
+  position: relative;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 18px 16px; margin-bottom: 14px;
+  border-radius: var(--radius-card);
+  border: 1px solid rgba(255, 143, 171, 0.26);
+  background: linear-gradient(135deg, #FFF6F8 0%, #FFECF1 100%);
+  box-shadow: var(--sh-1);
+}
+[data-theme="dark"] .hero-greet {
+  background: linear-gradient(135deg, #172036 0%, #231D33 100%);
+  border-color: rgba(255, 143, 171, 0.22);
+}
+.hero-greet-text { flex: 1 1 auto; min-width: 0; }
+.hero-mascot-btn {
+  flex: 0 0 auto; cursor: pointer; border-radius: 16px; padding: 2px;
+  transition: transform var(--dur-1) var(--ease-spring);
+}
+.hero-mascot-btn:hover { transform: scale(1.05); }
+.hero-mascot-btn:active { transform: scale(0.95); }
+
+.mascot-tip-bubble {
+  position: absolute; left: 14px; right: 14px; bottom: -10px;
+  transform: translateY(100%) scale(0.96);
+  opacity: 0; pointer-events: none; z-index: 25;
+  padding: 10px 14px; border-radius: 14px;
+  background: var(--k-ink); color: #F8FAFC;
+  font: 600 12px/1.45 'Inter', sans-serif;
+  box-shadow: var(--sh-3);
+  transition: opacity 200ms var(--ease-out), transform 220ms var(--ease-spring);
+}
+[data-theme="dark"] .mascot-tip-bubble { background: var(--k-gold); color: #1E293B; }
+.mascot-tip-bubble.show { opacity: 1; transform: translateY(calc(100% + 4px)) scale(1); }
+
+/* Cold-start splash (plays once per session) */
+.pwa-splash {
+  position: fixed; inset: 0; z-index: 200;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--k-canvas);
+  transition: opacity 320ms var(--ease-out), transform 320ms var(--ease-out);
+}
+.pwa-splash.out { opacity: 0; transform: scale(1.03); pointer-events: none; }
+.pwa-splash-inner { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 24px; }
+.pwa-splash-mascot { margin-bottom: 10px; }
+.pwa-splash-sub {
+  margin: 8px 0 18px; font-size: 12.5px; font-weight: 600;
+  color: var(--k-ink-3); letter-spacing: 0.02em;
+}
+.pwa-splash-bar {
+  width: 148px; height: 5px; border-radius: 999px;
+  background: var(--k-line); overflow: hidden; position: relative;
+}
+.pwa-splash-bar span {
+  display: block; width: 55%; height: 100%; border-radius: 999px;
+  background: var(--k-gold);
+  animation: pwa-splash-slide 0.9s var(--ease-out) infinite;
+}
+@keyframes pwa-splash-slide {
+  from { transform: translateX(-120%); }
+  to   { transform: translateX(280%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kunci-mascot { animation: none !important; background-position: 0 0 !important; }
+  .km-px-dot, .km-px-star, .kunci-mascot-stage--alert, .pwa-splash-bar span { animation: none !important; }
+}

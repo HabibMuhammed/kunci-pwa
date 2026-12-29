@@ -14,7 +14,10 @@
       var saved = localStorage.getItem(KEY);
       if (saved === 'dark' || saved === 'light') return saved;
     } catch (e) { /* storage unavailable */ }
-    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    /* KUNCI brand default: Deep Charcoal (#1E293B) dark canvas like the
+       gemini reference — first-time visitors land in dark mode; an
+       explicit light choice in the toggle is remembered. */
+    return 'dark';
   }
 
   function apply(theme) {

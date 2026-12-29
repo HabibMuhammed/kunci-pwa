@@ -4,12 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Dashboard | Kunci</title>
-<link rel="stylesheet" href="tailwind.css?v=56">
+<link rel="stylesheet" href="tailwind.css?v=57">
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#FDF9FA">
+<meta name="theme-color" content="#1E293B">
+<meta name="theme-color" content="#FDF9FA" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1E293B" media="(prefers-color-scheme: dark)">
 <link rel="apple-touch-icon" href="assets/prod-icon-192.png">
-<script src="theme.js?v=33"></script>
+<script src="theme.js?v=34"></script>
 </head>
 <body>
 
@@ -24,9 +25,12 @@
     <div class="shell-body">
 
       <div class="page-head">
-        <div>
-          <h2 class="greet">Selamat pagi, Sample Staff A (Operations)</h2>
-          <p class="greet-sub">Tuesday, 01 December 2026 • Ranhill SAJ Visitor Management System</p>
+        <div class="hero-greet" style="flex-basis:100%">
+          <div class="hero-greet-text">
+            <h2 class="greet">Selamat pagi, Sample Staff A (Operations)</h2>
+            <p class="greet-sub">Tuesday, 01 December 2026 • Ranhill SAJ Visitor Management System</p>
+          </div>
+          <div class="hero-mascot-btn" data-mascot-pose="staff" data-mascot-size="md" data-mascot-interactive aria-label="Tap Kunci staff mascot for a tip"></div>
         </div>
         <a class="btn btn-primary" href="staff-new-visit.html">
           <span class="btn-ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
@@ -122,9 +126,10 @@
 <!-- Toast region -->
 <div class="toast-wrap" id="toasts" aria-live="polite"></div>
 
-<script src="shell.js?v=37"></script>
+<script src="mascot.js?v=2"></script>
+<script src="shell.js?v=38"></script>
 <script src="notifications.js?v=1"></script>
-<script src="script.js?v=63"></script>
+<script src="script.js?v=64"></script>
 <script src="pwa.js?v=2"></script>
 </body>
 </html>
