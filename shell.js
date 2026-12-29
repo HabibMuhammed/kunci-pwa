@@ -55,16 +55,29 @@
       (isActive ? ' aria-current="page"' : '') + '>' + svg(n.icon, 20) + '<span>' + n.label + '</span>' + (badgeHtml || '') + '</a>';
   }
 
+  /* Inline KUNCI wordmark per the Brand Guidelines: charcoal (light) /
+     white (dark) uppercase wordmark with the Soft Rose Pink open
+     shackle arc over the "U". currentColor text means no filter hacks
+     and no image swap — theme flips are pure CSS. */
+  function kunciWordmark(role) {
+    return '<span class="kunci-wordmark">' +
+      '<span class="kw-mark" aria-hidden="true">' +
+        '<span class="kw-arc"></span>KUNCI' +
+      '</span>' +
+      (role ? '<span class="kw-role">' + role + '</span>' : '') +
+    '</span>';
+  }
+
   function appbar(homeHref, ariaLabel, adminHref) {
-    /* production app bar: KUNCI lockup (navy tile + padlock + wordmark
-       + role line). theme.js swaps to the reversed variant in dark mode.
+    /* production app bar: KUNCI wordmark + role line. Dark mode swaps
+       the wordmark to white via a CSS variable — no JS involved.
        adminHref: when the signed-in account carries an admin tier, a
        visible entry point to the admin tools sits in the app bar
        (the More sheet remains the full list) so admins aren't buried
        2 taps deep for their primary job. */
     return '<header class="appbar">' +
         '<a class="appbar-brand" href="' + homeHref + '" aria-label="' + ariaLabel + '">' +
-          '<img class="nav-logo logo-flip" src="assets/kunci-logo-lockup.svg" width="172" height="44" alt="KUNCI">' +
+          kunciWordmark('Visitor') +
         '</a>' +
         '<div class="appbar-actions" id="appbar-actions">' +
           (adminHref

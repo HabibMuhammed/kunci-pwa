@@ -281,7 +281,7 @@
   --k-nav-signout: #B94A63;
   /* bottom tab bar (production navy) */
   --k-tab-bg: #1E293B;
-  --k-tab-fg: #AAB4C4;
+  --k-tab-fg: #CBD5E1;
   --k-tab-active: #FF8FAB;
 }
 [data-theme="dark"] {
@@ -1081,8 +1081,39 @@ textarea.input { min-height: 96px; resize: vertical; }
   border-bottom: 1px solid #D9DFE7;
   box-shadow: var(--sh-card);
 }
-.appbar-brand { display: inline-flex; align-items: center; flex-shrink: 0; }
+.appbar-brand { display: inline-flex; align-items: center; flex-shrink: 0; text-decoration: none; }
 .appbar-brand img { display: block; height: 40px; width: auto; max-width: 46vw; object-fit: contain; }
+
+/* ---- KUNCI wordmark (Brand Guidelines: Logo System) ----
+   "KUNCI" set in the brand sans, Deep Charcoal on light / Pure White
+   on dark, with the Soft Rose Pink open shackle arc rising over the
+   "U" and a Soft Slate role line underneath. Real text = crisp at
+   any size, theme flips are one variable, no <img> swap needed. */
+.kunci-wordmark {
+  display: inline-flex; flex-direction: column; gap: 1px;
+  color: var(--k-brand-word, var(--k-ink));
+}
+[data-theme="dark"] .kunci-wordmark { --k-brand-word: #FFFFFF; }
+.kw-mark {
+  position: relative;
+  font-family: 'Kunci', 'Manrope', 'Inter', sans-serif;
+  font-weight: 800; font-size: 24px; line-height: 1;
+  letter-spacing: .02em; color: inherit;
+  padding-top: 7px;               /* clearspace for the shackle arc */
+}
+/* open shackle arc over the U — a rose half-ring whose right leg
+   stops short, matching the "unlocked" mark */
+.kw-arc {
+  position: absolute; top: 0; left: .95em; width: .62em; height: .48em;
+  border: .14em solid var(--k-gold);
+  border-bottom: 0; border-radius: .31em .31em 0 0;
+  transform: rotate(9deg); transform-origin: bottom center;
+}
+.kw-role {
+  font: 600 9px/1 'Inter', sans-serif;
+  letter-spacing: .18em; text-transform: uppercase;
+  color: var(--k-slate);
+}
 /* production app bar: navy lockup tile + wordmark + role line.
    The lockup SVG already stacks the tile + wordmark + "VISITOR" line
    on one baseline — no extra markup, so alignment is exact by design. */
@@ -1137,9 +1168,9 @@ textarea.input { min-height: 96px; resize: vertical; }
 /* tab items: icon over label — production look: muted slate labels
    on the navy bar, active tab in Soft Rose Pink with a pink glow */
 .tab-link {
-  flex: 1 1 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
-  padding: 7px 4px 6px; min-height: 54px;
-  font: 700 10.5px/1.2 'Kunci', 'Inter', sans-serif; color: var(--k-tab-fg);
+  flex: 1 1 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  padding: 8px 4px 7px; min-height: 56px;
+  font: 600 10.5px/1.2 'Kunci', 'Inter', sans-serif; color: var(--k-tab-fg);
   text-decoration: none; cursor: pointer;
   border: 0; background: none;
   -webkit-tap-highlight-color: transparent;
@@ -1148,7 +1179,7 @@ textarea.input { min-height: 96px; resize: vertical; }
   transition: color var(--dur-1) var(--ease-out), opacity var(--dur-1) var(--ease-out);
 }
 .tab-link:active { opacity: .6; }
-.tab-link svg { flex-shrink: 0; opacity: .8; transition: transform var(--dur-1) var(--ease-spring); }
+.tab-link svg { flex-shrink: 0; opacity: .95; transition: transform var(--dur-1) var(--ease-spring); }
 .tab-link:active svg { transform: scale(.92); }
 /* active tab on the navy bar: Soft Rose Pink label + icon */
 .tab-link.active { color: var(--k-tab-active); }
@@ -1157,7 +1188,7 @@ textarea.input { min-height: 96px; resize: vertical; }
 .tab-link.active span { position: relative; }
 .tab-link.active span::after {
   content: ''; position: absolute; left: 50%; transform: translateX(-50%);
-  top: -2px; width: 18px; height: 2.5px; border-radius: 2px; background: var(--k-gold);
+  bottom: -5px; width: 18px; height: 2.5px; border-radius: 2px; background: var(--k-gold);
 }
 
 /* Center FAB — raised circular primary action ("New Visit") sitting in
@@ -1264,11 +1295,10 @@ textarea.input { min-height: 96px; resize: vertical; }
 :root:not([data-theme="dark"]) .s-signout:hover { color: #8A2C47; }
 .s-signout:active { transform: scale(.98); }
 
-/* appbar wordmark: reversed logo on dark navbar, standard on light.
-   theme.js keeps .logo-flip src in sync for login; the shell uses
-   .nav-logo which flips via CSS filter on light mode. */
-.nav-logo { filter: none; }
-:root:not([data-theme="dark"]) .nav-logo { filter: brightness(0) saturate(0); opacity: .9; }
+/* appbar wordmark: inline KUNCI brand lockup (see .kunci-wordmark).
+   The old .nav-logo filter hack is retired — the wordmark is real
+   text, so light/dark flips are a single CSS variable. */
+.nav-logo { display: none; }
 
 /* sheet scrim (covers the tab bar too while the sheet is open) */
 .scrim {
@@ -1825,7 +1855,9 @@ body, .appbar, .card, .kpi, .modal, .more-sheet, .notif {
 }
 @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
   .more-sheet { background: color-mix(in srgb, var(--k-card) 88%, transparent); }
-  .tabbar { background: color-mix(in srgb, var(--k-tab-bg) 82%, transparent); }
+  /* frost only in dark mode: a translucent charcoal bar over the pale
+     light canvas washes out to grey and the labels disappear */
+  [data-theme="dark"] .tabbar { background: rgba(15, 27, 46, .82); }
 }
 
 /* dark-mode frosted tab bar stays readable */
