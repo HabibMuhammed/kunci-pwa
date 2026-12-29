@@ -130,7 +130,9 @@
     return (
       '<span class="kunci-mascot-stage k-mascot kunci-mascot-stage--' + pose + (isOpen ? ' mascot-open' : '') + (opts.className ? ' ' + opts.className : '') + '"' +
       (opts.id ? ' id="' + opts.id + '"' : '') + '>' +
-        '<span class="kunci-mascot' + sz.presetClass + '"' + inlineStyle + ' role="img" aria-label="' + ariaLabel + '"></span>' +
+        '<span class="kunci-mascot' + sz.presetClass + '"' + inlineStyle + ' role="img" aria-label="' + ariaLabel + '">' +
+          '<img class="kunci-mascot-strip" src="assets/kunci-mascot-sprite.png" alt="" draggable="false">' +
+        '</span>' +
         overlay +
         sparkles +
       '</span>'
@@ -167,10 +169,11 @@
         function triggerHop() {
           var stage = el.querySelector('.kunci-mascot-stage');
           if (!stage) return;
-          stage.classList.remove('mascot-hop');
+          // cheer gesture: squinty-happy frames + spring hop, then back to idle
+          stage.classList.remove('mascot-cheer');
           void stage.offsetWidth;
-          stage.classList.add('mascot-hop');
-          setTimeout(function () { stage.classList.remove('mascot-hop'); }, 560);
+          stage.classList.add('mascot-cheer');
+          setTimeout(function () { stage.classList.remove('mascot-cheer'); }, 920);
 
           var pool = TIPS[pose] || TIPS.visitor;
           var msg = pool[tipIdx % pool.length];
@@ -186,19 +189,21 @@
             hostCard.appendChild(bubble);
           }
           bubble.textContent = msg;
-          bubble.classList.remove('show');
-          void bubble.offsetWidth;
           bubble.classList.add('show');
-          clearTimeout(el._tipTimer);
-          el._tipTimer = setTimeout(function () {
-            bubble.classList.remove('show');
-          }, 3800);
         }
         el.addEventListener('click', triggerHop);
         el.addEventListener('keydown', function (e) {
           if (e.key === 'Enter' || e.key === ' ') {
             e.preventDefault();
             triggerHop();
+          }
+        });
+        // Tap anywhere outside the mascot dismisses the tip bubble
+        document.addEventListener('click', function (e) {
+          if (el.contains(e.target)) return;
+          var bubble = el.querySelector('.mascot-tip-bubble');
+          if (bubble && bubble.classList.contains('show')) {
+            bubble.classList.remove('show');
           }
         });
       }

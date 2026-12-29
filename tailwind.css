@@ -625,15 +625,13 @@ body {
   box-shadow: 0 0 0 2px var(--k-card);
 }
 
-/* ============ KUNCI Pixel Mascot Sprite (32-Frame 4096x256 Sheet) ============
-   The official sheet carries 32 micro-frames of 256x256 — the 4-phase idle
-   + wave cycle animated at 8 sub-steps per phase (a far higher framerate
-   than the 4-frame spec cut). Playing every frame in order:
-   - background-size: 3200% 100% (32 cells), nearest-neighbor pixelated
-   - 1.6s steps(32) infinite ≈ 20fps, smooth pixel animation
-   - Configurable sizes: sm (48px), md (80px), default (96px), lg (128px)
-   - calc(var(--km-size) * -32) so steps(32) lands precisely on each frame
-     offset without CSS % background-position drift. */
+/* ============ KUNCI Pixel Mascot Sprite (25-Frame 6400x256 Sheet) ============
+   Wrapper + <img> sprite-strip approach (no background-position math):
+   the stage is a square viewport of --km-size; the <img> inside is
+   2500% wide (25 frames of 256x256), height 100%, pixelated, and is
+   slid horizontally via translate3d in steps to land exactly on each
+   frame boundary. Frame selection uses calc(var(--km-size) * -N).
+   Sizes: sm (48px), md (80px), default (96px), lg (128px). */
 .kunci-mascot-stage {
   position: relative;
   display: inline-flex;
@@ -647,26 +645,55 @@ body {
   --km-size: 96px;
   width: var(--km-size);
   height: var(--km-size);
-  display: inline-block;
+  overflow: hidden;
+  display: block;
   flex-shrink: 0;
-  background-image: url('assets/kunci-mascot-sprite.png');
-  background-repeat: no-repeat;
-  background-size: 3200% 100%;
-  background-position: 0 0;
+}
+
+.kunci-mascot .kunci-mascot-strip {
+  display: block;
+  width: 2500%;
+  height: 100%;
+  max-width: none;
   image-rendering: -moz-crisp-edges;
   image-rendering: -webkit-optimize-contrast;
   image-rendering: crisp-edges;
   image-rendering: pixelated;
-  animation: kunci-idle-wave 3.2s steps(32) infinite;
+  transform: translate3d(0, 0, 0);
+  /* Full 25-frame sweep at 25fps: 25 frames / 25fps = 1s per cycle */
+  animation: kunci-sprite-run 1s steps(25, end) infinite;
+  will-change: transform;
 }
 
 .kunci-mascot--sm { --km-size: 48px; }
 .kunci-mascot--md { --km-size: 80px; }
 .kunci-mascot--lg { --km-size: 128px; }
 
-@keyframes kunci-idle-wave {
-  from { background-position: 0 0; }
-  to   { background-position: calc(var(--km-size) * -32) 0; }
+/* 25fps full-sheet run: every one of the 25 frames played in order,
+   one frame per step — smooth hand-drawn motion at 25fps, no ghosting
+   (every generated in-between frame is fully opaque, hard-edged). */
+@keyframes kunci-sprite-run {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(calc(var(--km-size) * -25), 0, 0); }
+}
+
+/* Tap gesture: plays the sheet 2x speed burst (squinty cheer section
+   emphasized), then hands back to the idle run. */
+.kunci-mascot-stage.mascot-cheer .kunci-mascot-strip {
+  animation: kunci-cheer 0.72s steps(25, end) 1;
+}
+@keyframes kunci-cheer {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(calc(var(--km-size) * -25), 0, 0); }
+}
+.kunci-mascot-stage.mascot-cheer .kunci-mascot {
+  animation: km-cheer-hop 0.9s var(--ease-spring) 1;
+}
+@keyframes km-cheer-hop {
+  0%   { transform: translateY(0) scale(1, 1); }
+  30%  { transform: translateY(-8px) scale(0.95, 1.06); }
+  60%  { transform: translateY(0) scale(1.04, 0.96); }
+  100% { transform: translateY(0) scale(1, 1); }
 }
 
 /* Neo-pixel companion overlays (loading dots, verified check, sparkles, alert) */
@@ -725,8 +752,8 @@ body {
 .kunci-mascot-stage--success .km-px-sparkles {
   opacity: 1;
 }
-.kunci-mascot-stage.mascot-open .kunci-mascot {
-  animation-duration: 1.6s;
+.kunci-mascot-stage.mascot-open .kunci-mascot-strip {
+  animation-duration: 0.6s;
 }
 .km-px-star {
   position: absolute;
@@ -741,9 +768,9 @@ body {
 }
 
 /* Locked / Access Denied alert state (Option C): freeze Frame 1 + crisp pixel shake */
-.kunci-mascot-stage--alert .kunci-mascot {
+.kunci-mascot-stage--alert .kunci-mascot-strip {
   animation: none;
-  background-position: 0 0;
+  transform: translate3d(0, 0, 0);
 }
 .kunci-mascot-stage--alert {
   animation: km-px-headshake 0.5s steps(2) 2;
@@ -752,16 +779,6 @@ body {
   0%, 100% { transform: translateX(0); }
   25%      { transform: translateX(-3px); }
   75%      { transform: translateX(3px); }
-}
-
-/* Interactive tap hop */
-.kunci-mascot-stage.mascot-hop {
-  animation: km-tap-hop 520ms var(--ease-spring) both;
-}
-@keyframes km-tap-hop {
-  0%   { transform: translateY(0) scale(1.06, 0.92); }
-  40%  { transform: translateY(-10px) scale(0.96, 1.05); }
-  100% { transform: translateY(0) scale(1, 1); }
 }
 
 /* Empty state card wrapper matching spec (#1E293B charcoal, #FF8FAB rose, #F8FAFC/card surface) */
@@ -778,9 +795,9 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .kunci-mascot {
+  .kunci-mascot-strip {
     animation: none !important;
-    background-position: 0 0 !important;
+    transform: translate3d(0, 0, 0) !important; /* freeze on Frame 1 */
   }
   .km-px-dot, .km-px-star, .kunci-mascot-stage--alert {
     animation: none !important;
@@ -817,9 +834,9 @@ body {
   cursor: pointer;
   border-radius: 16px;
   padding: 2px;
-  transition: transform var(--dur-1) var(--ease-spring);
+  transition: transform 150ms ease-out;
 }
-.hero-mascot-btn:hover { transform: scale(1.05); }
+.hero-mascot-btn:hover { transform: scale(1.06); }
 .hero-mascot-btn:active { transform: scale(0.95); }
 
 .mascot-tip-bubble {
