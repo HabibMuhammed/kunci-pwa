@@ -240,13 +240,15 @@
       if (!pulling || window.scrollY > 2) return;
       var dy = e.touches[0].clientY - startY;
       if (dy > 18) {
+        // Stop the browser's native pull-to-refresh from also firing
+        if (e.cancelable) e.preventDefault();
         var pull = Math.min(dy * 0.45, 58);
         ind.style.height = pull + 'px';
         ind.classList.add('visible');
         armed = dy > 92;
         if (txt) txt.textContent = armed ? 'Release to sync' : 'Pull to refresh';
       }
-    }, { passive: true });
+    }, { passive: false });
 
     window.addEventListener('touchend', function () {
       if (!pulling) return;
@@ -256,7 +258,8 @@
         ind.style.height = '48px';
         setTimeout(function () {
           ind.style.height = '0px';
-          ind.classList.remove('visible');
+          // fully collapse + hide the pill so it never lingers over content
+          setTimeout(function () { ind.classList.remove('visible'); }, 220);
           var tWrap = document.getElementById('toasts');
           if (tWrap) {
             var t = document.createElement('div');

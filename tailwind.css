@@ -137,6 +137,7 @@ html {
 }
 
 body {
+  overscroll-behavior-y: contain;
   margin: 0;
   font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
   background: var(--k-studio);
@@ -500,6 +501,12 @@ body {
   align-items: center;
   justify-content: center;
   transition: height 200ms var(--ease-out);
+}
+/* Freeze the mini mascot on Frame 1 inside the pill: at 32px the
+   animated strip would straddle sub-pixel frame boundaries (glitching) */
+.ptr-indicator .kunci-mascot-strip {
+  animation: none !important;
+  transform: translate3d(0, 0, 0) !important;
 }
 .ptr-pill {
   display: inline-flex;
@@ -1556,6 +1563,14 @@ table.tbl td.t-act {
 .input[readonly], .input:disabled {
   background: var(--k-slate-bg);
   color: var(--k-ink-2);
+  cursor: default;
+  user-select: none;
+  -webkit-user-select: none;
+  pointer-events: none;
+}
+.input[readonly]:focus, .input:disabled:focus {
+  border-color: var(--k-line);
+  box-shadow: none;
 }
 .select {
   appearance: none;

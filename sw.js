@@ -3,7 +3,7 @@
    Precaches core shell assets, logos, mascot, and screens; uses
    stale-while-revalidate for fast mobile startup & offline use.
    ============================================================ */
-const CACHE_NAME = 'kunci-pwa-v4';
+const CACHE_NAME = 'kunci-pwa-v5';
 
 const PRECACHE_URLS = [
   './',
